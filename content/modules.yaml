@@ -1,0 +1,125 @@
+# Navigation and access. `open` names the event that opens a module.
+# Denials are staged: the last one whose gate holds is shown.
+- id: receiving
+  code: RCV
+  label: Receiving
+  group: Operations
+  denials: []
+- id: inventory
+  code: INV
+  label: Inventory
+  group: Operations
+  denials: []
+- id: outbound
+  code: OBL
+  label: Outbound Logistics
+  group: Operations
+  open: ep5.cleared
+  denials:
+    - title: Restricted seasonal operations
+      text: Outbound scheduling is closed outside the collection window. The window has not been confirmed for this season.
+      ref: OBL-0420
+- id: demand
+  code: DMD
+  label: Demand Planning
+  group: Planning
+  open: ep2.relinked
+  denials:
+    - title: Record unavailable pending reconciliation
+      text: Forecast tables are built from purchase orders. No purchase orders are available at this terminal. See Procurement.
+      ref: DMD-0117
+- id: procurement
+  code: PRC
+  label: Procurement
+  group: Planning
+  open: ep2.relinked
+  denials:
+    - title: Remote synchronization incomplete
+      text: "Job PROC-SYNC last completed 01 DEC 02:10. Purchase orders available at this terminal: 0 of 1,284. See System > Scheduled Jobs."
+      ref: PRC-0503
+    - when: ep2.open
+      title: Recovery procedure required
+      text: "PROC-SYNC recovered 6 purchase orders without a buyer entity. The procurement link stays closed until the entity key is entered. See System > Procedures > RP-12."
+      ref: PRC-0511
+- id: personnel
+  code: PER
+  label: Personnel
+  group: Site
+  open: ep3.mapped
+  denials:
+    - title: Insufficient facility clearance
+      text: "Personnel records require clearance C2. This terminal: C0 (remote, unassigned)."
+      ref: PER-0403
+- id: security
+  code: SEC
+  label: Security & Surveillance
+  group: Site
+  open: ep3.mapped
+  denials:
+    - title: Terminal configuration mismatch
+      text: "Recorder NVR-2 serves terminals of class SEC. This terminal reports class RT. Nine camera channels are present and not assigned."
+      ref: SEC-0409
+- id: engineering
+  code: ENG
+  label: Engineering & Maintenance
+  group: Site
+  open: ep4.calibrated
+  denials:
+    - title: Access denied
+      text: Equipment records are held by Engineering. Open maintenance tickets are posted to the Maintenance board under Notices & Messages.
+      ref: ENG-0401
+- id: zoner
+  code: RPZ
+  label: Restricted Processing
+  group: Site
+  open: ep4.calibrated
+  denials:
+    - title: Access denied
+      text: "Zone R is operated by Special Technical Services. Site staff: do not request access. Requests are logged and I read the log. - H. Voss, Site Director"
+      ref: RPZ-0001
+- id: comms
+  code: COM
+  label: Notices & Messages
+  group: Communications
+  denials: []
+- id: system
+  code: SYS
+  label: System Status
+  group: System
+  denials: []
+- id: seasonal
+  code: SOP
+  label: Seasonal Operations
+  group: System
+  open: ep6.dispatched
+  denials:
+    - title: Restricted seasonal operations
+      text: This function opens on the authority of the consignee. No authority has been received.
+      ref: SOP-0900
+- id: fleet
+  code: FLS
+  label: Fleet Scheduling
+  group: System
+  open: never
+  denials:
+    - title: Authentication service unavailable
+      text: "The scheduling service at HQ did not answer (attempt 3 of 3). Carrier arrivals are listed under Receiving."
+      ref: FLS-0503
+- id: payroll
+  code: PAY
+  label: Payroll & Timekeeping
+  group: System
+  open: never
+  denials:
+    - title: Access denied
+      text: This function is not offered to terminals of class RT.
+      ref: PAY-0403
+- id: archive
+  code: DOC
+  label: Document Archive
+  group: System
+  open: never
+  denials:
+    - title: Record unavailable pending reconciliation
+      text: "The archive index is being rebuilt (started 14 NOV). Estimated completion: unknown."
+      ref: DOC-0423

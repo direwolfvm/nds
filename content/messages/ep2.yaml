@@ -1,0 +1,102 @@
+- id: a-proc-partial
+  kind: alert
+  board: Systems
+  when: ep2.open
+  until: ep2.relinked
+  rel: "-5h"
+  from: FACOPS
+  subject: "PROC-SYNC partial recovery"
+  level: crit
+  body: |
+    6 purchase orders recovered without buyer entity. The procurement link is closed until the entity key is entered. See System Status > Procedures > RP-12.
+- id: m-tomas-back
+  kind: mail
+  board: Systems
+  when: ep2.open
+  rel: "-30m"
+  from: T. Rivera, Systems (remote)
+  to: Terminal RT-07
+  subject: Since you are still there
+  body: |
+    I am back, in the sense that I am answering mail from an airport.
+    The sync brought six orders home with the buyer name stripped off. The link will not reopen without the entity key and I do not have it written down anywhere I can reach. June will not have it either; she just knows the companies.
+    RP-12 explains how to rebuild it. You have Receiving. If you are bored, be my guest. Literally: you are logged in as Guest.
+- id: m-relink-ack
+  kind: mail
+  board: Systems
+  when: ep2.relinked
+  rel: "+1m"
+  from: FACOPS
+  to: Terminal RT-07
+  subject: Procurement link restored
+  body: |
+    Entity key accepted. PROC-SYNC completed. Procurement and Demand Planning are available at this terminal.
+- id: m-june-thanks
+  kind: notice
+  board: Systems
+  when: ep2.relinked
+  rel: "+25m"
+  from: J. Abernathy, Procurement
+  subject: It is back
+  body: |
+    Procurement is back. I do not know who did it and Tomas says it was not him. Thank you, whoever is on Terminal 7. I have put the telephone down.
+- id: m-june-split
+  kind: notice
+  board: General
+  when: ep2.d1
+  rel: "-2h"
+  from: J. Abernathy, Procurement
+  subject: Order splitting
+  body: |
+    A question I ask every year. Why do I have to place every order through six different company names, in pieces, to six different addresses, when it all ends up in this one building?
+    It would be cheaper to buy it all at once. We would get a discount.
+- id: m-voss-split
+  kind: notice
+  board: General
+  when: ep2.d1
+  rel: "-1h"
+  from: H. Voss, Site Director
+  subject: "Re: Order splitting"
+  body: |
+    Because if one buyer ordered this much, people would notice, and the customer prefers not to be noticed. Same answer as last year.
+- id: m-priya-letters
+  kind: notice
+  board: Receiving
+  when: ep2.d1
+  rel: "-30m"
+  from: P. Raman, Inventory Control
+  subject: Where the forecast comes from
+  body: |
+    Now that Demand Planning is open again I looked at the source field. Every single line says LTR-INTAKE. I asked Tomas what LTR stands for. He said "letters" and then changed the subject.
+    Letters from whom? There are four million lines.
+- id: m-dale-candy
+  kind: notice
+  board: General
+  when: ep2.d2
+  rel: "-3h"
+  from: D. Purdy, Receiving
+  subject: Vending machine
+  body: |
+    The vending machine has been emptied of candy canes again. It was filled on Monday. That is 200 candy canes in three days and I have not seen one person eating one.
+- id: m-priya-verified
+  kind: notice
+  board: Receiving
+  when: ep2.d2
+  rel: "-1h"
+  from: P. Raman, Inventory Control
+  subject: New column in Demand Planning
+  body: |
+    Demand Planning now shows a column called LIST STATUS. Nearly everything says VERIFIED. A few thousand lines say UNDER REVIEW and the system will not let us buy for those yet. It says they are "reviewed twice".
+    I have decided not to think about this until January.
+- id: m-badge
+  kind: ticket
+  board: Maintenance
+  when: ep2.d3
+  rel: "-2h"
+  from: S. Okoro, Night Security
+  subject: "MT-2302 Badge reader, Dock 4 side door"
+  status: OPEN
+  level: warn
+  body: |
+    Reader logged eleven entries between 01:00 and 03:00. Night shift is four people and I was looking at all four of them.
+    The badge numbers start with STS. I do not have a list of STS badges. The cameras would settle it, but the recorder has lost track of which camera is which since the power dipped.

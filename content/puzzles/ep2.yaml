@@ -1,0 +1,37 @@
+# SERVER ONLY.
+# PO-40112 Sable Harbor / 40127 Larchfield / 40139 Evenfall / 40151 Ironwood / 40164 Greenmantle / 40178 Halcyon
+- id: ep2.relink
+  code: RP-12
+  title: Procurement Link Recovery
+  module: system
+  available: ep2.open
+  kind: code
+  intro:
+    - "Job PROC-SYNC recovered six purchase orders, but the buyer entity on each one is blank. The procurement link stays closed until the entity key is entered."
+    - "Recovered purchase orders: PO-40112, PO-40127, PO-40139, PO-40151, PO-40164, PO-40178."
+  steps:
+    - "Find each purchase order in Receiving. Note the company in the 'Billed via' column."
+    - "Put the six purchase orders in number order, lowest first."
+    - "The entity key is the first letter of each company name, in that order."
+  fields:
+    - { id: key, label: Entity key (6 letters) }
+  answers: ["SLEIGH"]
+  submit: Relink
+  feedback:
+    - match: "(?=.*S)(?=.*L)(?=.*E)(?=.*I)(?=.*G)(?=.*H)[SLEIGH]{6}"
+      text: "Key rejected. The letters are recognised but the order is wrong. Use purchase order number order, lowest first."
+    - match: ".{1,5}"
+      text: "Key rejected. Six letters are required, one for each purchase order."
+  wrong:
+    - "Key rejected. The key does not match the recovered purchase orders."
+    - "Key rejected. Use the first letter of each 'Billed via' company."
+  success: "Entity key accepted. Procurement link restored. 1,284 purchase orders available."
+  hints:
+    - auto: 3
+      from: "J. Abernathy, Procurement"
+      text: "The six POs all came in on 03 DEC. Receiving shows who each one was billed through. I keep them on a sticky note in PO order."
+    - auto: 6
+      from: "J. Abernathy, Procurement"
+      text: "PO-40112 was Sable Harbor, so the key starts with S. PO-40127 was Larchfield. Keep going down the list."
+    - from: "T. Rivera, Systems"
+      text: "Sable Harbor, Larchfield, Evenfall, Ironwood, Greenmantle, Halcyon. First letters. I did not choose the word."

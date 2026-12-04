@@ -1,0 +1,77 @@
+- id: prc-entities
+  module: procurement
+  title: Buyer entities
+  note: "Orders are placed through the entities below and never in the facility's own name. Orders above the split limit are divided between entities."
+  columns:
+    - { key: code, label: Code }
+    - { key: name, label: Entity }
+    - { key: addr, label: Registered address }
+    - { key: lines, label: Open orders, align: r }
+  rows:
+    - { code: E1, name: Sable Harbor Imports LLC, addr: "Suite 4, 18 Quay Road, Port Ansel", lines: 214 }
+    - { code: E2, name: Larchfield Trading Co., addr: "PO Box 772, Larchfield", lines: 209 }
+    - { code: E3, name: Evenfall Wholesale Ltd., addr: "Unit 9B, Evenfall Business Park", lines: 221 }
+    - { code: E4, name: Ironwood Gift & Novelty, addr: "2nd Floor, 6 Mill Lane, Ironwood", lines: 207 }
+    - { code: E5, name: Greenmantle Supply Group, addr: "PO Box 31, Greenmantle", lines: 218 }
+    - { code: E6, name: Halcyon Retail Partners, addr: "c/o Registered Agents, 40 Halcyon Street", lines: 215 }
+- id: prc-orders
+  module: procurement
+  title: Purchase orders, most recent
+  note: "Showing 14 of 1,284."
+  columns:
+    - { key: po, label: Purchase order }
+    - { key: date, label: Placed }
+    - { key: entity, label: Entity }
+    - { key: item, label: Item }
+    - { key: qty, label: Units, align: r }
+    - { key: status, label: Status }
+  rows:
+    - { po: PO-40233, date: 01 DEC, entity: Evenfall Wholesale Ltd., item: "Building Bricks, Space Station, 812 pc", qty: 144, status: IN TRANSIT, until: ep1.d3 }
+    - { po: PO-40233, date: 01 DEC, entity: Evenfall Wholesale Ltd., item: "Building Bricks, Space Station, 812 pc", qty: 144, status: RECEIVED, when: ep1.d3 }
+    - { po: PO-40226, date: 30 NOV, entity: Sable Harbor Imports LLC, item: "Dollhouse, Three Storey", qty: 72, status: RECEIVED }
+    - { po: PO-40219, date: 30 NOV, entity: Greenmantle Supply Group, item: "Bicycle, 16 inch, Red", qty: 72, status: RECEIVED }
+    - { po: PO-40212, date: 29 NOV, entity: Larchfield Trading Co., item: "Sled, Wooden, Child", qty: 120, status: RECEIVED }
+    - { po: PO-40207, date: 29 NOV, entity: Halcyon Retail Partners, item: "Telescope, Tabletop", qty: 80, status: RECEIVED }
+    - { po: PO-40201, date: 28 NOV, entity: Ironwood Gift & Novelty, item: "Wooden Train Set, 42 pc", qty: 270, status: RECEIVED }
+    - { po: PO-40190, date: 27 NOV, entity: Evenfall Wholesale Ltd., item: "Plush Walrus, Large, Grey", qty: 600, status: RECEIVED }
+    - { po: PO-40183, date: 27 NOV, entity: Sable Harbor Imports LLC, item: "Football, Size 4", qty: 200, status: RECEIVED }
+    - { po: PO-40178, date: 26 NOV, entity: Halcyon Retail Partners, item: "Robot Dog, 'Bolt'", qty: 120, status: RECEIVED }
+    - { po: PO-40164, date: 26 NOV, entity: Greenmantle Supply Group, item: Glitter Art Kit, qty: 360, status: RECEIVED }
+    - { po: PO-40151, date: 25 NOV, entity: Ironwood Gift & Novelty, item: Fire Engine with Ladder, qty: 180, status: RECEIVED }
+    - { po: PO-40139, date: 25 NOV, entity: Evenfall Wholesale Ltd., item: "Building Bricks Tub, 500 pc", qty: 384, status: RECEIVED }
+    - { po: PO-40127, date: 24 NOV, entity: Larchfield Trading Co., item: "Card Game, Snap Dragons", qty: 900, status: RECEIVED }
+    - { po: PO-40112, date: 24 NOV, entity: Sable Harbor Imports LLC, item: "Plush Bear, Classic, Brown", qty: 360, status: RECEIVED }
+- id: prc-pending
+  module: procurement
+  when: ep2.d1
+  title: Orders awaiting placement
+  note: "Entered by J. Abernathy from the forecast. Quantities are set by Demand Planning and may not be rounded."
+  columns:
+    - { key: item, label: Item }
+    - { key: qty, label: Units, align: r }
+    - { key: split, label: Split across }
+    - { key: note, label: Note }
+  rows:
+    - { item: "Robot Dog, 'Bolt'", qty: 720, split: "E2, E4, E6", note: "Three manufacturers asked who we are. Told them: a retailer." }
+    - { item: Junior Microscope, qty: 460, split: "E1, E5", note: "" }
+    - { item: "Bicycle, 16 inch, Red", qty: 248, split: "E3, E4", note: "Exactly 248. Not 250. I asked." }
+    - { item: "Building Bricks, Space Station, 812 pc", qty: 516, split: "E1, E2, E3", note: "" }
+    - { item: Glitter Art Kit, qty: 440, split: "E5, E6", note: "Dale requests these arrive sealed this time." }
+- id: dmd-regions
+  module: demand
+  when: ep2.d1
+  title: Intake by region code
+  note: "Lines are individual requests received by the source system. Region codes are assigned by the source."
+  columns:
+    - { key: code, label: Region }
+    - { key: lines, label: Request lines, align: r }
+    - { key: fac, label: Served by }
+    - { key: status, label: Status }
+  rows:
+    - { code: NA-E, lines: 4112906, fac: "FAC-14, FAC-09", status: OK }
+    - { code: NA-W, lines: 3260118, fac: "FAC-11", status: OK }
+    - { code: EU-N, lines: 2874550, fac: "FAC-03, FAC-04", status: OK }
+    - { code: EU-S, lines: 3015774, fac: "FAC-05", status: OK }
+    - { code: AS-E, lines: 9440032, fac: "FAC-20 to FAC-26", status: OK }
+    - { code: OC, lines: 612480, fac: "FAC-29", status: OK }
+    - { code: "(31 further regions)", lines: "", fac: "", status: "" }

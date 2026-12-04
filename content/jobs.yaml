@@ -1,0 +1,13 @@
+- { id: INV-SNAP, name: Inventory snapshot, schedule: "Daily 23:58", status: OK, last: "03 DEC 23:58" }
+- { id: RCV-POST, name: Receiving post to ledger, schedule: Every 15 min, status: OK, last: "—", detail: Suspended in recovery mode., until: ep1.restored }
+- { id: RCV-POST, name: Receiving post to ledger, schedule: Every 15 min, status: OK, last: Running, when: ep1.restored }
+- { id: PROC-SYNC, name: Procurement sync with HQ, schedule: "Daily 02:10", status: FAILED, last: "01 DEC 02:10", detail: "HQ link refused the session. 3 nights missed.", until: ep1.d3 }
+- { id: PROC-SYNC, name: Procurement sync with HQ, schedule: "Daily 02:10", status: FAILED, last: "01 DEC 02:10", detail: "HQ link refused the session. 6 nights missed. Retrying with reduced record set.", when: ep1.d3, until: ep2.open }
+- { id: PROC-SYNC, name: Procurement sync with HQ, schedule: "Daily 02:10", status: PARTIAL, last: "08 DEC 02:10", detail: "6 purchase orders recovered without buyer entity. Entity key required (RP-12).", when: ep2.open, until: ep2.relinked }
+- { id: PROC-SYNC, name: Procurement sync with HQ, schedule: "Daily 02:10", status: OK, last: Running, when: ep2.relinked }
+- { id: LTR-INTAKE, name: Demand source intake, schedule: Continuous, status: NO REPORT, last: "—", detail: Source system does not report to terminals of class RT., until: ep2.relinked }
+- { id: LTR-INTAKE, name: Demand source intake, schedule: Continuous, status: OK, last: Running, detail: "Intake volume is seasonal. Peak expected through 23 DEC.", when: ep2.relinked }
+- { id: NVR-ARCH, name: Camera archive rotation, schedule: "Daily 04:00", status: OK, last: "03 DEC 04:00" }
+- { id: BADGE-AUD, name: Badge reader audit, schedule: Weekly, status: OK, last: "29 NOV 05:00" }
+- { id: VCRS-TLM, name: VCRS-2 telemetry, schedule: Continuous, status: RESTRICTED, last: "—", detail: Owner Special Technical Services. }
+- { id: COLL-WIN, name: Collection window confirmation, schedule: Seasonal, status: WAITING, last: "24 DEC 2025", detail: Awaiting consignee. }

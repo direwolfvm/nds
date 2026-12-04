@@ -1,0 +1,9 @@
+.git
+.github
+.claude
+.next
+.data
+.env*
+node_modules
+media/work
+media/approved

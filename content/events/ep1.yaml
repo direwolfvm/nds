@@ -1,0 +1,26 @@
+# Episode 1 - Initial discovery. Times are America/New_York.
+- id: ep1.open
+  note: The site exists in recovery mode. Released as soon as anyone looks.
+  at: "2026-12-04T00:00"
+- id: ep1.restored
+  note: RP-7 solved. Operator profile loads; inventory detail, receiving history and the notice boards open.
+  puzzles: [ep1.restore]
+  set: { profile: true }
+- id: ep1.evening
+  note: Same-day reward for coming back. Night handover note and Tomas notices the terminal.
+  after: [ep1.restored]
+  delay: 4h
+- id: ep1.d1
+  note: Morning after. The late walrus truck arrives; Dale questions the quantities.
+  after: [ep1.restored]
+  at: "2026-12-05T07:00"
+  delay: next 07:00
+  set: { siteImage: site-ext-02 }
+- id: ep1.d2
+  note: Coffee machine versus "the big unit in Zone R". Small footprints at Dock 4.
+  after: [ep1.d1]
+  delay: next 07:00
+- id: ep1.d3
+  note: PROC-SYNC starts failing loudly. Sets up episode 2.
+  after: [ep1.d2]
+  delay: next 07:00
