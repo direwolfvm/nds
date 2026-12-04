@@ -2,7 +2,7 @@
 
 **Spoilers.** Times are America/New_York. Dates are the plan, not a promise: every event can be moved or held (see `docs/OPERATIONS.md`).
 
-Status: **episodes 1 and 2 are written and tested. Episodes 3 to 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
+Status: **episodes 1, 2 and 3 are written and tested. All of episode 3's media is approved; none of it has been published to the bucket yet (`npm run media -- publish`). Episodes 4 to 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
 
 Each episode follows the same cycle: something changes, it creates a problem, the family investigates, solves a procedure, gets a reward, then more arrives over the next days and a new question is left hanging.
 
@@ -35,14 +35,19 @@ Hanging question: who is the customer, and what is in Zone R?
 
 Hanging question: who are STS, and what would the cameras show?
 
-## Episode 3: Personnel and surveillance (12 Dec) — to write
+## Episode 3: Personnel and surveillance (12 Dec) — built
 
-- **Trigger.** After a power dip the recorder NVR-2 has lost its channel map. Sam cannot check the night entries.
-- **Puzzle `ep3.map` (kind `match`), procedure RP-15 Camera Channel Assignment.** Five unlabelled stills, five locations on the floor plan. Clues in the pictures: the dock numbers, the aisle letter sign, the vending machine, the entrance porch, the yard mast. Match each channel to its location.
-- **Unlock.** Security & Surveillance (cameras CAM-01 to CAM-05, with an archive) and Personnel (records, shifts, org chart). First night: ordinary footage only.
-- **Follow-ups.** d1: a very short figure crosses aisle C at 02:14 (CAM-04). d2: Personnel gains the STS department; Pip Larkspur's record lists height 104 cm and employer "N.P. Secondment"; the badge photo is framed oddly high. d3: break room clip, three small staff around the table, thermostat at 9 C, a human walks in and walks out again.
-- **Media.** Five matching stills, floor plan (drawn in the app as SVG), six to eight ID photos, three clips.
-- **Hanging question.** What do they do in Zone R all night?
+| Event | When | What appears |
+|---|---|---|
+| `ep3.open` | 12 Dec 07:00, after `ep2.d1` | Alert: recorder NVR-2 lost its channel map in the 01:52 power dip. Walt's ticket (the big unit again; Sam's desk terminal is dead). Sam cannot check the eleven night entries. Tomas asks Terminal 7 to do RP-15. Security and Personnel refusals now point at RP-15. |
+| `ep3.mapped` | RP-15 solved | Security & Surveillance: CAM-01 to CAM-05 with a site plan, a channel table (6 to 9 held by STS) and an archive of ordinary footage. Personnel: staff records with photos and heights, departments, shifts, reporting lines; 44 staff, no STS. Sam thanks "whoever is on Terminal 7" and has seen nothing. |
+| `ep3.d1` | next 07:00 | CAM-04 motion event 02:14: a very short figure crosses the far end of aisle C. Sam measures it against the racking beam and declines to log a fox. Priya's unrequested recount signed "with kind regards". Dale's pallet jack, parked properly for once. |
+| `ep3.d2` | next 07:00 | Personnel gains Special Technical Services: 11 staff, employer N.P. Secondment, T. Quickthorn reporting to "the consignee". Pip Larkspur, STS-0417, 104 cm, badge photo mostly wall. Staff on site goes 44 to 55. Voss's four-point notice. June works out who the XXS boots were for. |
+| `ep3.d3` | next 07:00 | CAM-05 motion event 03:02: three small staff at the break room table, 9 C; Dale walks in and out. Pip apologises in writing and turns it up to 10. Walt closes the thermostat ticket. Sam: what do they do in Zone R all night? |
+
+Media: five channel stills (`nvr-ch1` to `nvr-ch5`, approved), two day-shift archive stills, six staff badge photos and Pip's, the break room start frame, and three clips (`cam01-night-quiet`, `cam04-short-figure`, `cam05-breakroom-visit`). The site plan is drawn by `src/components/FloorPlan.tsx`.
+
+Hanging question: what do they do in Zone R all night?
 
 ## Episode 4: Restricted processing (16 Dec) — to write
 

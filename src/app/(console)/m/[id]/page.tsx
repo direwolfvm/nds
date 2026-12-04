@@ -3,6 +3,7 @@ import { getWorld, type World } from "@/lib/world";
 import { byCategory, num, stock } from "@/lib/ledger";
 import { Denied, Panel, Status } from "@/components/ui";
 import { CamView } from "@/components/CamView";
+import { FloorPlan } from "@/components/FloorPlan";
 
 // Every module without a bespoke screen: staged tables from content/tables,
 // plus the two computed views (demand, cameras).
@@ -28,6 +29,11 @@ export default async function Module({ params, searchParams }: { params: Promise
               {w.see(t.rows).map((r, i) => (
                 <tr key={i}>{t.columns.map((c) => {
                   const v = r[c.key];
+                  // A column keyed `photo` holds a media id; it shows only once that asset is released.
+                  if (c.key === "photo") {
+                    const a = v ? w.media(String(v)) : null;
+                    return <td key={c.key}>{a ? <a className="badge" href={`/media/${a.id}`} target="_blank" rel="noreferrer"><img src={`/media/${a.id}`} alt={a.alt ?? ""} /></a> : <span className="dim">Not on file</span>}</td>;
+                  }
                   return <td key={c.key} className={c.align === "r" ? "n" : ""}>{c.key === "status" && v ? <Status v={String(v)} /> : typeof v === "number" ? num(v) : v ?? ""}</td>;
                 })}</tr>
               ))}
@@ -69,13 +75,18 @@ function Cameras({ w, sel }: { w: World; sel: { cam?: string; feed?: string } })
   const feed = feeds.find((f) => String(f.i) === sel.feed) ?? feeds[0];
   const asset = feed?.media ? w.media(feed.media) : null;
   return (
-    <div className="grid" style={{ gridTemplateColumns: "minmax(0, 2fr) minmax(220px, 1fr)" }}>
-      <Panel title={`${cam.id} ${cam.label}`} flush>
-        {feed && asset
-          ? <CamView cam={cam.id} label={cam.location} src={`/media/${asset.id}`} video={asset.kind === "video"} live={!!feed.live} start={feed.at.getTime()} tz={w.tz} />
-          : <div className="body dim">No signal.</div>}
-        {feed?.note && <div className="body dim">{feed.note}</div>}
-      </Panel>
+    <div className="secgrid">
+      <div>
+        <Panel title={`${cam.id} ${cam.label}`} flush>
+          {feed && asset
+            ? <CamView key={asset.id} cam={cam.id} label={cam.location} src={`/media/${asset.id}`} video={asset.kind === "video"} live={!!feed.live} start={feed.at.getTime()} tz={w.tz} />
+            : <div className="body dim">No signal.</div>}
+          {feed?.note && <div className="body dim">{feed.note}</div>}
+        </Panel>
+        <Panel title="Site plan" flush>
+          <FloorPlan cams={cams.map((c) => ({ id: c.id, label: c.label }))} sel={cam.id} />
+        </Panel>
+      </div>
       <div>
         <Panel title="Channels" flush>
           <table><tbody>{cams.map((c) => <tr key={c.id}><td className="c"><a href={`/m/security?cam=${c.id}`}>{c.id}</a></td><td>{c.label}</td></tr>)}</tbody></table>

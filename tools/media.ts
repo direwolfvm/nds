@@ -22,12 +22,13 @@ const APPROVED = path.join(ROOT, "media/approved");
 for (const f of [".env.local", ".env"]) { try { process.loadEnvFile(path.join(ROOT, f)); } catch { /* optional */ } }
 
 type Style = { base: string; looks: Record<string, string>; places: Record<string, string>; people: Record<string, string> };
+// `subject` names a recurring person described once under `people` in media/style.yaml.
 const style = load(fs.readFileSync(path.join(ROOT, "media/style.yaml"), "utf8")) as Style;
 export const manifest = () => load(fs.readFileSync(MANIFEST, "utf8")) as (MediaAsset & { people?: boolean })[];
 const find = (id: string) => { const a = manifest().find((x) => x.id === id); if (!a) throw new Error(`No asset ${id}`); return a; };
 
 export function buildPrompt(a: MediaAsset & { people?: boolean }): string {
-  return [style.looks[a.look ?? ""], style.places[a.place ?? ""], a.prompt, a.people ? style.people.uniform : "", style.base]
+  return [style.looks[a.look ?? ""], style.places[a.place ?? ""], a.prompt, style.people[a.subject ?? ""], a.people ? style.people.uniform : "", style.base]
     .filter(Boolean).join("\n\n");
 }
 
@@ -119,7 +120,8 @@ async function video(id: string) {
   const call = async (p: string, init?: RequestInit) => {
     for (let i = 0; ; i++) {
       const r = await fetch(base + p, init).catch((e) => { throw new Error(`Lease proxy unreachable (${(e as Error).message}). Is Meshnet up?`); });
-      if (r.status !== 503 && r.status !== 409) return r;
+      // 502/504: the proxy is up but ComfyUI behind it is still starting. Same answer: wait.
+      if (![503, 409, 502, 504].includes(r.status)) return r;
       const why = await r.text();
       if (i >= 90) throw new Error(`GPU still busy after 45 minutes: ${why}`);
       if (i % 4 === 0) console.log(`GPU busy, waiting: ${why.slice(0, 160)}`);

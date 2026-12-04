@@ -46,7 +46,7 @@ export interface Puzzle {
   symbols?: { id: string; label: string; glyph?: string }[];
   length?: number;
   // match
-  items?: { id: string; label: string }[];
+  items?: { id: string; label: string; media?: string }[];   // media: a still shown beside the item
   slots?: { id: string; label: string }[];
   submit?: string;
   feedback?: { match: string; text: string }[];

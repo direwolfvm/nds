@@ -50,6 +50,10 @@
     - title: Insufficient facility clearance
       text: "Personnel records require clearance C2. This terminal: C0 (remote, unassigned)."
       ref: PER-0403
+    - when: ep3.open
+      title: Record unavailable pending recovery
+      text: "Staff photo records are served by recorder NVR-2. NVR-2 is in recovery and is not serving records. See System > Procedures > RP-15."
+      ref: PER-0515
 - id: security
   code: SEC
   label: Security & Surveillance
@@ -59,6 +63,10 @@
     - title: Terminal configuration mismatch
       text: "Recorder NVR-2 serves terminals of class SEC. This terminal reports class RT. Nine camera channels are present and not assigned."
       ref: SEC-0409
+    - when: ep3.open
+      title: Recovery procedure required
+      text: "Recorder NVR-2 lost its channel map at 01:52. Five channels are recording without a camera position. While it is in recovery the recorder accepts a channel map from any logged-in terminal. See System > Procedures > RP-15."
+      ref: SEC-0415
 - id: engineering
   code: ENG
   label: Engineering & Maintenance

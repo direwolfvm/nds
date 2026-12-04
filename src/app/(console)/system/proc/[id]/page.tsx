@@ -13,6 +13,10 @@ export default async function Proc({ params }: { params: Promise<{ id: string }>
   const live = pz && w.has(pz.available);
   const done = pz ? w.state.solved[pz.id] : undefined;
   const hints = pz ? pz.hints.slice(0, w.hintLevel(pz.id)) : [];
+  // Rebuilt field by field so nothing else authored on an item or slot can ride along.
+  // A still is offered only if it is approved and released; `still` says one was meant.
+  const items = pz?.items?.map((it) => ({ id: it.id, label: it.label, still: !!it.media, img: it.media && w.media(it.media) ? `/media/${it.media}` : undefined }));
+  const slots = pz?.slots?.map((s) => ({ id: s.id, label: s.label }));
   return (
     <div className="proc">
       <h1>{doc.code} {doc.title}</h1>
@@ -34,7 +38,7 @@ export default async function Proc({ params }: { params: Promise<{ id: string }>
             // Only the shape of the form goes to the browser; answers stay on the server.
             <ProcForm id={pz.id} kind={pz.kind} submit={pz.submit ?? "Submit"}
               fields={pz.fields} options={pz.options} symbols={pz.symbols}
-              length={Array.isArray(pz.answer) ? pz.answer.length : pz.length} items={pz.items} slots={pz.slots} />
+              length={Array.isArray(pz.answer) ? pz.answer.length : pz.length} items={items} slots={slots} />
           )}
           {!done && hints.map((h, i) => <div key={i} className="note"><i>{h.from}</i>{h.text}</div>)}
         </Panel>

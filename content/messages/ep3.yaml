@@ -1,0 +1,211 @@
+# ---- the recorder forgets (ep3.open, 05:00 station time) -------------------
+- id: a-nvr-map
+  kind: alert
+  board: Systems
+  when: ep3.open
+  until: ep3.mapped
+  rel: "-3h"
+  from: FACOPS
+  subject: "NVR-2 channel map lost"
+  level: crit
+  body: |
+    Recorder NVR-2 restarted after a power interruption at 01:52. 5 channels are recording without a camera position. Playback is not available. See System Status > Procedures > RP-15.
+- id: m-walt-dip
+  kind: ticket
+  board: Maintenance
+  when: ep3.open
+  rel: "-2h"
+  from: W. Brennagh
+  subject: "MT-2307 Power dip, 01:52"
+  status: OPEN
+  level: warn
+  body: |
+    Lights went down for about four seconds at 01:52. That is the big unit in Zone R starting up, same as always, only longer.
+    Damage: the camera recorder has forgotten everything, the security desk terminal will not start, and the coffee machine says 12:00.
+    I can fix one of those. A power supply for the desk terminal is ordered. It is on a truck.
+- id: m-sam-blind
+  kind: handover
+  board: Handover
+  when: ep3.open
+  rel: "-70m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    The reader on the Dock 4 side door logged eleven STS entries again, 01:10 to 01:40. Then the lights dipped.
+    I went to play the cameras back. The recorder shows me five pictures and calls every one of them NO NAME. It will not play anything until each picture has a camera put to it, and my terminal is dead.
+    So I cannot check. Not logging anything as anything tonight.
+- id: m-tomas-nvr
+  kind: mail
+  board: Systems
+  when: ep3.open
+  rel: "-20m"
+  from: T. Rivera, Systems (remote)
+  to: Terminal RT-07
+  subject: Sorry, one more
+  body: |
+    Me again. From a train this time.
+    While the recorder is in recovery it will take a channel map from any terminal that is logged in. Sam's terminal is dead. Mine is four hundred kilometres behind me. Yours is on.
+    RP-15 shows you the five pictures. You only have to say where each one was taken. I know you have never been in the building. Neither have I, much.
+    Sorry to ask twice in one week.
+
+# ---- RP-15 done -------------------------------------------------------------
+- id: m-map-ack
+  kind: mail
+  board: Systems
+  when: ep3.mapped
+  rel: "+1m"
+  from: FACOPS
+  to: Terminal RT-07
+  subject: Channel map restored
+  body: |
+    Channel map accepted from terminal RT-07. Cameras CAM-01 to CAM-05 assigned. Playback available.
+    Security & Surveillance is available at this terminal. Personnel is available at this terminal (photo records are served by NVR-2).
+- id: m-sam-thanks
+  kind: notice
+  board: General
+  when: ep3.mapped
+  rel: "+30m"
+  from: S. Okoro, Night Security
+  subject: Cameras
+  body: |
+    The cameras have their names back. It was not me and Tomas says it was not him, so thank you, whoever is on Terminal 7.
+    I have played back last night. Yard: snow. Entrance: nobody. Docks: nobody. Aisle C: nobody. Break room: nobody.
+    Eleven entries on the reader and nobody on five cameras. I will watch properly tonight.
+- id: m-tomas-personnel
+  kind: mail
+  board: Systems
+  when: ep3.mapped
+  rel: "+2h"
+  from: T. Rivera, Systems (remote)
+  to: Terminal RT-07
+  subject: About Personnel
+  body: |
+    Thank you. Again.
+    You may notice Personnel has opened as well. The staff photographs are kept on the recorder, so when you mended one the other came along. You should not really have it. I am choosing not to notice until January.
+    It says I have no photograph. That is correct. I have never been at the site long enough to have one taken.
+
+# ---- day 1: aisle C, 02:14 --------------------------------------------------
+- id: m-sam-0214
+  kind: handover
+  board: Handover
+  when: ep3.d1
+  rel: "-75m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    CAM-04, 02:14. One person crosses the far end of aisle C, left to right, walking fast. It is in the camera archive.
+    I held a ruler up to the screen. The first racking beam is 150 cm off the floor. This person's hard hat goes under it with room to spare.
+    Night shift is four people. All four of us are on CAM-03 at 02:14, and none of us fits under that beam.
+    It was wearing a jacket. Foxes do not wear jackets. Not logging this one as a fox.
+- id: m-priya-recount
+  kind: notice
+  board: Receiving
+  when: ep3.d1
+  rel: "-40m"
+  from: P. Raman, Inventory Control
+  subject: Aisle C recount
+  body: |
+    Aisle C was recounted overnight. I did not ask for a recount.
+    It is correct. The count sheet is in very small, very neat handwriting, and it is signed "with kind regards".
+- id: m-dale-jack
+  kind: notice
+  board: Receiving
+  when: ep3.d1
+  rel: "-20m"
+  from: D. Purdy, Receiving
+  subject: Pallet jack 3
+  body: |
+    Somebody put pallet jack 3 back in its bay last night, square to the wall, handle up, the way the sign says.
+    In nineteen years nobody on any shift of mine has done that. I would like to know who it was so I can show the others.
+
+# ---- day 2: Special Technical Services --------------------------------------
+- id: m-voss-sts
+  kind: notice
+  board: General
+  when: ep3.d2
+  rel: "-90m"
+  from: H. Voss, Site Director
+  subject: Special Technical Services
+  body: |
+    Personnel now lists Special Technical Services. To prevent further tickets:
+    1. STS are seconded to this site every season. Their employer is N.P. Secondment.
+    2. They work nights in Zone R. They are entitled to use the break room.
+    3. There are eleven of them. That is who was on the door reader.
+    4. Their height is not a matter for the notice board.
+    That is all.
+- id: m-sam-pip
+  kind: handover
+  board: Handover
+  when: ep3.d2
+  rel: "-60m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    I have read the new Personnel records. P. Larkspur, STS-0417, VCRS Technician. Height on record: 104 cm.
+    The photograph is mostly wall. There is a hat and two eyes along the bottom. The camera at my desk is on a fixed stand and I do not think anybody lowered it.
+    104 cm goes under the racking beam.
+    I am going back through this month's foxes.
+- id: m-june-boots
+  kind: notice
+  board: General
+  when: ep3.d2
+  rel: "-30m"
+  from: J. Abernathy, Procurement
+  subject: "Re: Special Technical Services"
+  body: |
+    So that is who the XXS boots were for. Eleven pairs. And the hard hats. I ordered every one of them and nobody told me a thing.
+    I tried to ring N.P. Secondment to ask where the invoice goes. There is no telephone number. There is a postal address and it is one line long.
+
+# ---- day 3: the break room, 03:02 -------------------------------------------
+- id: m-dale-breakroom
+  kind: notice
+  board: General
+  when: ep3.d3
+  rel: "-100m"
+  from: D. Purdy, Receiving
+  subject: Break room
+  body: |
+    I am covering nights this week. At 3 this morning I went to the break room for my sandwich.
+    There were three of them at the table. They stopped talking. One of them waved. It was 9 degrees in there. I could see my breath.
+    I said good morning and I left. My sandwich is still in the fridge. I am not going back in for it.
+- id: m-sam-zoner
+  kind: handover
+  board: Handover
+  when: ep3.d3
+  rel: "-65m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    CAM-05, 03:02, break room. It is in the camera archive. I count three. Dale can confirm. He walked in on it.
+    Eleven went into Zone R at 22:00. Three came out for a break at 03:00. All eleven left at 05:00. In between, the lights dipped twice.
+    There is no camera in Zone R that I am allowed to look at.
+    What do they do in there all night?
+- id: m-pip-thermostat
+  kind: notice
+  board: General
+  when: ep3.d3
+  rel: "-30m"
+  from: P. Larkspur, Special Technical Services
+  subject: Break room temperature
+  body: |
+    Good morning to everybody on site.
+    We are sorry that the break room was colder than expected last night. We find 9 degrees very comfortable, but we understand that not everybody does. We have turned it up to 10.
+    Mr Purdy, your sandwich is quite safe. We have not touched it. We would not.
+    With kind regards,
+    P. Larkspur (Pip), for the night team
+- id: m-walt-thermostat
+  kind: ticket
+  board: Maintenance
+  when: ep3.d3
+  rel: "-15m"
+  from: W. Brennagh
+  subject: "MT-2311 Break room thermostat"
+  status: CLOSED
+  body: |
+    Thermostat reads 9 every morning. I set it to 20. It is 9 again by the next morning.
+    Today it says 10 and there is a note stuck to it that says "sorry".
+    Not a fault. Closing.

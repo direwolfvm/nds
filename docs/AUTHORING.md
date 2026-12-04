@@ -112,7 +112,7 @@ Never type an on-hand number. Stock is `base` plus the lines of every RECEIVED s
     - { name: P. Larkspur, dept: Special Technical Services, status: ON SHIFT, when: ep3.d2 }
 ```
 
-A column keyed `status` renders as a coloured status tag.
+A column keyed `status` renders as a coloured status tag. A column keyed `photo` takes a media asset id and shows it as a small picture that opens full size; until that asset is approved and released the cell reads "Not on file".
 
 ### Add a camera and footage
 
@@ -128,6 +128,8 @@ A column keyed `status` renders as a coloured status tag.
 ```
 
 The page draws the camera id, clock, REC lamp and scan lines over the picture; never generate overlay text into the media.
+
+List feeds oldest first. The screen opens on the last visible feed, so put `Live` after the old archive and before any later motion event: a new event is then what the family sees first. To place a new camera on the site plan, add its position to `MOUNT` in `src/components/FloorPlan.tsx`.
 
 ## Rehearsing
 

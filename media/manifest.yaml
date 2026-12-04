@@ -105,3 +105,227 @@
   prompt: A small white and blue plastic toy robot dog with round LED eyes, sitting.
   alt: Toy robot dog
   file: prod-robotdog-971b7db2bd16.jpg
+
+# ---- episode 3: cameras and personnel ---------------------------------------
+# The five nvr-ch* stills are the unlabelled channels of procedure RP-15 and then
+# each camera's anchor view. Their ids must not say which camera they are: the
+# browser sees the id. Which channel is which camera is in content/cameras.yaml.
+- id: nvr-ch1
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.open
+  assoc: "RP-15 channel 1; anchor view of CAM-04 (aisle C)"
+  look: cctv
+  place: aisle
+  size: 1536x1024
+  prompt: Night shift, nobody about. The camera is mounted high at the south end of one aisle and looks straight down its full length. Hanging from the ceiling in the middle of the picture, large and easy to read, is a square white sign with one bold black capital letter C and nothing else on it. No other letters or numbers anywhere. Every second strip light is off. A pallet jack is parked against the racking on the left. The far end of the aisle opens onto a cross aisle.
+  alt: Camera view down a warehouse aisle
+  file: nvr-ch1-ea072809ee33.jpg
+- id: nvr-ch2
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.open
+  assoc: "RP-15 channel 2; CAM-01 (yard mast) at night"
+  look: cctv
+  place: exterior
+  refs: [site-ext-01]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, from the tall mast across the truck yard. Now it is full night, black sky, light snow falling. No trucks. All four dock doors shut, the numbers 1 2 3 4 lit by the sodium lamps above them. The entrance porch on the left glows. The fence and the blue sign are in the foreground as before.
+  alt: Camera view of the yard at night
+  file: nvr-ch2-7a260b714f25.jpg
+- id: nvr-ch3
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.open
+  assoc: "RP-15 channel 3; anchor view of CAM-05 (break room)"
+  look: cctv
+  place: breakroom
+  size: 1536x1024
+  prompt: Night, the room is empty. The camera is high in one corner. A tall glass-fronted vending machine stands against the far wall, lit from inside, and is the brightest thing in the room; its top two rows are empty. The drip coffee machine is on the counter beside a sink. One laminate table with five mismatched chairs in the middle of the room. A small white thermostat on the wall by the door. The door is closed.
+  alt: Camera view of the break room
+  file: nvr-ch3-8787f042133f.jpg
+- id: nvr-ch4
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.open
+  assoc: "RP-15 channel 4; anchor view of CAM-03 (docks, inside)"
+  look: cctv
+  place: docks
+  refs: [dock-03-fault]
+  size: 1536x1024
+  prompt: Night shift, nobody about. Wide view from high on the opposite wall, inside the building, showing all four white roll-up dock doors in one row from left to right, each with one large black stencilled number painted on the door itself, 1 then 2 then 3 then 4, the same style of number and door as the reference image. All four doors are shut. Door 3 has a red tag hanging from its chain and frost along the bottom. Yellow bollards between the doors. Two empty pallets stacked near door 1.
+  alt: Camera view of the dock doors from inside
+  file: nvr-ch4-c3402793dab7.jpg
+- id: nvr-ch5
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.open
+  assoc: "RP-15 channel 5; anchor view of CAM-02 (entrance)"
+  look: cctv
+  refs: [site-ext-01]
+  size: 1536x1024
+  prompt: A different camera at the same building as the reference image. This one is fixed to the wall just above the small glazed entrance porch and looks down at it from close by. The porch is a small glass and aluminium box with a double glass door, lit warm from inside, a rubber mat and a boot brush outside it, a path trodden in the snow leading to the door. Pale grey-blue corrugated steel wall with a navy stripe at the roofline. No dock doors and no numbers in this picture. Beyond the porch a little of the snowy yard and the chain link fence. Full night, light snow falling.
+  alt: Camera view of the entrance
+  file: nvr-ch5-a89bdf9993ae.jpg
+- id: cam03-day
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "camera CAM-03 archive, day shift unloading"
+  look: cctv
+  place: docks
+  refs: [nvr-ch4]
+  people: true
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image. Day shift. Dock door 1 is open onto the back of a trailer and two adult workers are pulling a shrink-wrapped pallet of brown cartons out of it with a pallet jack. Doors 2, 3 and 4 are shut. Seen from behind and above, faces not clear.
+  alt: Dock doors during unloading
+  file: cam03-day-040671dabb99.jpg
+- id: cam05-day
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "camera CAM-05 archive, day shift break"
+  look: cctv
+  place: breakroom
+  refs: [nvr-ch3]
+  people: true
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image. Day shift break. Two adult workers of ordinary height sit at the table with mugs of coffee, one reading a newspaper. Their jackets hang on the chair backs. Faces not clear from this height.
+  alt: Break room during a day shift break
+  file: cam05-day-cb38cda400a6.jpg
+- id: cam01-night-quiet
+  kind: video
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "camera CAM-01 archive, a night with nothing on it"
+  from: nvr-ch2
+  motion: Snow blows across the empty yard in slow gusts and drifts past the lamps. Nothing else moves. No people, no vehicles.
+  file: cam01-night-quiet-d4d27e71f44a.mp4
+- id: cam04-short-figure
+  kind: video
+  status: approved
+  episode: ep3
+  when: ep3.d1
+  assoc: "camera CAM-04, 02:14 motion event"
+  from: nvr-ch1
+  motion: At the far end of the aisle a very short worker, about half the height of the first racking beam, in a navy jacket and a hard hat, walks briskly across the cross aisle from left to right and is gone. Nothing else moves.
+  file: cam04-short-figure-0b51f796af6d.mp4
+- id: id-voss
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "personnel record H. Voss"
+  look: badge
+  subject: voss
+  people: true
+  size: 1024x1024
+  prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
+  alt: Badge photo
+  file: id-voss-adea6f5ae333.jpg
+- id: id-purdy
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "personnel record D. Purdy"
+  look: badge
+  subject: purdy
+  people: true
+  size: 1024x1024
+  prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
+  alt: Badge photo
+  file: id-purdy-0dfcf4861133.jpg
+- id: id-raman
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "personnel record P. Raman"
+  look: badge
+  subject: raman
+  people: true
+  size: 1024x1024
+  prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
+  alt: Badge photo
+  file: id-raman-aec01eef67ac.jpg
+- id: id-brennagh
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "personnel record W. Brennagh"
+  look: badge
+  subject: brennagh
+  people: true
+  size: 1024x1024
+  prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
+  alt: Badge photo
+  file: id-brennagh-9ae8e74a31af.jpg
+- id: id-abernathy
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "personnel record J. Abernathy"
+  look: badge
+  subject: abernathy
+  people: true
+  size: 1024x1024
+  prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
+  alt: Badge photo
+  file: id-abernathy-cd8aae404d83.jpg
+- id: id-okoro
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.mapped
+  assoc: "personnel record S. Okoro"
+  look: badge
+  subject: okoro
+  people: true
+  size: 1024x1024
+  prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
+  alt: Badge photo
+  file: id-okoro-9e69531952f6.jpg
+- id: id-larkspur
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.d2
+  assoc: "personnel record P. Larkspur (framed too high on purpose)"
+  subject: larkspur
+  size: 1024x1024
+  prompt: Staff identity badge photograph taken at a security desk with a cheap fixed webcam, flat direct flash, plain off-white painted wall. The camera was left set up for a much taller person and nobody lowered it. Almost the whole picture is empty off-white wall. Only at the very bottom edge is the subject, cut off just below the eyes, so that all that shows is a navy knitted work hat pulled down over the ears, a fringe of sandy hair, raised eyebrows and two bright, cheerful eyes looking up at the lens. No nose, no mouth, no shoulders in frame.
+  alt: Badge photo, taken with the camera set too high
+  file: id-larkspur-0914f80ee515.jpg
+- id: cam05-sts-table
+  kind: image
+  status: approved
+  episode: ep3
+  when: ep3.d3
+  assoc: "start frame for clip cam05-breakroom-visit (not shown by itself)"
+  look: cctv
+  place: breakroom
+  refs: [nvr-ch3]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image. Night. Three very small adult workers, each about one metre tall, sit round the table on the ordinary chairs with their boots well clear of the floor. They wear the site's navy insulated work jackets with a hi-vis yellow band in a very small size, and yellow hard hats or hoods that cover their ears. They are ordinary people in proportion, only small, not children and not cartoonish. On the table are three mugs and a neat pile of red and white striped candy canes. They are talking quietly. The door is closed. Seen from above and behind, faces not clear.
+  alt: Break room at night
+  file: cam05-sts-table-7e1152a6a2ac.jpg
+- id: cam05-breakroom-visit
+  kind: video
+  status: approved
+  episode: ep3
+  when: ep3.d3
+  assoc: "camera CAM-05, 03:02 motion event"
+  from: cam05-sts-table
+  motion: The door opens and one tall adult worker in a navy jacket takes a step into the room, stops, looks at the three small workers at the table for a moment, then turns round and walks back out, closing the door. The three small workers turn their heads to watch and one gives a small polite wave.
+  file: cam05-breakroom-visit-a0863b52e0e4.mp4

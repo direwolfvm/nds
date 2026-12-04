@@ -11,7 +11,10 @@ system:
   build: "1183"
   vendor: Halvard Systems
 # Facility local time. Two hours behind the family (America/New_York).
-timezone: America/Edmonton
+# Not America/Edmonton: browsers with newer timezone data put Edmonton at UTC-6 in
+# December 2026 while this server's data says UTC-7, so the page clock and the camera
+# clock ran an hour ahead of every server-written time. Denver is UTC-7 in both.
+timezone: America/Denver
 tzLabel: FLT
 terminal: RT-07
 snapshot: "2026-12-03T23:58"

@@ -33,7 +33,7 @@ Video runs on controlpanel's GPU, which is shared. **All ComfyUI traffic goes th
 
 ## Visual reference library
 
-`media/style.yaml` is the library. A prompt is assembled as **look + place + your sentence + uniform (if `people: true`) + base**. Change a description there and every later asset follows.
+`media/style.yaml` is the library. A prompt is assembled as **look + place + your sentence + person (if `subject:` is set) + uniform (if `people: true`) + base**. Change a description there and every later asset follows.
 
 | Key | Fixes |
 |---|---|
@@ -41,18 +41,21 @@ Video runs on controlpanel's GPU, which is shared. **All ComfyUI traffic goes th
 | `looks.cctv` | Fixed high wide-angle security camera, dull colour, soft |
 | `looks.phone` | A worker's phone snapshot |
 | `looks.catalog` | Item on the grey steel inspection table |
+| `looks.badge` | Staff badge photo: head and shoulders, off-white wall, flat flash |
 | `places.exterior` | The building: grey-blue steel, navy roof stripe, exactly four dock doors numbered 1 to 4, glazed porch on the left, fence, tundra |
 | `places.docks` | Interior of the four docks; door 3 shut and tagged |
 | `places.aisle` | Blue and orange racking, yellow lane lines, hanging letter signs |
 | `places.breakroom` | Beige, drip coffee machine, vending machine, thermostat |
 | `people.uniform` | Navy insulated jacket with hi-vis band, grey trousers, lanyard badge |
+| `people.<name>` | One recurring person (`voss`, `purdy`, `raman`, `brennagh`, `abernathy`, `okoro`, `larkspur`). An asset with `subject: <name>` gets this block added to its prompt. |
 
 ### Keeping it the same place
 
 1. **Anchor stills.** Each camera has one approved still that defines its view (`site-ext-01` is CAM-01). Every later picture from that camera lists it under `refs:` and says "exactly the same camera position and framing as the reference image". `site-ext-02` was made this way.
 2. **Clips start from stills.** A clip's `from:` is an approved still, so the first frame is already on-model. Put only the movement in `motion:`.
 3. **Characters.** Generate one approved ID photo per recurring person first, then reference it for any scene they appear in. Descriptions belong in `media/style.yaml` under `people`.
-4. **Count things.** Dock doors (four), aisle letters, badge colour. Reject anything that miscounts.
+4. **Stills shown inside a procedure get neutral ids.** The browser sees the asset id in the picture's address, so the five RP-15 stills are `nvr-ch1` to `nvr-ch5`, not `cam04-...`. They are also the anchor views: `nvr-ch1` CAM-04, `nvr-ch2` CAM-01 (made from `site-ext-01`), `nvr-ch3` CAM-05, `nvr-ch4` CAM-03, `nvr-ch5` CAM-02.
+5. **Count things.** Dock doors (four), aisle letters, badge colour. Reject anything that miscounts.
 
 ### Security footage rules
 

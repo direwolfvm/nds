@@ -1,0 +1,20 @@
+# Episode 3 - Personnel and surveillance.
+- id: ep3.open
+  note: Power dip at 01:52. Recorder NVR-2 has lost its channel map; Sam cannot check the night entries. RP-15 becomes available.
+  at: "2026-12-12T07:00"
+  after: [ep2.d1]
+- id: ep3.mapped
+  note: RP-15 solved. Security & Surveillance (CAM-01 to CAM-05) and Personnel open. First night, ordinary footage only.
+  puzzles: [ep3.map]
+- id: ep3.d1
+  note: CAM-04, 02:14. A very short figure crosses the far end of aisle C.
+  after: [ep3.mapped]
+  delay: next 07:00
+- id: ep3.d2
+  note: Personnel gains Special Technical Services. Pip Larkspur, 104 cm, employer N.P. Secondment, badge photo mostly wall.
+  after: [ep3.d1]
+  delay: next 07:00
+- id: ep3.d3
+  note: CAM-05, 03:02. Three small staff in the break room at 9 C; Dale walks in and out. Sets up episode 4 (what happens in Zone R?).
+  after: [ep3.d2]
+  delay: next 07:00

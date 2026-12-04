@@ -55,6 +55,7 @@ export function validate(c: Content): string[] {
     if (!c.docs.some((d) => d.puzzle === p.id)) errs.push(`puzzle ${p.id}: no procedure document presents it`);
     if (!p.hints?.length) errs.push(`puzzle ${p.id}: no hints`);
     if (!p.wrong?.length) errs.push(`puzzle ${p.id}: no wrong-answer text`);
+    for (const it of p.items ?? []) if (it.media && !media.has(it.media)) errs.push(`puzzle ${p.id}: unknown media ${it.media}`);
     for (const f of p.feedback ?? []) { try { new RegExp(f.match); } catch { errs.push(`puzzle ${p.id}: bad feedback pattern ${f.match}`); } }
     // The authored solution must pass its own check.
     const input: Record<string, string> = {};

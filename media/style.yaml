@@ -14,6 +14,10 @@ looks:
     Plain inventory record photo: the item sits on a scuffed grey steel inspection table under flat
     fluorescent light in a warehouse, a blurred pallet rack behind it, shot straight on. Generic unbranded
     product, no logos, no packaging text.
+  badge: >-
+    Staff identity badge photograph taken at a security desk: head and shoulders, facing the camera,
+    against a plain off-white painted wall and nothing else, flat direct flash, slightly overexposed, a little soft, the
+    look of a cheap fixed webcam on a tripod. Ordinary person, not a model, no smile required.
 places:
   exterior: >-
     NDS Facility 14: one long, low, windowless warehouse clad in pale grey-blue corrugated steel with a
@@ -36,3 +40,24 @@ people:
   uniform: >-
     Staff wear navy insulated work jackets with a hi-vis yellow band, grey work trousers, safety boots
     and a white badge on a lanyard.
+  # One block per recurring person, keyed by the manifest's `subject`. Invented people.
+  voss: >-
+    A woman in her late fifties, short neat grey hair, rimless glasses, thin, upright, an unsmiling
+    level stare.
+  purdy: >-
+    A heavy-set man in his mid fifties, grey moustache, tired eyes, a navy baseball cap pushed back
+    on his head, the face of someone who has been asked to stand here for too long.
+  raman: >-
+    A woman in her early forties of South Asian heritage, black hair tied back tightly, a neutral,
+    exact expression, a pen clipped to her jacket pocket.
+  brennagh: >-
+    A lean, weathered man in his sixties, white stubble, deep lines, a grey wool watch cap, looking
+    just past the camera, unimpressed.
+  abernathy: >-
+    A woman in her fifties with curly auburn hair, reading glasses on a beaded chain round her neck,
+    mouth slightly open as if she was in the middle of saying something.
+  okoro: >-
+    A Black man in his thirties, close-cropped hair, a calm, careful, slightly doubtful expression,
+    a small notebook in his jacket pocket.
+  larkspur: >-
+    A young adult, very small in stature.

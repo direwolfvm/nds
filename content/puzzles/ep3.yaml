@@ -1,0 +1,66 @@
+# SERVER ONLY.
+# Each item carries the still its channel recorded. The answer is whichever camera in
+# content/cameras.yaml has that still as its live view (a test checks this), so the
+# still ids must stay neutral: the browser sees them.
+#   ch1 aisle (sign: C) / ch2 yard from the mast / ch3 break room (vending machine)
+#   ch4 dock doors from inside / ch5 entrance porch
+- id: ep3.map
+  code: RP-15
+  title: Camera Channel Assignment
+  module: system
+  available: ep3.open
+  kind: match
+  intro:
+    - "Recorder NVR-2 restarted after a power dip and lost its channel map. Five channels are still recording, but the recorder no longer knows which camera each one is. Nothing can be played back until it does."
+    - "Below is one picture from each channel. Tell the recorder where each picture was taken."
+  steps:
+    - "Look at each picture. Select a picture to see it full size."
+    - "Find the thing in the picture that shows where the camera is. It may be a number, a letter, a machine or a door."
+    - "Choose a camera position for each channel. Each position is used once."
+  items:
+    - { id: ch1, label: Channel 1, media: nvr-ch1 }
+    - { id: ch2, label: Channel 2, media: nvr-ch2 }
+    - { id: ch3, label: Channel 3, media: nvr-ch3 }
+    - { id: ch4, label: Channel 4, media: nvr-ch4 }
+    - { id: ch5, label: Channel 5, media: nvr-ch5 }
+  slots:
+    - { id: CAM-01, label: "CAM-01 Yard mast" }
+    - { id: CAM-02, label: "CAM-02 Entrance porch" }
+    - { id: CAM-03, label: "CAM-03 Docks, inside" }
+    - { id: CAM-04, label: "CAM-04 Aisle C" }
+    - { id: CAM-05, label: "CAM-05 Break room" }
+  answer: { ch1: CAM-04, ch2: CAM-01, ch3: CAM-05, ch4: CAM-03, ch5: CAM-02 }
+  submit: Assign channels
+  # The entry is checked as "ch1=CAM-04,ch2=CAM-01,..." in the order above. First match wins.
+  feedback:
+    - match: "(.*,)?ch\\d=(,.*)?"
+      text: "Assignment incomplete. Every channel needs a camera position."
+    - match: ".*=(CAM-0\\d).*=\\1.*"
+      text: "Assignment rejected. One camera position has been entered twice. Each position is used once."
+    - match: ".*ch2=CAM-03.*|.*ch4=CAM-01.*"
+      text: "Assignment rejected. Two channels show dock doors 1 to 4. One camera is outdoors in the snow. The other is indoors. CAM-03 is the indoor one."
+    - match: ".*ch2=CAM-02.*|.*ch5=CAM-01.*"
+      text: "Assignment rejected. Two channels are outdoors. CAM-01 is high on a mast and sees the whole building. CAM-02 is close to the front door."
+    - match: "ch1=(?!CAM-04).*"
+      text: "Assignment rejected at channel 1. Read the sign hanging over the aisle."
+    - match: ".*ch3=(?!CAM-05).*"
+      text: "Assignment rejected at channel 3. Look at the machines in that room."
+    - match: ".*ch2=(?!CAM-01).*"
+      text: "Assignment rejected at channel 2. That camera is outdoors and a long way up."
+    - match: ".*ch4=(?!CAM-03).*"
+      text: "Assignment rejected at channel 4. Count the doors and read their numbers."
+    - match: ".*ch5=(?!CAM-02).*"
+      text: "Assignment rejected at channel 5. Look at what the glass door belongs to."
+  wrong:
+    - "Assignment rejected. The pictures do not match the positions entered."
+    - "Assignment rejected. Check each channel in turn."
+  success: "Channel map accepted. Recorder NVR-2 is recording cameras CAM-01 to CAM-05. Playback available."
+  hints:
+    - auto: 3
+      from: "S. Okoro, Night Security (note left on RP-15)"
+      text: "Start with the easy one. Only one room on this site has a vending machine in it."
+    - auto: 6
+      from: "S. Okoro, Night Security (note left on RP-15)"
+      text: "Two of the pictures have the dock numbers in them. If there is snow on the ground, that camera is outside on the yard mast. If there is a concrete floor, it is inside. The aisle camera has a letter on a sign, right in the middle of the picture."
+    - from: "T. Rivera, Systems"
+      text: "Channel 1 is the aisle with the C sign. Channel 2 is the yard. Channel 3 is the break room. Channel 4 is the docks from inside. Channel 5 is the front door. I only know because Sam read them to me down the telephone."

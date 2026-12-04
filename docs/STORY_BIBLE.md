@@ -25,7 +25,7 @@ The site never says "game", never shows chapters, and never names Santa before e
 | Company | Northern Distribution Services (NDS) |
 | Facility | FAC-14 Tarn Ridge Transfer Station, Northern Region 3 |
 | Console | FACOPS 4.2.7 build 1183, by Halvard Systems |
-| Station time | "FLT", two hours behind New York (`America/Edmonton` in config) |
+| Station time | "FLT", two hours behind New York (`America/Denver` in config; not `America/Edmonton`, which browsers and the server disagree about for December 2026) |
 | Terminal | RT-07, class RT, clearance C0, operator "REMOTE OPERATOR (GUEST)" |
 | Weather | -20 to -35 C all season. This matters (see VCRS). |
 
@@ -40,7 +40,7 @@ The site never says "game", never shows chapters, and never names Santa before e
    |---------+-------------------------------------|      Apron (air freight) to the NE, CAM-06
    | Aisles A B C D E F G H  (pallet racking)      |      CAM-04 (aisle C, looking north)
    |                                               |==1   Truck docks 1-4 on the EAST wall
-   | Break room | Admin |                          |==2   CAM-03 (docks, interior)
+   | Break room | Admin |                          |==2   CAM-03 (docks, interior), CAM-05 (break room)
    +--[entrance]-----------------------------------+==3   (Dock 3 door frozen shut, MT-2291)
        CAM-02            yard, fence, gate  CAM-01  ==4   Dock 4 has a side door. Things come in by it.
 ```
@@ -70,6 +70,8 @@ Elves appear from episode 3. They are **Special Technical Services (STS)**, seco
 | **Tova Quickthorn** | Seasonal Liaison Lead | Speaks for the consignee. Signs the final message. |
 | **Nils Underhill** | VCRS Calibration Supervisor | Formal, footnotes everything. |
 | **Pip Larkspur** | VCRS Technician | Young, enthusiastic, the one caught on camera first. |
+
+Badges on record: Quickthorn STS-0401 (99 cm), Underhill STS-0402 (101 cm), Larkspur STS-0417 (104 cm). Pip signs notices "P. Larkspur (Pip), for the night team". NDS's own headcount is 44 across three shifts (day 24, swing 16, night 4); Personnel and the dashboard must agree.
 
 From 20 Dec the STS headcount grows from 11 to about 60.
 
@@ -106,7 +108,7 @@ Keep this list current; episode 6 pays it back.
 
 1. Restored the terminal by counting pallets at each dock (RP-7).
 2. Reopened procurement by rebuilding the entity key (RP-12).
-3. (ep3) Re-mapped the cameras.
+3. Re-mapped the cameras after the recorder lost its channel map (RP-15).
 4. (ep4) Re-calibrated VCRS-2.
 5. (ep5) Fixed the dispatch manifest.
 6. (ep6) Cleared the final dispatch.

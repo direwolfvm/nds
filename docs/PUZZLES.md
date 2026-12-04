@@ -68,9 +68,36 @@ Two other 3 Dec shipments (PO-40183, PO-40190) are not on the list; they are the
 
 **Hints.** After 3 tries: they all came in on 3 Dec. After 6: it starts with S, then L. Parent only: all six names ("I did not choose the word").
 
+## ep3.map — RP-15 Camera Channel Assignment
+
+| | |
+|---|---|
+| Kind | `match`, five channels, each shown as an unlabelled still with a list of camera positions under it |
+| Available | `ep3.open` |
+| Releases | `ep3.mapped` (Security & Surveillance, Personnel) and the chain after it |
+| **Answer** | **Channel 1 = CAM-04, 2 = CAM-01, 3 = CAM-05, 4 = CAM-03, 5 = CAM-02** |
+
+**Reasoning.** Each picture has one thing in it that says where the camera is.
+
+| Channel | Still | What to notice | Camera |
+|---|---|---|---|
+| 1 | `nvr-ch1` | A sign with the letter C hanging over the aisle | CAM-04 Aisle C |
+| 2 | `nvr-ch2` | Outdoors, from high up: the whole building, the fence, dock numbers 1 to 4 on the outside wall, snow | CAM-01 Yard mast |
+| 3 | `nvr-ch3` | The vending machine and the coffee machine | CAM-05 Break room |
+| 4 | `nvr-ch4` | Indoors: four doors with 1, 2, 3, 4 painted on them, concrete floor | CAM-03 Docks, inside |
+| 5 | `nvr-ch5` | Outdoors, close: the glass porch and its door, no dock numbers | CAM-02 Entrance porch |
+
+RP-15 lists what each camera position looks at, so nobody needs to have seen the building.
+
+**The traps.** Two pictures show the dock numbers (one from the yard, one from inside) and two are outdoors (yard and porch). Swapping either pair gets a reply that names the difference: "one camera is outdoors in the snow, the other is indoors" or "CAM-01 is high on a mast, CAM-02 is close to the front door". A position used twice, or a channel left blank, is called out as such. Any other mistake names the first wrong channel and what to look at in it.
+
+**Hints.** After 3 tries: only one room has a vending machine. After 6: snow means the yard mast, concrete floor means inside, and the aisle has a letter on a sign. Parent only: all five, from Tomas ("Sam read them to me down the telephone").
+
+**Keeping the answer on the server.** The browser receives each still as `/media/nvr-chN`, the channel label and the list of positions. The still ids say nothing about the camera, and no channel number equals its camera number. `content/cameras.yaml` is what ties a still to a camera (it is that camera's live view), and a test derives the answer from it and checks the Security screen's channel table agrees.
+
 ## Planned (not yet written)
 
-See `docs/EPISODE_PLAN.md`. `ep3.map` (match cameras to locations), `ep4.cal` (sequence of five symbols), `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
+See `docs/EPISODE_PLAN.md`. `ep4.cal` (sequence of five symbols), `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
 
 ## Puzzle kinds the engine supports
 
@@ -79,6 +106,6 @@ See `docs/EPISODE_PLAN.md`. `ep3.map` (match cameras to locations), `ep4.cal` (s
 | `code` | `fields`, `answers` (list of accepted values) | digits or letters; compared after stripping everything but A-Z 0-9 |
 | `select` | `options`, `answer` | one record from a list |
 | `sequence` | `symbols`, `answer` (ordered list) | one symbol per step |
-| `match` | `items`, `slots`, `answer` (map) | a slot for each item |
+| `match` | `items`, `slots`, `answer` (map) | a slot for each item. An item may carry `media: <asset id>`; the procedure page then shows that still above the item's list (only once the asset is approved and released). Use asset ids that do not give the answer away. Feedback patterns see the entry as `item=slot,item=slot,...` in `answer` order. |
 
 All take `feedback` (regular expressions on the normalized entry, first match wins), `wrong` (rotating fallback text), `success`, and `hints`.

@@ -1,0 +1,97 @@
+# Personnel. NDS headcount is 44 (it matches "Staff on site" on the dashboard and the
+# three shifts). STS adds 11 from ep3.d2. A test keeps these sums honest.
+- id: per-staff
+  module: personnel
+  title: Staff records
+  note: "Showing department leads and named contacts. Height is recorded for safety equipment sizing."
+  columns:
+    # Height sits next to the name so it is on screen at phone width without scrolling.
+    - { key: photo, label: Photo }
+    - { key: name, label: Name }
+    - { key: height, label: Height (cm), align: r }
+    - { key: role, label: Role }
+    - { key: employer, label: Employer }
+    - { key: badge, label: Badge }
+    - { key: dept, label: Department }
+    - { key: shift, label: Shift }
+  rows:
+    - { photo: id-voss, name: H. Voss, badge: N14-0003, role: Site Director, dept: Site Office, shift: Day, height: 168, employer: NDS }
+    - { photo: id-purdy, name: D. Purdy, badge: N14-0112, role: Receiving Supervisor, dept: Receiving, shift: Day, height: 181, employer: NDS }
+    - { photo: id-raman, name: P. Raman, badge: N14-0207, role: Inventory Control Lead, dept: Inventory Control, shift: Day, height: 163, employer: NDS }
+    - { photo: id-brennagh, name: W. Brennagh, badge: N14-0044, role: Maintenance Technician, dept: Maintenance, shift: Day and on call, height: 177, employer: NDS }
+    - { photo: id-abernathy, name: J. Abernathy, badge: N14-0231, role: Procurement Coordinator, dept: Procurement, shift: Day, height: 165, employer: NDS }
+    - { photo: id-okoro, name: S. Okoro, badge: N14-0310, role: Night Security, dept: Security, shift: Night, height: 185, employer: NDS }
+    - { name: T. Rivera, badge: CT-0090, role: Systems, dept: Systems, shift: Remote, height: "", employer: Halvard Systems (contract) }
+    - { name: T. Quickthorn, badge: STS-0401, role: Seasonal Liaison Lead, dept: Special Technical Services, shift: Night, height: 99, employer: N.P. Secondment, when: ep3.d2 }
+    - { name: N. Underhill, badge: STS-0402, role: VCRS Calibration Supervisor, dept: Special Technical Services, shift: Night, height: 101, employer: N.P. Secondment, when: ep3.d2 }
+    - { photo: id-larkspur, name: P. Larkspur, badge: STS-0417, role: VCRS Technician, dept: Special Technical Services, shift: Night, height: 104, employer: N.P. Secondment, when: ep3.d2 }
+- id: per-depts
+  module: personnel
+  title: Departments
+  columns:
+    - { key: dept, label: Department }
+    - { key: lead, label: Lead }
+    - { key: staff, label: Staff, align: r }
+    - { key: employer, label: Employer }
+    - { key: note, label: Note }
+  rows:
+    - { dept: Receiving, lead: D. Purdy, staff: 16, employer: NDS, note: "" }
+    - { dept: Inventory Control, lead: P. Raman, staff: 7, employer: NDS, note: "" }
+    - { dept: Yard and Outbound, lead: "(vacant)", staff: 6, employer: NDS, note: "Reports to the Site Director until the collection window." }
+    - { dept: Site Office, lead: H. Voss, staff: 5, employer: NDS, note: "" }
+    - { dept: Security, lead: S. Okoro (nights), staff: 5, employer: NDS, note: "" }
+    - { dept: Maintenance, lead: W. Brennagh, staff: 3, employer: NDS, note: "" }
+    - { dept: Procurement, lead: J. Abernathy, staff: 2, employer: NDS, note: "" }
+    - { dept: Systems, lead: T. Rivera, staff: 0, employer: Halvard Systems (contract), note: "Remote. Not counted on site." }
+    - { dept: Special Technical Services, lead: T. Quickthorn, staff: 11, employer: N.P. Secondment, note: "Seconded each season. Zone R.", when: ep3.d2 }
+- id: per-shifts
+  module: personnel
+  title: Shifts
+  columns:
+    - { key: shift, label: Shift }
+    - { key: hours, label: Hours }
+    - { key: staff, label: Staff, align: r }
+    - { key: lead, label: Shift lead }
+    - { key: note, label: Note }
+  rows:
+    - { shift: Day, hours: "06:00 to 14:00", staff: 24, lead: D. Purdy, note: "" }
+    - { shift: Swing, hours: "14:00 to 22:00", staff: 16, lead: R. Kowalczyk, note: "" }
+    - { shift: Night, hours: "22:00 to 06:00", staff: 4, lead: S. Okoro, note: "" }
+    - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door.", when: ep3.d2 }
+- id: per-org
+  module: personnel
+  title: Reporting lines
+  columns:
+    - { key: name, label: Name }
+    - { key: role, label: Role }
+    - { key: to, label: Reports to }
+  rows:
+    - { name: H. Voss, role: Site Director, to: "Regional Office, Northern Region 3" }
+    - { name: D. Purdy, role: Receiving Supervisor, to: H. Voss }
+    - { name: P. Raman, role: Inventory Control Lead, to: H. Voss }
+    - { name: W. Brennagh, role: Maintenance Technician, to: H. Voss }
+    - { name: J. Abernathy, role: Procurement Coordinator, to: H. Voss }
+    - { name: S. Okoro, role: Night Security, to: H. Voss }
+    - { name: T. Rivera, role: Systems, to: Halvard Systems }
+    - { name: T. Quickthorn, role: Seasonal Liaison Lead, to: The consignee, when: ep3.d2 }
+    - { name: N. Underhill, role: VCRS Calibration Supervisor, to: T. Quickthorn, when: ep3.d2 }
+    - { name: P. Larkspur, role: VCRS Technician, to: N. Underhill, when: ep3.d2 }
+- id: sec-channels
+  module: security
+  title: Recorder NVR-2 channels
+  note: "Channels 6 to 9 are held by Special Technical Services and are switched on for the collection window."
+  columns:
+    - { key: ch, label: Channel, align: r }
+    - { key: cam, label: Camera }
+    - { key: pos, label: Position }
+    - { key: status, label: Status }
+  rows:
+    - { ch: 1, cam: CAM-04, pos: Aisle C, status: ONLINE }
+    - { ch: 2, cam: CAM-01, pos: Yard mast, status: ONLINE }
+    - { ch: 3, cam: CAM-05, pos: Break room, status: ONLINE }
+    - { ch: 4, cam: CAM-03, pos: "Docks, inside", status: ONLINE }
+    - { ch: 5, cam: CAM-02, pos: Entrance porch, status: ONLINE }
+    - { ch: 6, cam: CAM-06, pos: Apron, status: WAITING }
+    - { ch: 7, cam: CAM-07, pos: Zone R, status: RESTRICTED }
+    - { ch: 8, cam: CAM-08, pos: Zone S, status: WAITING }
+    - { ch: 9, cam: CAM-09, pos: Pad 9, status: WAITING }

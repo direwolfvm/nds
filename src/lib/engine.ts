@@ -140,6 +140,8 @@ export function check(content: Content, puzzleId: string, input: Record<string, 
     const want = p.answer as Record<string, string>;
     given = Object.keys(want).map((k) => `${k}=${input[k] ?? ""}`).join(",");
     ok = Object.entries(want).every(([k, v]) => input[k] === v);
+    // The item ids are part of `given`, so an untouched form is judged by its values.
+    if (Object.keys(want).every((k) => !input[k])) given = "";
   }
   if (ok) return { ok, text: p.success };
   if (!given.replace(/[,=]/g, "")) return { ok, text: "No value entered." };
