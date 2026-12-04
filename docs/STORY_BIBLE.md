@@ -73,6 +73,8 @@ Elves appear from episode 3. They are **Special Technical Services (STS)**, seco
 
 Badges on record: Quickthorn STS-0401 (99 cm), Underhill STS-0402 (101 cm), Larkspur STS-0417 (104 cm). Pip signs notices "P. Larkspur (Pip), for the night team". NDS's own headcount is 44 across three shifts (day 24, swing 16, night 4); Personnel and the dashboard must agree.
 
+O. Bramblewick (STS) signs for night deliveries at the Dock 4 side door, with a drawing. Zone R counts: 480 hold cases before the 15 Dec fault, 494 after the queue was cleared on the 16th, 525 by `ep4.d3`.
+
 From 20 Dec the STS headcount grows from 11 to about 60.
 
 ## The consignee and the demand
@@ -109,7 +111,7 @@ Keep this list current; episode 6 pays it back.
 1. Restored the terminal by counting pallets at each dock (RP-7).
 2. Reopened procurement by rebuilding the entity key (RP-12).
 3. Re-mapped the cameras after the recorder lost its channel map (RP-15).
-4. (ep4) Re-calibrated VCRS-2.
+4. Re-calibrated VCRS-2 after the calibration card went missing (RP-21: Snowflake, Moon, Star, Tree, Diamond).
 5. (ep5) Fixed the dispatch manifest.
 6. (ep6) Cleared the final dispatch.
 

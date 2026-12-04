@@ -57,7 +57,9 @@
     - { shift: Day, hours: "06:00 to 14:00", staff: 24, lead: D. Purdy, note: "" }
     - { shift: Swing, hours: "14:00 to 22:00", staff: 16, lead: R. Kowalczyk, note: "" }
     - { shift: Night, hours: "22:00 to 06:00", staff: 4, lead: S. Okoro, note: "" }
-    - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door.", when: ep3.d2 }
+    - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door.", when: ep3.d2, until: ep4.open }
+    # Clue for RP-21: stage 3. If episode 4 opens before ep3.d2 the row still appears, from ep4.open.
+    - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door. Note added by T. Quickthorn: calibration stage 3 is the Star.", when: ep4.open }
 - id: per-org
   module: personnel
   title: Reporting lines
@@ -92,6 +94,7 @@
     - { ch: 4, cam: CAM-03, pos: "Docks, inside", status: ONLINE }
     - { ch: 5, cam: CAM-02, pos: Entrance porch, status: ONLINE }
     - { ch: 6, cam: CAM-06, pos: Apron, status: WAITING }
-    - { ch: 7, cam: CAM-07, pos: Zone R, status: RESTRICTED }
+    - { ch: 7, cam: CAM-07, pos: Zone R, status: RESTRICTED, until: ep4.calibrated }
+    - { ch: 7, cam: CAM-07, pos: Zone R, status: ONLINE, when: ep4.calibrated }
     - { ch: 8, cam: CAM-08, pos: Zone S, status: WAITING }
     - { ch: 9, cam: CAM-09, pos: Pad 9, status: WAITING }

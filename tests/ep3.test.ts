@@ -40,7 +40,7 @@ describe("RP-15 camera channel assignment", () => {
     for (const it of pz.items!) expect(rows.find((r) => `ch${r.ch}` === it.id)!.cam).toBe(answer[it.id]);
   });
   it("offers exactly the five cameras as positions", () => {
-    expect(pz.slots!.map((s) => s.id).sort()).toEqual(content.cameras.map((c) => c.id).sort());
+    expect(pz.slots!.map((s) => s.id).sort()).toEqual(content.cameras.filter((c) => c.when === "ep3.mapped").map((c) => c.id).sort());
   });
   it("gives nothing away in what the browser is sent", () => {
     for (const it of pz.items!) {
@@ -61,7 +61,7 @@ describe("RP-15 camera channel assignment", () => {
     expect(text({ ...answer, ch5: answer.ch1 })).toMatch(/twice/);
     expect(check(content, "ep3.map", {}, 1).text).toBe("No value entered.");
     // Every wrong complete map gets some reason other than the rotating fallback.
-    const cams = content.cameras.map((c) => c.id);
+    const cams = content.cameras.filter((c) => c.when === "ep3.mapped").map((c) => c.id);
     const perms = (xs: string[]): string[][] => xs.length < 2 ? [xs] : xs.flatMap((x, i) => perms([...xs.slice(0, i), ...xs.slice(i + 1)]).map((r) => [x, ...r]));
     for (const p of perms(cams)) {
       const input = Object.fromEntries(Object.keys(answer).map((k, i) => [k, p[i]]));
@@ -104,7 +104,7 @@ describe("episode 3 disclosure", () => {
   it("every episode 3 asset waits for an episode 3 event", () => {
     for (const a of content.media.filter((x) => x.episode === "ep3")) expect(a.when, a.id).toMatch(/^ep3\./);
     // Anything a camera shows is hidden at least until the cameras are.
-    for (const cam of content.cameras) expect(cam.when).toBe("ep3.mapped");
+    for (const cam of content.cameras.filter((c) => /^CAM-0[1-5]$/.test(c.id))) expect(cam.when).toBe("ep3.mapped");
   });
   it("after opening, shows the five stills and the procedure but no cameras or staff", () => {
     const now = at("2026-12-12T07:05");

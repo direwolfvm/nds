@@ -1,0 +1,110 @@
+# Restricted Processing. One hold case = one pallet, 12:1 in each direction, so
+# 1/1728 of the volume: a 1.44 m3 pallet becomes about 0.0008 m3. 480 make 0.4 m3,
+# which is the figure Priya is given at ep4.open. tests/ep4.test.ts checks the arithmetic.
+- id: rpz-unit
+  module: zoner
+  title: Unit VCRS-2
+  note: "Volumetric Cargo Reduction System. Owner: Special Technical Services."
+  columns:
+    - { key: k, label: Item }
+    - { key: v, label: Value }
+  rows:
+    - { k: Unit, v: "VCRS-2 (VCRS-1 was retired in 1998)" }
+    - { k: State, v: CYCLING }
+    - { k: Reduction ratio, v: "12 to 1 in each direction. A foot becomes an inch." }
+    - { k: Goes in, v: "One pallet in an R-crate" }
+    - { k: Comes out, v: "One hold case, about the size of a lunchbox" }
+    - { k: Calibration, v: "Five stages. Last entered from terminal RT-07." }
+    - { k: Restoration, v: "By the consignee, at destination. Never on this site." }
+- id: rpz-cycles
+  module: zoner
+  title: Cycle log
+  columns:
+    - { key: cycle, label: Cycle }
+    - { key: date, label: Date }
+    - { key: load, label: Pallet contents }
+    - { key: vin, label: "In (m3)", align: r }
+    - { key: vout, label: "Out (m3)", align: r }
+    - { key: band, label: Hold case band }
+    - { key: status, label: Status }
+  rows:
+    - { cycle: "0478", date: 15 DEC, load: "Board Game, Moose Crossing", vin: "1.44", vout: "0.0008", band: "Yellow (Zone D)", status: COMPLETE }
+    - { cycle: "0479", date: 15 DEC, load: "Dinosaur Figures, Set of 12", vin: "1.44", vout: "0.0008", band: "Purple (Zone F)", status: COMPLETE }
+    - { cycle: "0480", date: 15 DEC, load: "Die-cast Cars, 10 pack", vin: "1.44", vout: "0.0008", band: "Red (Zone C)", status: COMPLETE }
+    - { cycle: "—", date: 15 DEC, load: "—", vin: "", vout: "", band: "", status: "FAULT: CAL SEQ LOST" }
+    - { cycle: "0481", date: Today, load: "Building Bricks Tub, 500 pc", vin: "1.44", vout: "0.0008", band: "Blue (Zone B)", status: COMPLETE, until: ep4.d1 }
+    - { cycle: "0481", date: 16 DEC, load: "Building Bricks Tub, 500 pc", vin: "1.44", vout: "0.0008", band: "Blue (Zone B)", status: COMPLETE, when: ep4.d1 }
+    - { cycle: "0482 to 0494", date: 16 DEC, load: "13 pallets from the queue at the door", vin: "18.72", vout: "0.0104", band: Mixed, status: COMPLETE }
+    - { cycle: "0495 to 0525", date: Overnight, load: "31 pallets, Zones A and G", vin: "44.64", vout: "0.0248", band: "Green (A), Orange (G)", status: COMPLETE, when: ep4.d3 }
+- id: rpz-store
+  module: zoner
+  title: Hold case store
+  columns:
+    - { key: photo, label: Photo }
+    - { key: k, label: Item }
+    - { key: count, label: Hold cases, align: r }
+    - { key: room, label: Room taken up }
+    - { key: temp, label: Store temperature }
+  rows:
+    - { photo: holdcase-01, k: "Zone R, four shelves", count: 494, room: "0.4 cubic metres", temp: "-18 C. Must stay below -10 C.", until: ep4.d3 }
+    - { photo: holdcase-01, k: "Zone R and Zone S", count: 525, room: "0.4 cubic metres", temp: "-18 C. Must stay below -10 C.", when: ep4.d3 }
+- id: rpz-rules
+  module: zoner
+  when: ep4.d1
+  title: Operating rules, as posted on the unit
+  columns:
+    - { key: n, label: Rule, align: r }
+    - { key: rule, label: "" }
+  rows:
+    - { n: 1, rule: "One pallet, one R-crate, one cycle. Do not stack." }
+    - { n: 2, rule: "Nothing living. Check the pallet for mice. Check it again." }
+    - { n: 3, rule: "Nothing wet over one litre, no loose batteries, nothing warm." }
+    - { n: 4, rule: "NO FOOD. (See the notice in the frame.)" }
+    - { n: 5, rule: "A hold case stays below -10 C. Above that it grows back, and it does not ask first." }
+    - { n: 6, rule: "A hold case is good for 72 hours out of the store. Collection is planned around this. Do not be late." }
+    - { n: 7, rule: "No member of the calibration crew may tell another the stage they hold." }
+    - { n: 8, rule: "Restoration is done by the consignee at destination. Do not try it here. Do not try it at home." }
+    - { n: 9, rule: "If the lights dip, that is normal. If the coffee machine complains, that is also normal." }
+
+# Engineering & Maintenance.
+- id: eng-equipment
+  module: engineering
+  title: Equipment register
+  columns:
+    - { key: tag, label: Tag }
+    - { key: item, label: Equipment }
+    - { key: loc, label: Location }
+    - { key: owner, label: Owner }
+    - { key: status, label: Status }
+    - { key: note, label: Note }
+  rows:
+    - { tag: DD-01, item: Dock door 1, loc: Receiving, owner: Maintenance, status: OK, note: "" }
+    - { tag: DD-02, item: Dock door 2, loc: Receiving, owner: Maintenance, status: OK, note: "" }
+    - { tag: DD-03, item: Dock door 3, loc: Receiving, owner: Maintenance, status: FAULT, note: "MT-2291. Frozen to the sill. Part on order since 1 DEC." }
+    - { tag: DD-04, item: Dock door 4, loc: Receiving, owner: Maintenance, status: OK, note: "Side door latch replaced twice. It is not the latch." }
+    - { tag: FL-01, item: Forklift 1, loc: Warehouse, owner: Receiving, status: OK, note: "" }
+    - { tag: FL-02, item: Forklift 2, loc: Warehouse, owner: Receiving, status: OK, note: "Beeps." }
+    - { tag: LP-01, item: Label printer, loc: Receiving desk, owner: Receiving, status: OK, note: "See RP-3. It is always the ribbon." }
+    - { tag: CM-01, item: Coffee machine, loc: Break room, owner: Maintenance, status: FAULT, note: "MT-2288. Resets when VCRS-2 cycles.", until: ep4.d2 }
+    - { tag: CM-01, item: Coffee machine, loc: Break room, owner: Maintenance, status: OK, note: "MT-2288 closed. On its own circuit.", when: ep4.d2 }
+    - { tag: TH-02, item: Thermostat, loc: Break room, owner: Maintenance, status: OK, note: "Set to 20. Reads 10. Not a fault (MT-2311)." }
+    - { tag: YL-06, item: Yard light 6, loc: Yard, owner: Maintenance, status: FAULT, note: "Flickers. Worse when VCRS-2 cycles." }
+    - { tag: VCRS-2, item: Volumetric Cargo Reduction System, loc: Zone R, owner: Special Technical Services, status: OK, note: "Not maintained by this department. Do not open the panels." }
+    - { tag: VCRS-1, item: Volumetric Cargo Reduction System, loc: "—", owner: Special Technical Services, status: RETIRED, note: "1998. No record of where it went. It may be quite small." }
+- id: eng-sensors
+  module: engineering
+  title: Sensor readings
+  columns:
+    - { key: sensor, label: Sensor }
+    - { key: loc, label: Location }
+    - { key: reading, label: Reading }
+    - { key: limit, label: Limit }
+    - { key: status, label: Status }
+  rows:
+    - { sensor: T-01, loc: Warehouse, reading: "14 C", limit: "10 to 20 C", status: OK }
+    - { sensor: T-02, loc: Break room, reading: "10 C", limit: "18 to 22 C", status: WARN }
+    - { sensor: T-03, loc: Zone R hold case store, reading: "-18 C", limit: "Below -10 C", status: OK }
+    - { sensor: T-04, loc: Zone S, reading: "-21 C", limit: "Below -10 C", status: OK }
+    - { sensor: T-05, loc: Outside, reading: "-31 C", limit: "—", status: OK }
+    - { sensor: P-01, loc: Main supply, reading: "Dips to 71% for 4 seconds, each cycle", limit: "Above 90%", status: WARN }
+    - { sensor: V-01, loc: Zone R floor, reading: "Hum, low", limit: "—", status: OK }

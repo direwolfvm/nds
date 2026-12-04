@@ -79,7 +79,14 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
         <button>Search</button>
       </form>
       {zone === "R" ? (
-        <div className="err"><h2>Access denied</h2><div className="body"><p>Zone R stock is not counted by Inventory Control. Owner: Special Technical Services.</p></div></div>
+        w.flags.zoneR ? (
+          <Panel title="Zone R">
+            <p>Zone R stock is held as hold cases and is counted by Special Technical Services, not by Inventory Control. One hold case is one pallet. Room taken up: 0.4 cubic metres.</p>
+            <p>See <Link href="/m/zoner">Restricted Processing</Link>.</p>
+          </Panel>
+        ) : (
+          <div className="err"><h2>Access denied</h2><div className="body"><p>Zone R stock is not counted by Inventory Control. Owner: Special Technical Services.</p></div></div>
+        )
       ) : (
         <Panel title={`Stock on hand (${list.length} of ${rows.length} SKUs)`} flush>
           <div className="scroll"><table>

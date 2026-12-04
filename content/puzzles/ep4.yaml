@@ -1,0 +1,60 @@
+# SERVER ONLY.
+# Each stage is written down in a different record that is already open at ep4.open:
+#   1 Snowflake  ticket m-nils-stage1 (Maintenance board)
+#   2 Moon       photo cal-note, attached to m-pip-stage2 (the sticky note on the vending machine)
+#   3 Star       Personnel > Shifts, STS row
+#   4 Tree       Receiving, RCV-1215-01 delivery note
+#   5 Diamond    System Status > Scheduled jobs, VCRS-TLM
+# Ring and Wave are never mentioned anywhere. tests/ep4.test.ts checks every clue is where this says.
+- id: ep4.cal
+  code: RP-21
+  title: VCRS Calibration Sequence
+  module: system
+  available: ep4.open
+  kind: sequence
+  intro:
+    - "Unit VCRS-2 has lost its calibration sequence and will not cycle. The sequence has five stages. Each stage is one symbol."
+    - "The calibration card is missing. The crew have each written down the one stage they know, in five different places."
+  steps:
+    - "Find the five stages. Look on the notice boards, in Receiving, in Personnel and under Scheduled jobs on System Status."
+    - "Each one says which stage it is: stage 1, stage 2, stage 3, stage 4 or stage 5."
+    - "Choose the symbol for each stage, in order from 1 to 5."
+  symbols:
+    - { id: diamond, label: Diamond, glyph: "◆" }
+    - { id: moon, label: Moon, glyph: "☾" }
+    - { id: ring, label: Ring, glyph: "○" }
+    - { id: snow, label: Snowflake, glyph: "❄" }
+    - { id: star, label: Star, glyph: "★" }
+    - { id: tree, label: Tree, glyph: "▲" }
+    - { id: wave, label: Wave, glyph: "≈" }
+  answer: [snow, moon, star, tree, diamond]
+  submit: Calibrate
+  # The entry is checked as "snow,moon,star,tree,diamond". First match wins.
+  feedback:
+    - match: "(.*,)?(,.*)?"
+      text: "Calibration not started. Every stage needs a symbol."
+    - match: "(?=.*snow)(?=.*moon)(?=.*star)(?=.*tree)(?=.*diamond).*"
+      text: "Calibration stopped. These are the right five symbols in the wrong order. Check which stage each one belongs to."
+    - match: "(?!snow).*"
+      text: "Calibration stopped at stage 1. N. Underhill wrote stage 1 on the Maintenance board."
+    - match: "[a-z]+,(?!moon).*"
+      text: "Calibration stopped at stage 2. P. Larkspur left stage 2 on a note in the break room. There is a photograph of it on the notice boards."
+    - match: "[a-z]+,[a-z]+,(?!star).*"
+      text: "Calibration stopped at stage 3. T. Quickthorn wrote stage 3 in Personnel, on the shift list."
+    - match: "[a-z]+,[a-z]+,[a-z]+,(?!tree).*"
+      text: "Calibration stopped at stage 4. Stage 4 came in on a delivery. Look in Receiving."
+    - match: "[a-z]+,[a-z]+,[a-z]+,[a-z]+,(?!diamond).*"
+      text: "Calibration stopped at stage 5. Nobody on the crew knows stage 5. The unit recorded it. Look at Scheduled jobs on System Status."
+  wrong:
+    - "Calibration stopped. The sequence is not correct."
+    - "Calibration stopped. Check each stage in turn."
+  success: "Calibration sequence accepted. VCRS-2 is cycling. Reduction ratio 12 to 1."
+  hints:
+    - auto: 3
+      from: "N. Underhill, Special Technical Services (note left on RP-21)"
+      text: "If I may. Stage 1 is on the Maintenance board under my own name. Stage 2 is in a photograph that Pip posted on the General board. Please look closely at the yellow note in the picture."
+    - auto: 6
+      from: "N. Underhill, Special Technical Services (note left on RP-21)"
+      text: "Stage 3 is in Personnel, in the list of shifts, on our own line. Stage 4 is in Receiving, on the delivery of barcode labels that came on 15 DEC. Stage 5 is on System Status, in the list of scheduled jobs, on the line for VCRS-2."
+    - from: "T. Rivera, Systems"
+      text: "Snowflake, Moon, Star, Tree, Diamond. Nils is not allowed to tell you, so he told me, and I am not on the crew. He would like it known that this is within the rules."

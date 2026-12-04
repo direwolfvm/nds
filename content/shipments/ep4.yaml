@@ -1,0 +1,14 @@
+# The barcode label delivery carries the stage 4 clue for RP-21 in its delivery note.
+- id: RCV-1215-01
+  when: ep4.open
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40391
+  via: Greenmantle Supply Group
+  pallets: 1
+  lines: [{ sku: FS-H-9010, qty: 200 }]
+  stages:
+    - status: RECEIVED
+      dock: 4
+      ts: "2026-12-15T22:20"
+      note: "Signed for at the Dock 4 side door by O. Bramblewick (STS). The signature box has a drawing of a tree in it. Written beside it: calibration stage 4 is the Tree. Do not lose this."

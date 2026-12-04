@@ -2,7 +2,7 @@
 
 **Spoilers.** Times are America/New_York. Dates are the plan, not a promise: every event can be moved or held (see `docs/OPERATIONS.md`).
 
-Status: **episodes 1, 2 and 3 are written and tested. All of episode 3's media is approved; none of it has been published to the bucket yet (`npm run media -- publish`). Episodes 4 to 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
+Status: **episodes 1 to 4 are written and tested. Episode 4's stills are approved; check `npm run media -- list` for its two clips and for anything not yet published to the bucket (`npm run media -- publish`). Episodes 5 and 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
 
 Each episode follows the same cycle: something changes, it creates a problem, the family investigates, solves a procedure, gets a reward, then more arrives over the next days and a new question is left hanging.
 
@@ -49,14 +49,19 @@ Media: five channel stills (`nvr-ch1` to `nvr-ch5`, approved), two day-shift arc
 
 Hanging question: what do they do in Zone R all night?
 
-## Episode 4: Restricted processing (16 Dec) — to write
+## Episode 4: Restricted processing (16 Dec) — built
 
-- **Trigger.** Priya's count: 480 pallets moved to Zone R, and Zone R reports 0.4 cubic metres. Maintenance alert: `VCRS-2 CAL SEQ LOST`. Nils Underhill posts, politely, that the calibration card is "not presently where it is kept".
-- **Puzzle `ep4.cal` (kind `sequence`), procedure RP-21 VCRS Calibration.** Five stages, five symbols. Each stage's symbol is on a different record: the equipment plate photo (stage 1), a maintenance ticket, the sensor log's colour column, a hold-case label, a sticky note on CAM-07. Put them in stage order.
-- **Unlock.** Engineering & Maintenance and Restricted Processing (equipment records, VCRS operating rules, sensor readings).
-- **Payoff.** CAM-07 clip: a pallet goes into VCRS-2 and comes out the size of a lunchbox. Pip carries it off under one arm.
-- **Follow-ups.** d1: the VCRS rule sheet (cold, 72 hours, no food, the sandwich incident). d2: Walt is finally allowed in, to fix the coffee machine circuit; his ticket is one line long. d3: STS headcount request, 11 to 60, "for collection".
-- **Hanging question.** Where does it all go, and how?
+| Event | When | What appears |
+|---|---|---|
+| `ep4.open` | 16 Dec 07:00, after `ep3.d1` | Priya: 480 pallets have gone into Zone R and STS say they take up 0.4 cubic metres. Alert `VCRS-2 CAL SEQ LOST`. Nils: the calibration card is "not presently where it is kept"; the crew have each written their stage down somewhere. Dale: 14 pallets queued at the Zone R door. Walt: the coffee machine has stopped resetting and he does not like it. Procedure RP-21. Engineering and Restricted Processing refusals now point at RP-21. |
+| `ep4.calibrated` | RP-21 solved | Engineering & Maintenance (equipment register, sensor readings). Restricted Processing (unit VCRS-2, cycle log, hold case store with a photo). CAM-07 Zone R: live view and two archive clips of cycle 0481, a pallet going in and a lunchbox-sized hold case being carried off. Nils thanks "the operators of terminal 7". The coffee machine resets again. Inventory's Zone R filter explains hold cases instead of refusing. |
+| `ep4.d1` | next 07:00 | Dale has watched the camera twice and goes to sit in his truck. Priya's count: 494 hold cases on four shelves. Pip posts the operating rules (cold, 72 hours, no food, restoration by the consignee only). |
+| `ep4.d2` | next 07:00 | Voss will not be taking questions. Walt is let in, moves the coffee machine to its own circuit and closes MT-2288 in one line. Nils explains rule 4: the sandwich. |
+| `ep4.d3` | next 07:00 | Tova Quickthorn's first notice: STS grows from 11 to 60 from 20 Dec, "for collection". June needs 49 more pairs of XXS boots. CAM-07 shift change. Sam: no outbound truck all season, and the north door opens onto a square of snow. |
+
+Media: `cal-note` (the stage 2 clue), `cam07-idle` (the anchor for every Zone R picture), start frames `cam07-in` and `cam07-out`, clips `cam07-cycle-in` and `cam07-cycle-out`, `holdcase-01`, `cam07-crew`. The shrink is shown as two clips, in and out, because one image-to-video clip cannot change the size of an object convincingly.
+
+Hanging question: where does it all go, and how?
 
 ## Episode 5: Collection preparations (20 Dec) — to write
 

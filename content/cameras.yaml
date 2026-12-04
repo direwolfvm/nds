@@ -38,3 +38,12 @@
     - { label: "Day shift break", rel: "-19h", media: cam05-day, note: "Day shift break." }
     - { label: Live, live: true, media: nvr-ch3 }
     - { when: ep3.d3, label: "Motion event", rel: "-118m", media: cam05-breakroom-visit, note: "Motion event 03:02. Break room. Room temperature 9 C. Flagged by S. Okoro." }
+- id: CAM-07
+  when: ep4.calibrated
+  label: Zone R
+  location: Zone R, VCRS-2
+  feeds:
+    - { label: "Cycle 0481, pallet in", rel: "+6m", media: cam07-cycle-in, note: "Cycle 0481. One pallet, Building Bricks Tub, enters the unit from the left." }
+    - { label: "Cycle 0481, hold case out", rel: "+7m", media: cam07-cycle-out, note: "Cycle 0481. One hold case leaves the unit on the right. Blue band." }
+    - { when: ep4.d3, label: "Night shift, shift change", rel: "-6h", media: cam07-crew, note: "Calibration crew at the unit. No fault." }
+    - { label: Live, live: true, media: cam07-idle }
