@@ -14,4 +14,7 @@
 - { id: VCRS-TLM, name: VCRS-2 telemetry, schedule: Continuous, status: RESTRICTED, last: "—", detail: Owner Special Technical Services., until: ep4.open }
 - { id: VCRS-TLM, name: VCRS-2 telemetry, schedule: Continuous, status: FAULT, last: "15 DEC 21:40", detail: "CAL SEQ LOST. Unit will not cycle. Last symbol recorded before the loss: stage 5, DIAMOND.", when: ep4.open, until: ep4.calibrated }
 - { id: VCRS-TLM, name: VCRS-2 telemetry, schedule: Continuous, status: OK, last: Running, detail: "Calibrated from terminal RT-07. Ratio 12 to 1.", when: ep4.calibrated }
-- { id: COLL-WIN, name: Collection window confirmation, schedule: Seasonal, status: WAITING, last: "24 DEC 2025", detail: Awaiting consignee. }
+- { id: COLL-WIN, name: Collection window confirmation, schedule: Seasonal, status: WAITING, last: "24 DEC 2025", detail: Awaiting consignee., until: ep5.open }
+- { id: COLL-WIN, name: Collection window confirmation, schedule: Seasonal, status: OK, last: "20 DEC 01:00", detail: "Confirmed by the consignee. 20 DEC to 24 DEC. Collection from Pad 9.", when: ep5.open }
+- { id: DISP-MAN, name: Dispatch manifest check, schedule: Each lift, status: FAILED, last: "20 DEC 04:00", detail: "MANIFEST MISMATCH. LIFT-01: 4 hold cases in the wrong load positions (RP-30).", when: ep5.open, until: ep5.cleared }
+- { id: DISP-MAN, name: Dispatch manifest check, schedule: Each lift, status: OK, last: Running, detail: "LIFT-01 corrected from terminal RT-07.", when: ep5.cleared }

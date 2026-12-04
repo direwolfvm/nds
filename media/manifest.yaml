@@ -421,3 +421,117 @@
   prompt: Exactly the same camera position and framing as the reference image, same machine. Five very small adult workers, each about one metre tall, in navy insulated work jackets with a hi-vis yellow band and yellow hard hats, stand in a tidy line beside the control pedestal while a sixth holds a clipboard and faces them. All six are strikingly short, the tops of their hard hats are only a little higher than the top of the pedestal, about one third of the height of the machine. Ordinary people in proportion, only small, not children, not cartoonish. Along the far wall are steel shelves holding neat rows of many tiny aluminium cases with coloured bands. Faces not clear.
   alt: Zone R at shift change
   file: cam07-crew-ea086fcb6706.jpg
+- id: fence-damage
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.d1
+  assoc: "message m-dale-animals"
+  look: phone
+  size: 1536x1024
+  prompt: The empty gravel yard of a remote subarctic warehouse in deep snow in grey morning twilight, with nothing beyond it but flat treeless snow-covered tundra to the horizon. No trucks, no trees, no other buildings, no street lights, no town. One panel of a chain link fence has been pushed flat onto the snow, its posts bent over. All round it the snow is trampled with many large round hoof prints. Beside it a heap of grey road salt with the top scooped away. The pale grey-blue corrugated steel wall of a warehouse behind. No animals and no people in the picture.
+  alt: A fence panel pushed over on the yard
+  file: fence-damage-322a0ce4743e.jpg
+- id: cam06-live
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.cleared
+  assoc: "camera CAM-06 live view"
+  look: cctv
+  size: 1536x1024
+  prompt: A cleared strip of packed snow beside the long pale grey-blue corrugated steel wall of a low warehouse with a dark navy stripe at the roofline. One small plain white twin-propeller cargo aircraft with no markings is parked on the snow with covers over its engines. A few fuel drums, a wind sock on a pole, flat treeless tundra beyond, dusk. Nobody about.
+  alt: Apron, one aircraft parked
+  file: cam06-live-d5c17adb22e8.jpg
+- id: cam08-live
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.cleared
+  assoc: "camera CAM-08 live view; anchor for the other Zone S pictures"
+  look: cctv
+  place: zones
+  size: 1536x1024
+  prompt: The whole hall seen from a high corner. The far door is shut. Two very small adult workers, each about one metre tall, in navy insulated work jackets with a hi-vis yellow band and yellow hard hats, ordinary people in proportion, only small, not children, not cartoonish, faces not clear, stand at one shelf with a clipboard, counting.
+  alt: Zone S, hold cases on the shelves
+  file: cam08-live-f8f86b888aab.jpg
+- id: cam08-load
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.cleared
+  assoc: "start frame for clip cam08-carry (not shown by itself)"
+  look: cctv
+  place: zones
+  refs: [cam08-live]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same hall. The wide door in the far wall now stands open on snow and dusk light. Four very small adult workers, each about one metre tall, in navy insulated work jackets with a hi-vis yellow band and yellow hard hats, ordinary people in proportion, only small, not children, not cartoonish, faces not clear, walk in single file along the lane towards the open door. Each carries one tiny aluminium case under one arm. The first case has an orange band, the second a blue band, the third a yellow band, the fourth a green band.
+  alt: Zone S, four hold cases being carried out
+  file: cam08-load-26dcc5750f8b.jpg
+- id: cam08-carry
+  kind: video
+  status: pending
+  episode: ep5
+  when: ep5.cleared
+  assoc: "camera CAM-08, trial lift loading"
+  from: cam08-load
+  motion: The four small workers walk steadily in single file away from the camera and out through the open door into the snow, one after another, each carrying a case. Cold mist drifts in at the door. The shelves and the hall do not change. The camera does not move.
+- id: cam09-live
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.cleared
+  assoc: "camera CAM-09 live view; anchor for the other Pad 9 pictures"
+  look: cctv
+  place: pad9
+  size: 1536x1024
+  prompt: The whole pad seen from a camera high on the building wall, looking out over it to the horizon. Blue dusk, the marker lights glowing. The door is shut. The pad is empty and the snow is smooth. Nobody about.
+  alt: Pad 9, empty
+  file: cam09-live-b335c608144d.jpg
+- id: cam09-tracks
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.cleared
+  assoc: "camera CAM-09, after the trial lift"
+  look: cctv
+  place: pad9
+  refs: [cam09-live]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same pad, same dusk. Now the snow shows two long, straight, parallel grooves, like the tracks of sled runners, starting at the door and running out towards the middle of the pad, with many round hoof prints in front of them and between them. In the middle of the pad the two grooves and the hoof prints simply stop. Beyond that point the snow is smooth and untouched all the way to the far edge. Nothing else on the pad. Nobody about.
+  alt: Pad 9, tracks in the snow that stop in the middle
+  file: cam09-tracks-7dfd2257b158.jpg
+- id: cam09-team
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.d2
+  assoc: "start frame for clip cam09-team-dusk (not shown by itself)"
+  look: cctv
+  place: pad9
+  refs: [cam09-live]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same pad, same dusk. Nine real reindeer with antlers stand quietly in harness on the pad, one alone at the front and then four pairs behind, joined by plain leather traces to one long plain open wooden cargo sled on steel runners. The sled is bare weathered timber with no paint and no decoration, and it is empty apart from a few tiny aluminium cases. They are ordinary working animals, their breath hanging in the cold air as steam. Two very small adult workers, each about one metre tall, in navy insulated work jackets with a hi-vis yellow band and yellow hard hats, ordinary people in proportion, only small, not children, not cartoonish, faces not clear, stand beside the animals checking the harness. They reach only to the animals' shoulders.
+  alt: Pad 9 at dusk, the lift team
+  file: cam09-team-599bb00740ed.jpg
+- id: cam09-team-dusk
+  kind: video
+  status: pending
+  episode: ep5
+  when: ep5.d2
+  assoc: "camera CAM-09, dusk motion event"
+  from: cam09-team
+  motion: The reindeer stand in harness and breathe out clouds of steam. One shakes its head and antlers, another stamps a hoof in the snow. One small worker walks slowly along the line checking the straps. Everything stays in place. The camera does not move.
+- id: cam09-beacon
+  kind: image
+  status: approved
+  episode: ep5
+  when: ep5.d3
+  assoc: "camera CAM-09, beacon test"
+  look: cctv
+  place: pad9
+  refs: [cam09-live]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same pad. Now full night with thick ice fog, the marker lights dim amber smudges. Nine real reindeer with antlers stand quietly in harness on the pad, one alone at the front and then four pairs behind, joined by plain leather traces to one long plain open wooden cargo sled on steel runners. The sled is bare weathered timber with no paint and no decoration, and it is empty apart from a few tiny aluminium cases. They are ordinary working animals, seen only as dark shapes in the fog. At the head of the single animal at the very front there is one small, very bright red point of light, like a lamp, throwing a soft red glow on the fog and the snow around it. One very small adult worker in a hard hat stands near the front animal looking up at the light.
+  alt: Pad 9 at night in fog, one red light
+  file: cam09-beacon-35ccc3366612.jpg

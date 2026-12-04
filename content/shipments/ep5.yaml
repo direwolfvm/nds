@@ -1,0 +1,14 @@
+# The extra boots June was asked for at ep4.d3.
+- id: RCV-1219-02
+  when: ep5.open
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40412
+  via: Halcyon Retail Partners
+  pallets: 1
+  lines: [{ sku: FS-H-9010, qty: 100 }]
+  stages:
+    - status: RECEIVED
+      dock: 2
+      ts: "2026-12-19T13:10"
+      note: "Also on this truck, not on the purchase order: 49 pairs of safety boots, size XXS, and 49 hard hats, size XXS. Supplier's note reads: for the school."

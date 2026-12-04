@@ -43,7 +43,8 @@
     - { dept: Maintenance, lead: W. Brennagh, staff: 3, employer: NDS, note: "" }
     - { dept: Procurement, lead: J. Abernathy, staff: 2, employer: NDS, note: "" }
     - { dept: Systems, lead: T. Rivera, staff: 0, employer: Halvard Systems (contract), note: "Remote. Not counted on site." }
-    - { dept: Special Technical Services, lead: T. Quickthorn, staff: 11, employer: N.P. Secondment, note: "Seconded each season. Zone R.", when: ep3.d2 }
+    - { dept: Special Technical Services, lead: T. Quickthorn, staff: 11, employer: N.P. Secondment, note: "Seconded each season. Zone R.", when: ep3.d2, until: ep5.open }
+    - { dept: Special Technical Services, lead: T. Quickthorn, staff: 60, employer: N.P. Secondment, note: "Seconded each season. Zone R, Zone S and Pad 9. 49 arrived 20 DEC for collection.", when: ep5.open }
 - id: per-shifts
   module: personnel
   title: Shifts
@@ -59,7 +60,8 @@
     - { shift: Night, hours: "22:00 to 06:00", staff: 4, lead: S. Okoro, note: "" }
     - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door.", when: ep3.d2, until: ep4.open }
     # Clue for RP-21: stage 3. If episode 4 opens before ep3.d2 the row still appears, from ep4.open.
-    - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door. Note added by T. Quickthorn: calibration stage 3 is the Star.", when: ep4.open }
+    - { shift: STS, hours: "22:00 to 05:00", staff: 11, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door. Note added by T. Quickthorn: calibration stage 3 is the Star.", when: ep4.open, until: ep5.open }
+    - { shift: STS, hours: "22:00 to 05:00", staff: 60, lead: T. Quickthorn, note: "Not on the site rota. Enters by the Dock 4 side door. 49 arrived 20 DEC for collection.", when: ep5.open }
 - id: per-org
   module: personnel
   title: Reporting lines
@@ -93,8 +95,11 @@
     - { ch: 3, cam: CAM-05, pos: Break room, status: ONLINE }
     - { ch: 4, cam: CAM-03, pos: "Docks, inside", status: ONLINE }
     - { ch: 5, cam: CAM-02, pos: Entrance porch, status: ONLINE }
-    - { ch: 6, cam: CAM-06, pos: Apron, status: WAITING }
+    - { ch: 6, cam: CAM-06, pos: Apron, status: WAITING, until: ep5.cleared }
+    - { ch: 6, cam: CAM-06, pos: Apron, status: ONLINE, when: ep5.cleared }
     - { ch: 7, cam: CAM-07, pos: Zone R, status: RESTRICTED, until: ep4.calibrated }
     - { ch: 7, cam: CAM-07, pos: Zone R, status: ONLINE, when: ep4.calibrated }
-    - { ch: 8, cam: CAM-08, pos: Zone S, status: WAITING }
-    - { ch: 9, cam: CAM-09, pos: Pad 9, status: WAITING }
+    - { ch: 8, cam: CAM-08, pos: Zone S, status: WAITING, until: ep5.cleared }
+    - { ch: 8, cam: CAM-08, pos: Zone S, status: ONLINE, when: ep5.cleared }
+    - { ch: 9, cam: CAM-09, pos: Pad 9, status: WAITING, until: ep5.cleared }
+    - { ch: 9, cam: CAM-09, pos: Pad 9, status: ONLINE, when: ep5.cleared }

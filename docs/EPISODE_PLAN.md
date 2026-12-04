@@ -2,7 +2,7 @@
 
 **Spoilers.** Times are America/New_York. Dates are the plan, not a promise: every event can be moved or held (see `docs/OPERATIONS.md`).
 
-Status: **episodes 1 to 4 are written and tested. Episode 4's stills are approved; check `npm run media -- list` for its two clips and for anything not yet published to the bucket (`npm run media -- publish`). Episodes 5 and 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
+Status: **episodes 1 to 5 are written and tested. Check `npm run media -- list` for anything not yet approved, and publish approved media to the bucket (`npm run media -- publish`) before the episode opens. Episode 6 is designed here and still needs content, media and its procedure written.** The engine already supports the puzzle kinds it uses.
 
 Each episode follows the same cycle: something changes, it creates a problem, the family investigates, solves a procedure, gets a reward, then more arrives over the next days and a new question is left hanging.
 
@@ -63,18 +63,26 @@ Media: `cal-note` (the stage 2 clue), `cam07-idle` (the anchor for every Zone R 
 
 Hanging question: where does it all go, and how?
 
-## Episode 5: Collection preparations (20 Dec) — to write
+## Episode 5: Collection preparations (20 Dec) — built
 
-- **Trigger.** Seasonal notice: collection window confirmed. Dispatch job fails: `MANIFEST MISMATCH`, four hold cases assigned to the wrong lift units.
-- **Puzzle `ep5.manifest` (kind `match`), procedure RP-30 Dispatch Manifest Correction.** Four hold cases (colour band and symbol) to four lift units. Rules from three records: weight limits per unit, a "plush rides at the back" note from Tova, and one unit that is "not to carry anything that rattles".
-- **Unlock.** Outbound Logistics (manifests, hold cases, destination code 90N, collection windows) and cameras CAM-06, CAM-08, CAM-09.
-- **Follow-ups.** d1: Dale's complaint about large animals on the yard and what they have done to the fence. d2: CAM-09 clip, reindeer on Pad 9 at dusk, breath steaming. d3: the lift team roster, nine positions, position 1 "beacon: serviceable".
-- **Hanging question.** Will it all be gone by the 24th?
+| Event | When | What appears |
+|---|---|---|
+| `ep5.open` | 20 Dec 07:00, after `ep4.d1` | Voss: the collection window is confirmed, 20 to 24 Dec, from Pad 9. Alert `DISPATCH HELD: MANIFEST MISMATCH`: the trial lift's four hold cases are in the wrong load positions (typed by a new arrival wearing mittens). Tova's rule, Bramblewick's rule, Walt's load test of the carrier ("I did not ask what pulls it"), Priya's weights. STS grows from 11 to 60; staff on site 104. The boots arrive. Procedure RP-30. Outbound's refusal now points at RP-30. |
+| `ep5.cleared` | RP-30 solved | Outbound Logistics: the corrected manifest, collection windows LIFT-01 to LIFT-FINAL, destination 90N ("no road, no rail, not an air freight route; one night"). Cameras CAM-06 Apron, CAM-08 Zone S (clip: four cases carried out of the north door) and CAM-09 Pad 9 (still: two runner lines and hoof prints that stop in the middle of the pad). Sam writes "departed" in the log. |
+| `ep5.d1` | next 07:00 | Dale: nine large animals on the yard, a fence panel down, the salt pile eaten, one looked in his truck. Voss: SOP-21, last line; the fence is mended on the 26th every year. Bramblewick apologises and asks who fed them what. |
+| `ep5.d2` | next 07:00 | CAM-09 clip at dusk: the lift team in harness on Pad 9, breath steaming. Sam does not log a fox. Dale knows what those are and will not type it into a work system. June is asked to buy 200 kg of carrots, split six ways. |
+| `ep5.d3` | next 07:00 | Lift team roster, nine positions, position 1 "Beacon: serviceable". CAM-09 still: one red light in the fog. Priya's sums say it will not all be gone by the 24th; Voss says it will. Voss: if the weather turns, every logged-in terminal will be needed, "that means you as well, Terminal 7". |
+
+The design changed from the first plan in one way: the four hold cases go to four **load positions on one carrier**, not to four lift units. The nine lift units are the team that pulls it. Player-visible text never says what the animals are; the pictures do.
+
+Media: `fence-damage`, `cam06-live`, `cam08-live` (anchor for Zone S), start frame `cam08-load` and clip `cam08-carry`, `cam09-live` (anchor for Pad 9), `cam09-tracks`, start frame `cam09-team` and clip `cam09-team-dusk`, `cam09-beacon`.
+
+Hanging question: will it all be gone by the 24th?
 
 ## Episode 6: Final dispatch (24 Dec) — to write
 
 - **Trigger.** 24 Dec, morning. Ice fog. `FINAL DISPATCH HELD`. The last manifest will not clear, most staff have gone home, and Tova writes to Terminal 7 directly because nobody else is logged in.
-- **Puzzle `ep6.clear`, procedure RP-1 Final Dispatch Authority.** Five checks, each one a thing the family already learned: the dock tally method (ep1), the entity key (ep2), which camera shows Pad 9 (ep3), the first calibration symbol (ep4), which hold case rides at the back (ep5). Built as a short series of `code` and `select` procedures, or one `match`.
+- **Puzzle `ep6.clear`, procedure RP-1 Final Dispatch Authority.** Five checks, each one a thing the family already learned: the dock tally method (ep1), the entity key (ep2), which camera shows Pad 9 (ep3), the first calibration symbol (ep4), which hold case rides at the back (ep5: the plush, green band). Built as a short series of `code` and `select` procedures, or one `match`.
 - **Unlock.** Seasonal Operations: the final dispatch record, status DEPARTED.
 - **Payoff.** CAM-09 clip: the loaded sled and team leave Pad 9 into the fog. One figure in red, seen from behind, briefly.
 - **Follow-ups.** +1 h: every dashboard number reads 0. Voss: "The building will be empty tomorrow. Well done, all." 25 Dec 07:00: a message to Terminal RT-07 from T. Quickthorn "on behalf of the consignee", thanking the operators by name. Then the site quietly returns to "terminal not registered" sometime in January, if you want it to.

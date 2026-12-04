@@ -19,3 +19,8 @@
   values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-31", wind: "10", sky: "Clear", link: "PARTIAL", dock3: "FAULT" }
 - when: ep4.d2
   values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-36", wind: "4", sky: "Clear, ice fog", link: "PARTIAL", dock3: "FAULT" }
+# 49 more STS staff arrive for collection: 44 + 60.
+- when: ep5.open
+  values: { staff: 104, shift: "Day (06:00-14:00)", temp: "-33", wind: "9", sky: "Clear", link: "PARTIAL", dock3: "FAULT" }
+- when: ep5.d2
+  values: { staff: 104, shift: "Day (06:00-14:00)", temp: "-35", wind: "5", sky: "Clear, ice fog at night", link: "PARTIAL", dock3: "FAULT" }

@@ -122,9 +122,41 @@ Stage 2 is the one the children have to *look* at: the message does not say what
 
 A test reads the four written clues out of the records, checks the photograph's manifest entry asks for "2 = moon", and checks the result is the answer. Before approving a regenerated `cal-note`, look at it: the note must show a 2 and a crescent moon and nothing else.
 
+## ep5.manifest — RP-30 Dispatch Manifest Correction
+
+| | |
+|---|---|
+| Kind | `match`, four hold cases to four load positions on the carrier |
+| Available | `ep5.open` |
+| Releases | `ep5.cleared` (Outbound Logistics, cameras CAM-06, CAM-08, CAM-09) and the chain after it |
+| **Answer** | **Position 1 Orange (footballs), 2 Blue (bricks), 3 Yellow (board game), 4 Green (plush walrus)** |
+
+**Reasoning.** The carrier has four load positions, 1 at the front and 4 at the back. Three rules, in three places:
+
+| Rule | Where |
+|---|---|
+| Plush rides at the back, position 4 | T. Quickthorn's notice, General board |
+| Nothing that rattles goes in position 1 (right behind the team) | O. Bramblewick's note, Handover board |
+| No case heavier than its position's limit | Weights: Restricted Processing > Trial lift. Limits: Engineering & Maintenance > Carrier CR-1 |
+
+| Case | Weight | Shake test | | Position | Limit |
+|---|---|---|---|---|---|
+| Green, plush walrus | 60 g | No sound | | 1 front | 200 g |
+| Orange, footballs | 180 g | No sound | | 2 | 400 g |
+| Yellow, board game | 150 g | Rattles | | 3 | 200 g |
+| Blue, bricks | 300 g | Rattles | | 4 back | 100 g |
+
+Green goes to 4. Blue is the heaviest and only position 2 can take it. Yellow and Orange are left for 1 and 3; both are light enough for either, and Yellow rattles, so Orange is 1 and Yellow is 3. The sums are comparisons of numbers under 500.
+
+**Feedback.** Names the rule that was broken and where to read it: the plush, a rattle in position 1, or the blue case being too heavy. A blank or a position used twice is called out as such. Every wrong manifest gets a specific reason.
+
+**Hints.** After 3 tries (Tova): start with the plush, then the heaviest case. After 6 (Bramblewick): two cases and positions 1 and 3 are left; look at the shake test. Parent only (Tomas): all four, front to back.
+
+A test reads the weights, limits, shake results and the two written rules out of the records, tries all 24 manifests and checks exactly one is allowed and that it is the answer.
+
 ## Planned (not yet written)
 
-See `docs/EPISODE_PLAN.md`. `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
+See `docs/EPISODE_PLAN.md`. `ep6.clear` (recap of all five). Its fifth check is "which hold case rides at the back": the plush, green band, position 4.
 
 ## Puzzle kinds the engine supports
 

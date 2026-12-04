@@ -1,0 +1,250 @@
+# ---- 20 DEC: the window is confirmed and the trial lift is held ---------------
+- id: a-manifest
+  kind: alert
+  board: Systems
+  when: ep5.open
+  until: ep5.cleared
+  rel: "-1h"
+  from: FACOPS
+  subject: "DISPATCH HELD: MANIFEST MISMATCH"
+  level: crit
+  body: |
+    Trial lift LIFT-01 is held on Pad 9. Four hold cases are in the wrong load positions on the carrier. The lift cannot leave until the manifest is corrected. See System Status > Procedures > RP-30.
+- id: m-voss-window
+  kind: notice
+  board: General
+  when: ep5.open
+  rel: "-4h"
+  from: H. Voss, Site Director
+  subject: Collection window
+  pin: true
+  body: |
+    1. The consignee has confirmed the collection window. It is 20 DEC to 24 DEC.
+    2. Collection is from Pad 9. Site staff do not go onto Pad 9.
+    3. A trial lift goes today with four hold cases. If it goes well, the rest follows.
+    4. You will see things in the yard this week. Read SOP-21 again. All of it. Including the last line.
+- id: m-tova-loading
+  kind: notice
+  board: General
+  when: ep5.open
+  rel: "-3h"
+  from: T. Quickthorn, Special Technical Services
+  subject: Loading the carrier
+  body: |
+    Good morning. The trial lift is held because its manifest is wrong. It was typed last night by one of our new arrivals, who was wearing mittens. We have spoken.
+    For those who have not seen the carrier: it has four load positions in a row. Position 1 is at the front. Position 4 is at the back.
+    There are three loading rules. I will give you mine, which is the oldest.
+    Plush rides at the back. Always position 4. The consignee leans on it.
+    T. Quickthorn
+- id: m-bramble-rattle
+  kind: handover
+  board: Handover
+  when: ep5.open
+  rel: "-150m"
+  from: O. Bramblewick, Lift Team Handler (STS)
+  to: Day shift
+  subject: About position 1
+  body: |
+    Hello. I look after the lift team. I have not written on this board before. I hope this is the right box.
+    Position 1 on the carrier is right behind the team. Nothing that rattles goes in position 1. Not ever.
+    Number 3 does not like a rattle behind her. She stops. Then she tells the others, and then they all stop.
+    Pip has shaken every hold case for the trial lift and written down what it did. It is in Restricted Processing.
+- id: m-walt-plates
+  kind: ticket
+  board: Maintenance
+  when: ep5.open
+  rel: "-2h"
+  from: W. Brennagh
+  subject: "MT-2340 Load test, carrier CR-1"
+  status: CLOSED
+  body: |
+    They asked me to test the load plates on their carrier. Four positions. Did it.
+    It is made of wood. It has runners. It has no wheels and no engine and nowhere to put one.
+    Limits are in Engineering under Carrier. Do not put anything on a position that is heavier than its limit.
+    I did not ask what pulls it.
+- id: m-priya-weighed
+  kind: notice
+  board: Receiving
+  when: ep5.open
+  rel: "-100m"
+  from: P. Raman, Inventory Control
+  subject: I was allowed to weigh four
+  body: |
+    Special Technical Services let me weigh the four hold cases for the trial lift. The weights are in Restricted Processing, under Trial lift.
+    A full pallet of plush walrus weighs 60 grams. That is less than my stapler.
+    I checked the scale. The scale is fine.
+- id: m-tomas-rp30
+  kind: mail
+  board: Systems
+  when: ep5.open
+  rel: "-70m"
+  from: T. Rivera, Systems
+  to: Terminal RT-07
+  subject: One more, if you have a minute
+  body: |
+    Terminal 7, it is Tomas. I am in an airport again.
+    The dispatch system will only take a corrected manifest from a logged-in terminal, and you know how many of those there are. RP-30 is open for you.
+    Four cases, four positions, three rules. The rules are not all in one place. Nothing here ever is.
+    Sorry. And thank you.
+- id: m-june-boots-came
+  kind: notice
+  board: General
+  when: ep5.open
+  rel: "-50m"
+  from: J. Abernathy, Procurement
+  subject: The boots came
+  body: |
+    Forty-nine pairs of XXS boots and forty-nine XXS hard hats, on yesterday's truck. I handed them out at the Dock 4 side door last night.
+    Every one of them said thank you. One at a time. It took forty minutes.
+    One of them gave me a candy cane. I do not know where they are getting them. The machine has been empty for a week.
+
+# ---- cleared ----------------------------------------------------------------
+- id: m-disp-ack
+  kind: mail
+  board: Systems
+  when: ep5.cleared
+  rel: "+1m"
+  from: FACOPS
+  to: Terminal RT-07
+  subject: LIFT-01 released
+  body: |
+    Corrected manifest accepted from terminal RT-07. Trial lift LIFT-01 is released from Pad 9. Destination 90N.
+    At the request of T. Quickthorn, Outbound Logistics is available at this terminal. Camera channels 6, 8 and 9 (Apron, Zone S, Pad 9) have been released to recorder NVR-2.
+- id: m-tova-thanks
+  kind: mail
+  board: Systems
+  when: ep5.cleared
+  rel: "+20m"
+  from: T. Quickthorn, Special Technical Services
+  to: Terminal RT-07
+  subject: Trial lift
+  body: |
+    To the operators of terminal 7.
+    The trial lift left Pad 9 nine minutes after your correction. All four cases. The plush was at the back.
+    Number 3 did not stop once.
+    I have had the Zone S and Pad 9 cameras switched on for you. Look at the snow on Pad 9, where the two lines are. Look at where they end.
+    T. Quickthorn
+- id: m-sam-lines
+  kind: handover
+  board: Handover
+  when: ep5.cleared
+  rel: "+45m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Pad 9
+  body: |
+    The Pad 9 camera came on this evening. I watched the trial lift, or I tried to. The picture went to static for one minute, the way the radio does.
+    When it came back the four cases were gone. There are two long straight lines in the snow, side by side, and a lot of round marks in front of them.
+    The lines start at the north door. They stop in the middle of the pad. They do not turn round and they do not go anywhere else.
+    There is no road off Pad 9. I have written "departed" in the log. I do not know what else to write.
+
+# ---- day 1 ------------------------------------------------------------------
+- id: m-dale-animals
+  kind: notice
+  board: Receiving
+  when: ep5.d1
+  rel: "-2h"
+  from: D. Purdy, Receiving
+  subject: Large animals on the yard
+  media: fence-damage
+  body: |
+    There were large animals on my yard this morning. Nine. I counted twice.
+    They have pushed over a panel of the fence by Dock 4. They have eaten the top off the salt pile. One of them looked in the window of my truck while I was in it.
+    They are wearing straps. Somebody owns these.
+    I want it written down that I reported it.
+- id: m-voss-sop21
+  kind: notice
+  board: Receiving
+  when: ep5.d1
+  rel: "-95m"
+  from: H. Voss, Site Director
+  subject: "Re: Large animals on the yard"
+  body: |
+    1. It is written down.
+    2. SOP-21, last line.
+    3. The fence will be mended on the 26th. It is mended on the 26th every year.
+- id: m-bramble-sorry
+  kind: notice
+  board: General
+  when: ep5.d1
+  rel: "-60m"
+  from: O. Bramblewick, Lift Team Handler (STS)
+  subject: Sorry about the fence
+  body: |
+    The lift team is meant to stay on Pad 9. They like the salt on the yard. They have always liked the salt.
+    I have counted them back in. There are nine. Mr Purdy counted right.
+    Please do not feed them. If you have already fed them, please tell me what, and how much, and which one.
+
+# ---- day 2 ------------------------------------------------------------------
+- id: m-sam-dusk
+  kind: handover
+  board: Handover
+  when: ep5.d2
+  rel: "-3h"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Pad 9 at dusk
+  body: |
+    Motion on the Pad 9 camera at dusk. It is in the archive. I have watched it four times.
+    Nine large animals, standing in pairs with one in front, in harness, fastened to the carrier. You can see their breath. Two of the night team are checking the straps.
+    I did not log it as a fox.
+- id: m-dale-notsaying
+  kind: notice
+  board: Receiving
+  when: ep5.d2
+  rel: "-100m"
+  from: D. Purdy, Receiving
+  subject: Pad 9 camera
+  body: |
+    I have looked at the Pad 9 camera.
+    I know what those are. Everybody knows what those are. I have known what those are since I was five.
+    I am not typing it into a work system.
+- id: m-june-carrots
+  kind: notice
+  board: General
+  when: ep5.d2
+  rel: "-40m"
+  from: J. Abernathy, Procurement
+  subject: New purchase order
+  body: |
+    I have been asked to buy 200 kilograms of carrots and split the order six ways, the same as everything else.
+    Nobody will notice us buying four thousand plush walruses. But they think somebody might notice the carrots.
+
+# ---- day 3 ------------------------------------------------------------------
+- id: m-bramble-beacon
+  kind: notice
+  board: General
+  when: ep5.d3
+  rel: "-3h"
+  from: O. Bramblewick, Lift Team Handler (STS)
+  subject: Beacon test
+  body: |
+    The lift team roster is now under Outbound Logistics. Nine positions.
+    Position 1 has the beacon. I tested it last night and it is serviceable. It is very bright.
+    Mr Okoro has asked me not to test it at three in the morning again. I am sorry. That is when the fog is best.
+- id: m-priya-sums
+  kind: notice
+  board: Receiving
+  when: ep5.d3
+  rel: "-90m"
+  from: P. Raman, Inventory Control
+  subject: What is left
+  body: |
+    There are 670 pallet positions in this building and almost all of them are full. Zone R makes about 31 hold cases a night.
+    There are four nights left. Four times 31 is 124.
+    I took that to the Site Director. I said it will not all be gone by the 24th.
+    She said: "It will."
+    I asked how. She said: "It always is."
+- id: m-voss-last
+  kind: notice
+  board: General
+  when: ep5.d3
+  rel: "-45m"
+  from: H. Voss, Site Director
+  subject: The last four days
+  pin: true
+  body: |
+    1. Everything in this building leaves by the 24th.
+    2. The final lift is on the 24th. It is the big one.
+    3. If the weather turns, we will need every terminal that is still logged in.
+    4. That means you as well, Terminal 7.

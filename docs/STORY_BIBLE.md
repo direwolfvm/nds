@@ -102,7 +102,9 @@ Rules (keep these consistent):
 
 ## Transport
 
-Hold cases go from Zone S to Pad 9 and leave by "lift team": reindeer in harness with an open sled, arriving from 20 Dec. Records call them **lift units** and schedule them like aircraft, with collection windows. Dale's complaints about "the large animals" and yard damage start in episode 5. Team positions are numbered 1 to 9; position 1 has a "beacon" that matters in episode 6.
+Hold cases go from Zone S to Pad 9 and leave by "lift team": reindeer in harness with an open sled, arriving from 20 Dec. Records call them **lift units** and schedule them like aircraft, with collection windows. Dale's complaints about "the large animals" and yard damage start in episode 5. Team positions are numbered 1 to 9; position 1 has a "beacon" that matters in episode 6. The team is one alone at the front and four pairs. Number 3 will not pull with a rattle behind her; number 5 eats the salt pile; number 7 looks in trucks; number 9 is fastest.
+
+The sled is **carrier CR-1**: bare wood, runners, four load positions (1 front to 4 back, limits 200, 400, 200 and 100 g). Plush always rides in position 4 because the consignee leans on it. **O. Bramblewick** (STS) is the Lift Team Handler. Lifts are LIFT-01 (trial, 20 Dec) to LIFT-04 and LIFT-FINAL on the 24th, all to 90N. Text never calls the animals anything but "the lift team" or "large animals" before episode 6; Dale "is not typing it into a work system".
 
 ## What the family did
 
@@ -112,7 +114,7 @@ Keep this list current; episode 6 pays it back.
 2. Reopened procurement by rebuilding the entity key (RP-12).
 3. Re-mapped the cameras after the recorder lost its channel map (RP-15).
 4. Re-calibrated VCRS-2 after the calibration card went missing (RP-21: Snowflake, Moon, Star, Tree, Diamond).
-5. (ep5) Fixed the dispatch manifest.
+5. Corrected the trial lift's manifest so it could leave Pad 9 (RP-30: footballs, bricks, board game, plush at the back).
 6. (ep6) Cleared the final dispatch.
 
 Staff refer to them as "whoever is on Terminal 7". The final acknowledgment, from T. Quickthorn on behalf of the consignee, thanks "the operators at RT-07" by first name (private personalization; see `docs/OPERATIONS.md`).
