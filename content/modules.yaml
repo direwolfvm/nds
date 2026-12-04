@@ -116,6 +116,10 @@
     - title: Restricted seasonal operations
       text: This function opens on the authority of the consignee. No authority has been received.
       ref: SOP-0900
+    - when: ep6.open
+      title: Authority required
+      text: "Lift LIFT-FINAL is held on Pad 9. Seasonal records open when the final dispatch is authorised. See System Status > Procedures > RP-1."
+      ref: SOP-0901
 - id: fleet
   code: FLS
   label: Fleet Scheduling

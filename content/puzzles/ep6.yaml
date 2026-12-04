@@ -1,0 +1,73 @@
+# SERVER ONLY.
+# Five checks, one from each earlier episode. Each has its own list of choices (items[].slots).
+#   c1 Dock 3 received nothing on 3 DEC          Receiving, 3 DEC sheet; ticket MT-2291 (RP-7)
+#   c2 The entity key is SLEIGH                  the six "Billed via" names in PO order (RP-12)
+#   c3 CAM-09 shows Pad 9                        Security & Surveillance (RP-15)
+#   c4 Calibration stage 1 is the Snowflake      ticket MT-2319 on the Maintenance board (RP-21)
+#   c5 The green band (plush) rides at the back  T. Quickthorn's notice m-tova-loading (RP-30)
+# tests/ep6.test.ts derives each one from the same records the earlier tests use.
+- id: ep6.clear
+  code: RP-1
+  title: Final Dispatch Authority
+  module: system
+  available: ep6.open
+  kind: match
+  intro:
+    - "Lift LIFT-FINAL is loaded and held on Pad 9. It cannot leave without an authorising terminal. This terminal is the only one logged in."
+    - "Before it releases the lift, the consignee's system checks that the terminal knows this site. It asks five things. Each one is something this terminal has already worked out this season."
+  steps:
+    - "Answer the five checks in order. They are in the order you met them."
+    - "If you are not sure of one, the record you used the first time is still here."
+    - "Choose an answer for every check, then authorise."
+  items:
+    - id: c1
+      label: "1. Receiving, 3 DEC: which dock took in nothing?"
+      slots: [{ id: d1, label: Dock 1 }, { id: d2, label: Dock 2 }, { id: d3, label: Dock 3 }, { id: d4, label: Dock 4 }]
+    - id: c2
+      label: "2. Procurement: the entity key"
+      slots: [{ id: signal, label: SIGNAL }, { id: silver, label: SILVER }, { id: sledge, label: SLEDGE }, { id: sleigh, label: SLEIGH }]
+    - id: c3
+      label: "3. Security: which camera shows Pad 9?"
+      slots: [{ id: cam06, label: CAM-06 }, { id: cam07, label: CAM-07 }, { id: cam08, label: CAM-08 }, { id: cam09, label: CAM-09 }]
+    - id: c4
+      label: "4. VCRS-2: calibration stage 1"
+      slots:
+        - { id: diamond, label: "◆ Diamond" }
+        - { id: moon, label: "☾ Moon" }
+        - { id: ring, label: "○ Ring" }
+        - { id: snow, label: "❄ Snowflake" }
+        - { id: star, label: "★ Star" }
+        - { id: tree, label: "▲ Tree" }
+        - { id: wave, label: "≈ Wave" }
+    - id: c5
+      label: "5. The carrier: which hold case rides at the back?"
+      slots: [{ id: blue, label: Blue band }, { id: green, label: Green band }, { id: orange, label: Orange band }, { id: yellow, label: Yellow band }]
+  answer: { c1: d3, c2: sleigh, c3: cam09, c4: snow, c5: green }
+  submit: Authorise final dispatch
+  # The entry is checked as "c1=d3,c2=sleigh,c3=cam09,c4=snow,c5=green". First match wins.
+  feedback:
+    - match: "(.*,)?c\\d=(,.*)?"
+      text: "Authority not given. All five checks need an answer."
+    - match: "c1=(?!d3).*"
+      text: "Authority refused at check 1. Open Receiving and look at the sheet for 3 DEC. One dock door would not open that day."
+    - match: ".*c2=(?!sleigh).*"
+      text: "Authority refused at check 2. The key is the word you made from the first letters of six company names."
+    - match: ".*c3=(?!cam09).*"
+      text: "Authority refused at check 3. Open Security & Surveillance and read the list of cameras."
+    - match: ".*c4=(?!snow).*"
+      text: "Authority refused at check 4. N. Underhill wrote stage 1 on the Maintenance board. It is still there."
+    - match: ".*c5=(?!green).*"
+      text: "Authority refused at check 5. T. Quickthorn's notice about loading the carrier says what rides at the back. Then find which band that case has."
+  wrong:
+    - "Authority refused. One of the five checks is not correct."
+    - "Authority refused. Check each answer in turn."
+  success: "Authority accepted from terminal RT-07. LIFT-FINAL is released. Destination 90N."
+  hints:
+    - auto: 3
+      from: "T. Quickthorn, Special Technical Services (note left on RP-1)"
+      text: "You have answered all five of these before. The reply tells you which check stopped it. Go back to the screen where you found it the first time. Everything is still there."
+    - auto: 6
+      from: "T. Rivera, Systems (note left on RP-1)"
+      text: "One: the door that was frozen shut. Two: six companies, first letters, lowest order number first. Three: the highest camera number. Four: Nils's ticket. Five: the soft one, and it has the green band."
+    - from: "H. Voss, Site Director"
+      text: "1. Dock 3. 2. SLEIGH. 3. CAM-09. 4. Snowflake. 5. Green band. I am not supposed to know any of that. Send it."

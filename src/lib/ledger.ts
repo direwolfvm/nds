@@ -24,7 +24,8 @@ export function stock(w: World): StockRow[] {
     for (const l of s.lines) got.set(l.sku, (got.get(l.sku) ?? 0) + l.qty);
   }
   return w.content.products.map((p) => {
-    const units = p.base + (got.get(p.sku) ?? 0);
+    // After the final dispatch the building is empty: every count is zero.
+    const units = w.flags.empty ? 0 : p.base + (got.get(p.sku) ?? 0);
     return { sku: p.sku, name: p.name, cat: p.cat, zone: p.zone, units, pallets: Math.ceil(units / p.perPallet), need: p.need, media: p.media };
   });
 }
@@ -41,3 +42,5 @@ export function byCategory(rows: StockRow[]) {
 
 export const isToy = (r: { sku: string }) => r.sku.startsWith("TY-");
 export const num = (n: number) => n.toLocaleString("en-US");
+/** Share as a percentage; an empty building is 0.0%, not NaN. */
+export const pct = (part: number, whole: number) => (whole ? (100 * part) / whole : 0).toFixed(1);

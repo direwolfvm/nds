@@ -2,7 +2,7 @@
 
 **Spoilers.** Times are America/New_York. Dates are the plan, not a promise: every event can be moved or held (see `docs/OPERATIONS.md`).
 
-Status: **episodes 1 to 5 are written and tested. Check `npm run media -- list` for anything not yet approved, and publish approved media to the bucket (`npm run media -- publish`) before the episode opens. Episode 6 is designed here and still needs content, media and its procedure written.** The engine already supports the puzzle kinds it uses.
+Status: **all six episodes are written and tested.** Check `npm run media -- list` for anything not yet approved, and publish approved media to the bucket (`npm run media -- publish`) before each episode opens.
 
 Each episode follows the same cycle: something changes, it creates a problem, the family investigates, solves a procedure, gets a reward, then more arrives over the next days and a new question is left hanging.
 
@@ -79,13 +79,22 @@ Media: `fence-damage`, `cam06-live`, `cam08-live` (anchor for Zone S), start fra
 
 Hanging question: will it all be gone by the 24th?
 
-## Episode 6: Final dispatch (24 Dec) — to write
+## Episode 6: Final dispatch (24 Dec) — built
 
-- **Trigger.** 24 Dec, morning. Ice fog. `FINAL DISPATCH HELD`. The last manifest will not clear, most staff have gone home, and Tova writes to Terminal 7 directly because nobody else is logged in.
-- **Puzzle `ep6.clear`, procedure RP-1 Final Dispatch Authority.** Five checks, each one a thing the family already learned: the dock tally method (ep1), the entity key (ep2), which camera shows Pad 9 (ep3), the first calibration symbol (ep4), which hold case rides at the back (ep5: the plush, green band). Built as a short series of `code` and `select` procedures, or one `match`.
-- **Unlock.** Seasonal Operations: the final dispatch record, status DEPARTED.
-- **Payoff.** CAM-09 clip: the loaded sled and team leave Pad 9 into the fog. One figure in red, seen from behind, briefly.
-- **Follow-ups.** +1 h: every dashboard number reads 0. Voss: "The building will be empty tomorrow. Well done, all." 25 Dec 07:00: a message to Terminal RT-07 from T. Quickthorn "on behalf of the consignee", thanking the operators by name. Then the site quietly returns to "terminal not registered" sometime in January, if you want it to.
+| Event | When | What appears |
+|---|---|---|
+| `ep6.open` | 24 Dec 07:00, after `ep5.cleared` | Ice fog. Alert `FINAL DISPATCH HELD: NO AUTHORITY`. Voss: every terminal in the building lost its link at 03:10; RT-07 is the only one logged in. Tova writes to Terminal 7 directly: five people each know one of the five things it will be asked, "you know all five". Priya was wrong about the sums. Dale: the racking is empty and one red light is waiting in the fog. Zone S camera shows bare shelves; Pad 9 camera shows the loaded carrier, the team and the red light. Procedure RP-1. Staff on site 64. |
+| `ep6.dispatched` | RP-1 solved | Seasonal Operations: the final dispatch record (authorised by terminal RT-07, "carrier driven by the consignee, in person", DEPARTED) and the season summary. CAM-09 clip: the team and the loaded carrier move off into the fog with a figure in a red hooded coat on the seat, seen from behind. Tova: "He looked up at your camera before he left." Sam is not putting what he saw in the log. |
+| `ep6.empty` | +1 hour | Every stock number on the dashboard and in Inventory reads 0; staff on site 1; clear night with northern lights. Voss: "Well done, all. That includes Terminal 7." Pip has refilled the vending machine and put the thermostat back on 20. Dale: "See you all in August." |
+| `ep6.thanks` | 25 Dec 07:00, after `ep6.dispatched` | Mail to Terminal RT-07 from T. Quickthorn "for S. Claus, consignee, account 001": he knows who did each of the six things, he keeps a list, "you are on the good half". Seasonal Operations gains the consignee account record with the name on it. This is the first and only place the name appears. |
+
+Episode 6 opens after `ep5.cleared`, not `ep5.d1`, so a family that finishes episode 5 late still gets the 24th. If they have not finished episode 5 by then, solve it for them (`npm run nds -- solve ep5.manifest`) or release `ep6.open` by hand.
+
+**Personal touch.** The 25 Dec message in the repository is addressed to "the operators at RT-07". To thank the children by first name, add a live notice against production (see `docs/OPERATIONS.md`); names never go in the repository.
+
+Media: `cam08-empty`, `cam09-hold` (live view while the lift is held), start frame `cam09-final` and clip `cam09-final-departure`, `cam09-after`, `site-ext-03`.
+
+Afterwards: the site can quietly return to "terminal not registered" sometime in January, if you want it to.
 
 ## Backlog of small details to drop in anywhere
 

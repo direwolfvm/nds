@@ -1,0 +1,182 @@
+# ---- 24 DEC: the last lift is loaded and nobody can let it go -----------------
+- id: a-final
+  kind: alert
+  board: Systems
+  when: ep6.open
+  until: ep6.dispatched
+  rel: "-2h"
+  from: FACOPS
+  subject: "FINAL DISPATCH HELD: NO AUTHORITY"
+  level: crit
+  body: |
+    Lift LIFT-FINAL is loaded and waiting on Pad 9. No authorising terminal is logged in. The lift must leave tonight. See System Status > Procedures > RP-1.
+- id: m-voss-fog
+  kind: notice
+  board: General
+  when: ep6.open
+  rel: "-110m"
+  from: H. Voss, Site Director
+  subject: Final dispatch
+  pin: true
+  body: |
+    1. Ice fog came down at 03:10. Every terminal in this building lost its link, including mine.
+    2. The final lift is loaded. It cannot leave without an authorising terminal.
+    3. There is one terminal still logged in. It is not in this building. It should have been switched off in 2022.
+    4. Terminal 7: procedure RP-1 is open for you. I would not ask if there were another way. There is not.
+- id: m-tova-direct
+  kind: mail
+  board: Systems
+  when: ep6.open
+  rel: "-90m"
+  from: T. Quickthorn, Special Technical Services
+  to: Terminal RT-07
+  subject: To the operators of terminal 7
+  body: |
+    I am writing to you directly because there is nobody else logged in to write to.
+    Everything is loaded. The big lift is on Pad 9. The team is in harness and the beacon is lit, which is as well, because nobody can see the far side of the pad.
+    The consignee's system will only release the lift to a terminal that knows this site. It asks five things. They are things that somebody who had been here all December would know.
+    Mr Purdy knows one. Ms Abernathy knows one. Mr Okoro knows one. Nils knows one and may not say it. I know one.
+    You know all five. You are the only ones who do.
+    A hold case is good for 72 hours. It has to go tonight.
+    T. Quickthorn
+- id: m-priya-zero
+  kind: notice
+  board: Receiving
+  when: ep6.open
+  rel: "-75m"
+  from: P. Raman, Inventory Control
+  subject: I was wrong about the sums
+  body: |
+    I said it would not all be gone by the 24th. I was wrong.
+    The unit in Zone R ran three hundred times a night for three nights. Walt says the lights never came all the way back up.
+    Every pallet in this building is now a hold case, and every hold case is on the carrier. I counted them on.
+    The count matches the forecast. Exactly. Of course it does.
+- id: m-dale-floor
+  kind: handover
+  board: Handover
+  when: ep6.open
+  rel: "-60m"
+  from: D. Purdy, Receiving
+  to: Whoever is left
+  subject: Last handover
+  body: |
+    Racking is empty. All eight aisles. I walked every one.
+    Nineteen years in warehouses and I have never seen a floor that clean.
+    I cannot see Pad 9 from here. I can see one red light in the fog and it has not moved in two hours. It is waiting for something.
+    Terminal 7, if that is you it is waiting for: go on, then.
+- id: m-june-phone
+  kind: notice
+  board: General
+  when: ep6.open
+  rel: "-45m"
+  from: J. Abernathy, Procurement
+  subject: Nothing left to buy
+  body: |
+    There is nothing left on the list. First time since August.
+    I have turned my telephone off. If six companies ring about carrots, I am not here.
+- id: m-walt-flask
+  kind: ticket
+  board: Maintenance
+  when: ep6.open
+  rel: "-30m"
+  from: W. Brennagh
+  subject: "MT-2351 Nothing is broken"
+  status: CLOSED
+  body: |
+    Nothing is broken. Logging it because it has never happened before.
+    Left a flask of coffee in the break room for the night team. They do not drink coffee. Left it anyway.
+
+# ---- dispatched -------------------------------------------------------------
+- id: m-final-ack
+  kind: mail
+  board: Systems
+  when: ep6.dispatched
+  rel: "+1m"
+  from: FACOPS
+  to: Terminal RT-07
+  subject: LIFT-FINAL released
+  body: |
+    Final dispatch authorised from terminal RT-07. Lift LIFT-FINAL is released from Pad 9. Destination 90N.
+    Seasonal Operations is available at this terminal.
+- id: m-tova-gone
+  kind: mail
+  board: Systems
+  when: ep6.dispatched
+  rel: "+6m"
+  from: T. Quickthorn, Special Technical Services
+  to: Terminal RT-07
+  subject: Gone
+  body: |
+    It is gone. All of it. On time.
+    The Pad 9 camera has it. Watch the front of the carrier, on the seat.
+    He looked up at your camera before he left. He does not usually do that.
+    T. Quickthorn
+- id: m-sam-departed
+  kind: handover
+  board: Handover
+  when: ep6.dispatched
+  rel: "+25m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Last night handover
+  body: |
+    Final lift departed in the fog. The picture went to static for one minute.
+    Before it did, there was somebody on the seat of the carrier in a red coat. I have not signed that person in at the gate. Not this year. Not any year.
+    The lines in the snow stop in the middle of the pad. I have written "departed". I have stopped expecting to write anything else.
+    Afterwards I went outside and looked up. I am not putting what I saw in the log.
+
+# ---- one hour later ---------------------------------------------------------
+- id: m-voss-zero
+  kind: notice
+  board: General
+  when: ep6.empty
+  rel: "-10m"
+  from: H. Voss, Site Director
+  subject: Zero
+  pin: true
+  body: |
+    1. Units on hand: 0. Pallet positions: 0. That is the right number. Staff on site says 1. That is me.
+    2. The building will be empty tomorrow. Go home.
+    3. The fence will be mended on the 26th.
+    4. Well done, all. That includes Terminal 7. I do not say it often. Ask anyone.
+- id: m-pip-bye
+  kind: notice
+  board: General
+  when: ep6.empty
+  rel: "-6m"
+  from: P. Larkspur, Special Technical Services
+  subject: We are going home too
+  body: |
+    We are going home too! Nils has found the card again and put it in the drawer. The right drawer.
+    Thank you, terminal 7, for the calibration and the cameras and the manifest and tonight.
+    I have filled the machine in the break room back up. I am sorry about the thermostat. I have put it back on 20.
+    Pip
+- id: m-dale-august
+  kind: notice
+  board: Receiving
+  when: ep6.empty
+  rel: "-3m"
+  from: D. Purdy, Receiving
+  subject: That is that
+  body: |
+    All gone. Every year I tell myself I will ask where it goes. Every year I do not.
+    See you all in August.
+
+# ---- 25 DEC -----------------------------------------------------------------
+- id: m-consignee
+  kind: mail
+  board: Systems
+  when: ep6.thanks
+  rel: "-1h"
+  from: T. Quickthorn, on behalf of the consignee
+  to: Terminal RT-07
+  subject: From account 001
+  pin: true
+  body: |
+    To the operators at RT-07.
+    All of it arrived. All of it was delivered, last night, on time. None of it was late and none of it grew back.
+    The consignee asks me to tell you that he knows who restored the terminal, who found the key, who put the cameras right, who set the unit going, who put the plush at the back, and who let the last lift go.
+    He says he knew already. He keeps a list, and he has checked it twice. You are on the good half.
+    He also says: Merry Christmas.
+    T. Quickthorn, Seasonal Liaison Lead
+    for S. Claus, consignee, account 001

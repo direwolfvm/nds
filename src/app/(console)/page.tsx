@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getWorld } from "@/lib/world";
-import { byCategory, isToy, num, shipments, stock } from "@/lib/ledger";
+import { byCategory, isToy, num, pct, shipments, stock } from "@/lib/ledger";
 import { Panel, Photo, Status } from "@/components/ui";
 import { MessageList } from "@/components/Messages";
 import { parts } from "@/lib/time";
@@ -30,7 +30,7 @@ export default async function Dashboard() {
       <div className="tiles">
         <div className="tile"><b>{num(units)}</b><span>Units on hand</span></div>
         <div className="tile"><b>{num(pallets)}</b><span>Pallet positions</span></div>
-        <div className="tile"><b>{rows.length}</b><span>Active SKUs</span></div>
+        <div className="tile"><b>{rows.filter((r) => r.units > 0).length}</b><span>Active SKUs</span></div>
         <div className="tile"><b>{today.length}</b><span>Inbound {w.profile ? "today" : "(snapshot day)"}</span></div>
         <div className={`tile ${transit.length ? "warn" : ""}`}><b>{transit.length}</b><span>In transit / late</span></div>
         <div className={`tile ${openTickets ? "warn" : ""}`}><b>{openTickets}</b><span>Open maintenance</span></div>
@@ -45,9 +45,9 @@ export default async function Dashboard() {
               <thead><tr><th>Category</th><th className="n">SKUs</th><th className="n">Units</th><th className="n">Share</th></tr></thead>
               <tbody>
                 {cats.map((c) => (
-                  <tr key={c.cat}><td>{c.cat}</td><td className="n">{c.skus}</td><td className="n">{num(c.units)}</td><td className="n">{(100 * c.units / units).toFixed(1)}%</td></tr>
+                  <tr key={c.cat}><td>{c.cat}</td><td className="n">{c.skus}</td><td className="n">{num(c.units)}</td><td className="n">{pct(c.units, units)}%</td></tr>
                 ))}
-                <tr className="total"><td>Toys and games, all categories</td><td className="n">{rows.filter(isToy).length}</td><td className="n">{num(toyUnits)}</td><td className="n">{(100 * toyUnits / units).toFixed(1)}%</td></tr>
+                <tr className="total"><td>Toys and games, all categories</td><td className="n">{rows.filter(isToy).length}</td><td className="n">{num(toyUnits)}</td><td className="n">{pct(toyUnits, units)}%</td></tr>
               </tbody>
             </table></div>
             <div className="body"><Link href="/inventory">Inventory</Link></div>

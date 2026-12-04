@@ -8,7 +8,7 @@ Santa's workshop cannot make every modern, commercially sold toy. A network of 3
 
 The family finds the facility's internal console, FACOPS, on an old remote terminal (RT-07) that should have been switched off in 2022. Over December they discover what the place is for, and on the 24th they help the last shipment leave.
 
-The site never says "game", never shows chapters, and never names Santa before episode 6. Staff say **the consignee**, **the customer**, or **account 001**.
+The site never says "game", never shows chapters, and never names Santa before episode 6. Even then he is named once, as "S. Claus" on the account record and in the sign-off of the 25 Dec message, and seen once, from behind, in a red coat. Staff say **the consignee**, **the customer**, or **account 001**.
 
 ## Tone rules
 
@@ -115,6 +115,6 @@ Keep this list current; episode 6 pays it back.
 3. Re-mapped the cameras after the recorder lost its channel map (RP-15).
 4. Re-calibrated VCRS-2 after the calibration card went missing (RP-21: Snowflake, Moon, Star, Tree, Diamond).
 5. Corrected the trial lift's manifest so it could leave Pad 9 (RP-30: footballs, bricks, board game, plush at the back).
-6. (ep6) Cleared the final dispatch.
+6. Authorised the final dispatch from RT-07 when every other terminal had lost its link in the ice fog (RP-1).
 
 Staff refer to them as "whoever is on Terminal 7". The final acknowledgment, from T. Quickthorn on behalf of the consignee, thanks "the operators at RT-07" by first name (private personalization; see `docs/OPERATIONS.md`).

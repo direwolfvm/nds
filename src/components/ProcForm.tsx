@@ -3,7 +3,7 @@ import { useActionState, useRef, useState } from "react";
 import { submitProcedure, type ProcResult } from "@/lib/actions";
 
 type Opt = { id: string; label: string; glyph?: string };
-type Item = Opt & { still?: boolean; img?: string };
+type Item = Opt & { still?: boolean; img?: string; slots?: Opt[] };
 
 export function ProcForm(p: {
   id: string; kind: string; submit: string;
@@ -54,7 +54,7 @@ export function ProcForm(p: {
                     <span className="osd t"><span>{it.label.toUpperCase()}</span><span>NO NAME</span></span>
                   </a>
                 : <div className="cam none">NO PICTURE STORED</div>}
-              {pick(it.id, it.label, p.slots)}
+              {pick(it.id, it.label, it.slots ?? p.slots)}
             </div>
           ))}
         </div>
@@ -72,7 +72,7 @@ export function ProcForm(p: {
         ))}
         {p.kind === "select" && pick("choice", "Record", p.options)}
         {p.kind === "sequence" && Array.from({ length: p.length ?? 0 }, (_, i) => pick(`s${i}`, `Step ${i + 1}`, p.symbols))}
-        {p.kind === "match" && !stills && p.items?.map((it) => pick(it.id, it.label, p.slots))}
+        {p.kind === "match" && !stills && p.items?.map((it) => pick(it.id, it.label, it.slots ?? p.slots))}
         <button disabled={pending}>{pending ? "Checking" : p.submit}</button>
       </div>
       {res && <div key={res.n} className={`result ${res.ok ? "good" : "bad"}`} role="status">{res.text}</div>}

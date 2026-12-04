@@ -18,3 +18,5 @@
 - { id: COLL-WIN, name: Collection window confirmation, schedule: Seasonal, status: OK, last: "20 DEC 01:00", detail: "Confirmed by the consignee. 20 DEC to 24 DEC. Collection from Pad 9.", when: ep5.open }
 - { id: DISP-MAN, name: Dispatch manifest check, schedule: Each lift, status: FAILED, last: "20 DEC 04:00", detail: "MANIFEST MISMATCH. LIFT-01: 4 hold cases in the wrong load positions (RP-30).", when: ep5.open, until: ep5.cleared }
 - { id: DISP-MAN, name: Dispatch manifest check, schedule: Each lift, status: OK, last: Running, detail: "LIFT-01 corrected from terminal RT-07.", when: ep5.cleared }
+- { id: FINAL-DISP, name: Final dispatch, schedule: "Once a season", status: HELD, last: "24 DEC 2025", detail: "LIFT-FINAL loaded. No authorising terminal logged in (RP-1).", when: ep6.open, until: ep6.dispatched }
+- { id: FINAL-DISP, name: Final dispatch, schedule: "Once a season", status: OK, last: "24 DEC 2026", detail: "Authorised from terminal RT-07. DEPARTED.", when: ep6.dispatched }

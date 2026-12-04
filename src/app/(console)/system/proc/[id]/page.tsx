@@ -15,7 +15,7 @@ export default async function Proc({ params }: { params: Promise<{ id: string }>
   const hints = pz ? pz.hints.slice(0, w.hintLevel(pz.id)) : [];
   // Rebuilt field by field so nothing else authored on an item or slot can ride along.
   // A still is offered only if it is approved and released; `still` says one was meant.
-  const items = pz?.items?.map((it) => ({ id: it.id, label: it.label, still: !!it.media, img: it.media && w.media(it.media) ? `/media/${it.media}` : undefined }));
+  const items = pz?.items?.map((it) => ({ id: it.id, label: it.label, still: !!it.media, img: it.media && w.media(it.media) ? `/media/${it.media}` : undefined, slots: it.slots?.map((s) => ({ id: s.id, label: s.label })) }));
   const slots = pz?.slots?.map((s) => ({ id: s.id, label: s.label }));
   return (
     <div className="proc">
