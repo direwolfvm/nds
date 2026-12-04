@@ -7,7 +7,9 @@
 - { id: PROC-SYNC, name: Procurement sync with HQ, schedule: "Daily 02:10", status: OK, last: Running, when: ep2.relinked }
 - { id: LTR-INTAKE, name: Demand source intake, schedule: Continuous, status: NO REPORT, last: "—", detail: Source system does not report to terminals of class RT., until: ep2.relinked }
 - { id: LTR-INTAKE, name: Demand source intake, schedule: Continuous, status: OK, last: Running, detail: "Intake volume is seasonal. Peak expected through 23 DEC.", when: ep2.relinked }
-- { id: NVR-ARCH, name: Camera archive rotation, schedule: "Daily 04:00", status: OK, last: "03 DEC 04:00" }
+- { id: NVR-ARCH, name: Camera archive rotation, schedule: "Daily 04:00", status: OK, last: "03 DEC 04:00", until: ep3.open }
+- { id: NVR-ARCH, name: Camera archive rotation, schedule: "Daily 04:00", status: FAILED, last: "11 DEC 04:00", detail: "Recorder NVR-2 has no channel map. 5 channels unassigned (RP-15).", when: ep3.open, until: ep3.mapped }
+- { id: NVR-ARCH, name: Camera archive rotation, schedule: "Daily 04:00", status: OK, last: Running, detail: "Cameras CAM-01 to CAM-05.", when: ep3.mapped }
 - { id: BADGE-AUD, name: Badge reader audit, schedule: Weekly, status: OK, last: "29 NOV 05:00" }
 - { id: VCRS-TLM, name: VCRS-2 telemetry, schedule: Continuous, status: RESTRICTED, last: "—", detail: Owner Special Technical Services. }
 - { id: COLL-WIN, name: Collection window confirmation, schedule: Seasonal, status: WAITING, last: "24 DEC 2025", detail: Awaiting consignee. }

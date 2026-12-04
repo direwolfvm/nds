@@ -3,10 +3,11 @@ import { useActionState, useRef, useState } from "react";
 import { submitProcedure, type ProcResult } from "@/lib/actions";
 
 type Opt = { id: string; label: string; glyph?: string };
+type Item = Opt & { still?: boolean; img?: string };
 
 export function ProcForm(p: {
   id: string; kind: string; submit: string;
-  fields?: { id: string; label: string }[]; options?: Opt[]; symbols?: Opt[]; length?: number; items?: Opt[]; slots?: Opt[];
+  fields?: { id: string; label: string }[]; options?: Opt[]; symbols?: Opt[]; length?: number; items?: Item[]; slots?: Opt[];
 }) {
   const [res, action, pending] = useActionState<ProcResult | null, FormData>(submitProcedure, null);
   // Values are held here so a rejected attempt leaves the entry on screen.
@@ -38,9 +39,26 @@ export function ProcForm(p: {
     </label>
   );
 
+  const stills = p.kind === "match" && !!p.items?.some((it) => it.still);
+
   return (
     <form action={action} autoComplete="off" ref={form}>
       <input type="hidden" name="_proc" value={p.id} />
+      {stills && (
+        <div className="stills">
+          {p.items!.map((it) => (
+            <div key={it.id} className="still">
+              {it.img
+                ? <a className="cam" href={it.img} target="_blank" rel="noreferrer" title="Open full size">
+                    <img src={it.img} alt={`Picture from ${it.label}`} loading="lazy" />
+                    <span className="osd t"><span>{it.label.toUpperCase()}</span><span>NO NAME</span></span>
+                  </a>
+                : <div className="cam none">NO PICTURE STORED</div>}
+              {pick(it.id, it.label, p.slots)}
+            </div>
+          ))}
+        </div>
+      )}
       <div className="fields">
         {p.kind === "code" && fields.map((f, i) => (
           <label key={f.id}>{f.label}
@@ -54,7 +72,7 @@ export function ProcForm(p: {
         ))}
         {p.kind === "select" && pick("choice", "Record", p.options)}
         {p.kind === "sequence" && Array.from({ length: p.length ?? 0 }, (_, i) => pick(`s${i}`, `Step ${i + 1}`, p.symbols))}
-        {p.kind === "match" && p.items?.map((it) => pick(it.id, it.label, p.slots))}
+        {p.kind === "match" && !stills && p.items?.map((it) => pick(it.id, it.label, p.slots))}
         <button disabled={pending}>{pending ? "Checking" : p.submit}</button>
       </div>
       {res && <div key={res.n} className={`result ${res.ok ? "good" : "bad"}`} role="status">{res.text}</div>}

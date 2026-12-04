@@ -13,6 +13,16 @@
   puzzle: ep2.relink
   body:
     - "Applies when PROC-SYNC restores purchase orders without a buyer entity."
+- id: rp-15
+  when: ep3.open
+  code: RP-15
+  title: Camera Channel Assignment
+  rev: "Rev B, 14 JAN 2022"
+  puzzle: ep3.map
+  body:
+    - "Applies when recorder NVR-2 has lost its channel map. While it is in recovery the recorder accepts a channel map from any logged-in terminal."
+    - "Camera positions at this site. CAM-01: on the yard mast, outdoors, looking at the whole front of the building. CAM-02: over the entrance porch. CAM-03: inside Receiving, facing dock doors 1 to 4. CAM-04: at the end of aisle C. CAM-05: in the break room."
+    - "Channels 6 to 9 are assigned by Special Technical Services and are not part of this procedure."
 - id: rp-3
   code: RP-3
   title: Label Printer Reset

@@ -1,1 +1,40 @@
-[]
+# Cameras and their archives. Feeds are listed oldest first; the screen opens on the
+# last one visible, so "Live" sits after the old archive and before later motion events.
+# The `live: true` feed of each camera is also the still shown for its channel in RP-15.
+- id: CAM-01
+  when: ep3.mapped
+  label: Yard
+  location: Yard mast
+  feeds:
+    - { label: "Truck on Dock 1", ts: "2026-12-03T15:42", media: site-ext-01 }
+    - { when: ep1.d1, label: "Morning, yard clear", ts: "2026-12-05T06:48", media: site-ext-02 }
+    - { label: "Night, no events", rel: "-9h", media: cam01-night-quiet, note: "No motion events. Snow." }
+    - { label: Live, live: true, media: nvr-ch2 }
+- id: CAM-02
+  when: ep3.mapped
+  label: Entrance
+  location: Entrance porch
+  feeds:
+    - { label: Live, live: true, media: nvr-ch5 }
+- id: CAM-03
+  when: ep3.mapped
+  label: Docks
+  location: Receiving, docks 1 to 4
+  feeds:
+    - { label: "Day shift, Dock 1 unloading", rel: "-20h", media: cam03-day, note: "Day shift. Dock 1 unloading." }
+    - { label: Live, live: true, media: nvr-ch4 }
+- id: CAM-04
+  when: ep3.mapped
+  label: Warehouse aisle C
+  location: Aisle C south
+  feeds:
+    - { label: Live, live: true, media: nvr-ch1 }
+    - { when: ep3.d1, label: "Motion event", rel: "-166m", media: cam04-short-figure, note: "Motion event 02:14. One person, far end of aisle C. Flagged by S. Okoro." }
+- id: CAM-05
+  when: ep3.mapped
+  label: Break room
+  location: Break room
+  feeds:
+    - { label: "Day shift break", rel: "-19h", media: cam05-day, note: "Day shift break." }
+    - { label: Live, live: true, media: nvr-ch3 }
+    - { when: ep3.d3, label: "Motion event", rel: "-118m", media: cam05-breakroom-visit, note: "Motion event 03:02. Break room. Room temperature 9 C. Flagged by S. Okoro." }

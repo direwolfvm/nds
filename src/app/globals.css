@@ -103,6 +103,17 @@ button[disabled] { color: #999; }
 .cam .osd.t { top: 0; } .cam .osd.b { bottom: 0; }
 .cam .rec::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e02020; margin-right: 5px; animation: blink 1.6s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+.cam.none { color: #9aa5b1; font: bold 12px/1 "Courier New", monospace; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; }
+.proc .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0 4px; }
+.proc .still { border: 1px solid var(--line); background: #f8f9fa; padding: 6px; }
+.proc .still a.cam { display: block; }
+.proc .still label { margin-top: 6px; }
+.proc .still select { width: 100%; font-size: 13px; padding: 5px 4px; }
+.secgrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 12px; align-items: start; }
+.plan svg { display: block; width: 100%; height: auto; font: 14px "Courier New", monospace; }
+.plan a { text-decoration: none; }
+td a.badge { display: block; width: 64px; }
+td a.badge img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .photo img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
 .thumb { width: 150px; float: right; margin: 0 0 8px 12px; border: 1px solid var(--line); }
 
@@ -117,5 +128,6 @@ button[disabled] { color: #999; }
   main { padding: 10px 8px 24px; }
   body { font-size: 13px; }
   .thumb { float: none; width: 100%; margin: 0 0 8px; }
+  .secgrid { grid-template-columns: minmax(0, 1fr); }
 }
 .thumbwide { max-width: 420px; margin-top: 6px; }
