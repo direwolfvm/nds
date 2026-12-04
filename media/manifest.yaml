@@ -174,7 +174,7 @@
   file: nvr-ch5-a89bdf9993ae.jpg
 - id: cam03-day
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "camera CAM-03 archive, day shift unloading"
@@ -185,9 +185,10 @@
   size: 1536x1024
   prompt: Exactly the same camera position and framing as the reference image. Day shift. Dock door 1 is open onto the back of a trailer and two adult workers are pulling a shrink-wrapped pallet of brown cartons out of it with a pallet jack. Doors 2, 3 and 4 are shut. Seen from behind and above, faces not clear.
   alt: Dock doors during unloading
+  file: cam03-day-040671dabb99.jpg
 - id: cam05-day
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "camera CAM-05 archive, day shift break"
@@ -198,6 +199,7 @@
   size: 1536x1024
   prompt: Exactly the same camera position and framing as the reference image. Day shift break. Two adult workers of ordinary height sit at the table with mugs of coffee, one reading a newspaper. Their jackets hang on the chair backs. Faces not clear from this height.
   alt: Break room during a day shift break
+  file: cam05-day-cb38cda400a6.jpg
 - id: cam01-night-quiet
   kind: video
   status: approved
@@ -218,7 +220,7 @@
   file: cam04-short-figure-0b51f796af6d.mp4
 - id: id-voss
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "personnel record H. Voss"
@@ -228,9 +230,10 @@
   size: 1024x1024
   prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
   alt: Badge photo
+  file: id-voss-adea6f5ae333.jpg
 - id: id-purdy
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "personnel record D. Purdy"
@@ -240,9 +243,10 @@
   size: 1024x1024
   prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
   alt: Badge photo
+  file: id-purdy-0dfcf4861133.jpg
 - id: id-raman
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "personnel record P. Raman"
@@ -252,9 +256,10 @@
   size: 1024x1024
   prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
   alt: Badge photo
+  file: id-raman-aec01eef67ac.jpg
 - id: id-brennagh
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "personnel record W. Brennagh"
@@ -264,9 +269,10 @@
   size: 1024x1024
   prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
   alt: Badge photo
+  file: id-brennagh-9ae8e74a31af.jpg
 - id: id-abernathy
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "personnel record J. Abernathy"
@@ -276,9 +282,10 @@
   size: 1024x1024
   prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
   alt: Badge photo
+  file: id-abernathy-cd8aae404d83.jpg
 - id: id-okoro
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "personnel record S. Okoro"
@@ -288,9 +295,10 @@
   size: 1024x1024
   prompt: Close head-and-shoulders portrait only, cropped at the chest. Indoors at the security desk, not in the warehouse.
   alt: Badge photo
+  file: id-okoro-9e69531952f6.jpg
 - id: id-larkspur
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.d2
   assoc: "personnel record P. Larkspur (framed too high on purpose)"
@@ -298,6 +306,7 @@
   size: 1024x1024
   prompt: Staff identity badge photograph taken at a security desk with a cheap fixed webcam, flat direct flash, plain off-white painted wall. The camera was left set up for a much taller person and nobody lowered it. Almost the whole picture is empty off-white wall. Only at the very bottom edge is the subject, cut off just below the eyes, so that all that shows is a navy knitted work hat pulled down over the ears, a fringe of sandy hair, raised eyebrows and two bright, cheerful eyes looking up at the lens. No nose, no mouth, no shoulders in frame.
   alt: Badge photo, taken with the camera set too high
+  file: id-larkspur-0914f80ee515.jpg
 - id: cam05-sts-table
   kind: image
   status: approved
