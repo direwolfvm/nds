@@ -25,7 +25,7 @@ The site never says "game", never shows chapters, and never names Santa before e
 | Company | Northern Distribution Services (NDS) |
 | Facility | FAC-14 Tarn Ridge Transfer Station, Northern Region 3 |
 | Console | FACOPS 4.2.7 build 1183, by Halvard Systems |
-| Station time | "FLT", two hours behind New York (`America/Edmonton` in config) |
+| Station time | "FLT", two hours behind New York (`America/Denver` in config; not `America/Edmonton`, which browsers and the server disagree about for December 2026) |
 | Terminal | RT-07, class RT, clearance C0, operator "REMOTE OPERATOR (GUEST)" |
 | Weather | -20 to -35 C all season. This matters (see VCRS). |
 

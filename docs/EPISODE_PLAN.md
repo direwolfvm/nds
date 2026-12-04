@@ -2,7 +2,7 @@
 
 **Spoilers.** Times are America/New_York. Dates are the plan, not a promise: every event can be moved or held (see `docs/OPERATIONS.md`).
 
-Status: **episodes 1, 2 and 3 are written and tested. Episode 3's people pictures and its three clips are generated but wait for review (`npm run review`). Episodes 4 to 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
+Status: **episodes 1, 2 and 3 are written and tested. Episode 3's clips are approved; its staff photos and two archive stills still wait for review (`npm run review`). Episodes 4 to 6 are designed here and still need content, media and puzzles written.** The engine already supports the puzzle kinds they use.
 
 Each episode follows the same cycle: something changes, it creates a problem, the family investigates, solves a procedure, gets a reward, then more arrives over the next days and a new question is left hanging.
 

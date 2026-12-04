@@ -20,7 +20,10 @@ describe("time", () => {
     expect(applyDelay(at("2026-12-04T19:30"), "next 07:00").toISOString()).toBe(at("2026-12-05T07:00").toISOString());
     expect(applyDelay(at("2026-12-05T06:00"), "next 07:00").toISOString()).toBe(at("2026-12-05T07:00").toISOString());
   });
-  it("formats facility time", () => expect(fmt(at("2026-12-04T18:42"), "America/Edmonton")).toBe("04 DEC 2026 16:42"));
+  it("formats facility time, two hours behind New York", () => {
+    expect(fmt(at("2026-12-04T18:42"), content.facility.timezone)).toBe("04 DEC 2026 16:42");
+    expect(fmt(at("2026-12-24T07:00"), content.facility.timezone)).toBe("24 DEC 2026 05:00");
+  });
 });
 
 describe("release engine", () => {

@@ -200,20 +200,22 @@
   alt: Break room during a day shift break
 - id: cam01-night-quiet
   kind: video
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.mapped
   assoc: "camera CAM-01 archive, a night with nothing on it"
   from: nvr-ch2
   motion: Snow blows across the empty yard in slow gusts and drifts past the lamps. Nothing else moves. No people, no vehicles.
+  file: cam01-night-quiet-d4d27e71f44a.mp4
 - id: cam04-short-figure
   kind: video
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.d1
   assoc: "camera CAM-04, 02:14 motion event"
   from: nvr-ch1
   motion: At the far end of the aisle a very short worker, about half the height of the first racking beam, in a navy jacket and a hard hat, walks briskly across the cross aisle from left to right and is gone. Nothing else moves.
+  file: cam04-short-figure-0b51f796af6d.mp4
 - id: id-voss
   kind: image
   status: pending
@@ -298,7 +300,7 @@
   alt: Badge photo, taken with the camera set too high
 - id: cam05-sts-table
   kind: image
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.d3
   assoc: "start frame for clip cam05-breakroom-visit (not shown by itself)"
@@ -308,11 +310,13 @@
   size: 1536x1024
   prompt: Exactly the same camera position and framing as the reference image. Night. Three very small adult workers, each about one metre tall, sit round the table on the ordinary chairs with their boots well clear of the floor. They wear the site's navy insulated work jackets with a hi-vis yellow band in a very small size, and yellow hard hats or hoods that cover their ears. They are ordinary people in proportion, only small, not children and not cartoonish. On the table are three mugs and a neat pile of red and white striped candy canes. They are talking quietly. The door is closed. Seen from above and behind, faces not clear.
   alt: Break room at night
+  file: cam05-sts-table-7e1152a6a2ac.jpg
 - id: cam05-breakroom-visit
   kind: video
-  status: pending
+  status: approved
   episode: ep3
   when: ep3.d3
   assoc: "camera CAM-05, 03:02 motion event"
   from: cam05-sts-table
   motion: The door opens and one tall adult worker in a navy jacket takes a step into the room, stops, looks at the three small workers at the table for a moment, then turns round and walks back out, closing the door. The three small workers turn their heads to watch and one gives a small polite wave.
+  file: cam05-breakroom-visit-a0863b52e0e4.mp4
