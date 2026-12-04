@@ -1,0 +1,12 @@
+# Staged values for dashboard tiles the ledger cannot compute.
+- values: { staff: "—", shift: "—", temp: "-27", wind: "31", sky: "Snow, blowing", link: "DEGRADED", dock3: "FAULT" }
+- when: ep1.restored
+  values: { staff: 38, shift: "Day (06:00-14:00)", temp: "-27", wind: "31", sky: "Snow, blowing", link: "DEGRADED", dock3: "FAULT" }
+- when: ep1.d1
+  values: { staff: 38, shift: "Day (06:00-14:00)", temp: "-31", wind: "12", sky: "Clear", link: "DEGRADED", dock3: "FAULT" }
+- when: ep1.d2
+  values: { staff: 41, shift: "Day (06:00-14:00)", temp: "-29", wind: "20", sky: "Light snow", link: "DEGRADED", dock3: "FAULT" }
+- when: ep1.d3
+  values: { staff: 41, shift: "Day (06:00-14:00)", temp: "-33", wind: "8", sky: "Clear, ice fog", link: "FAILING", dock3: "FAULT" }
+- when: ep2.relinked
+  values: { staff: 44, shift: "Day (06:00-14:00)", temp: "-30", wind: "15", sky: "Overcast", link: "PARTIAL", dock3: "FAULT" }

@@ -1,0 +1,107 @@
+# Media asset manifest. One entry per image or clip.
+#   status: pending | approved | rejected | regenerate
+#   place/look: keys into media/style.yaml, combined with `prompt`
+#   when: event that must be released before the app will serve it
+#   file: set by `npm run media -- approve <id>`; lives in media/approved/ and in the bucket
+- id: site-ext-01
+  kind: image
+  status: approved
+  episode: ep1
+  assoc: "dashboard: site conditions"
+  look: cctv
+  place: exterior
+  size: 1536x1024
+  prompt: Seen from a camera on a tall yard mast across the truck yard. Blowing snow, poor visibility, late afternoon blue twilight, one articulated truck with a plain white trailer backed onto dock 1, yard lamps haloed in the snow.
+  alt: Facility exterior in blowing snow
+  file: site-ext-01-f84cc1539569.jpg
+- id: site-ext-02
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.d1
+  assoc: "dashboard: site conditions (clear morning)"
+  look: cctv
+  place: exterior
+  refs: [site-ext-01]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image. Now a clear, still, very cold morning just before sunrise, pink-orange light on the horizon, fresh untouched snow in the yard, no trucks, steam rising from a roof vent.
+  alt: Facility exterior on a clear morning
+  file: site-ext-02-fe1a66480a73.jpg
+- id: dock-03-fault
+  kind: image
+  status: approved
+  episode: ep1
+  assoc: "message n-dock3"
+  look: phone
+  place: docks
+  size: 1536x1024
+  prompt: Close on dock door 3, shut, thick frost and ice along the bottom seal, a red lockout tag hanging from the chain, a toolbox open on the floor.
+  alt: Dock 3 door, closed and tagged out
+  file: dock-03-fault-9fc390f73572.jpg
+- id: walrus-pallets
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.d1
+  assoc: "message m-dale-walrus"
+  look: phone
+  place: aisle
+  size: 1536x1024
+  prompt: Five shrink-wrapped pallets standing in a row at the end of aisle A, each stacked high with clear bags of identical large grey plush toy walruses with small white tusks, hundreds of them visible through the wrap. A pallet jack beside them.
+  alt: Pallets of plush walrus
+  file: walrus-pallets-e34bf189d54e.jpg
+- id: prod-walrus
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.restored
+  assoc: "product TY-A-1041"
+  look: catalog
+  size: 1024x1024
+  prompt: A large grey plush toy walrus with small white felt tusks and black bead eyes.
+  alt: Plush walrus
+  file: prod-walrus-2ba2b6bcdf82.jpg
+- id: prod-bricks
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.restored
+  assoc: "product TY-B-2010"
+  look: catalog
+  size: 1024x1024
+  prompt: A clear plastic tub with a blue lid, filled with assorted colourful plastic building bricks.
+  alt: Building bricks tub
+  file: prod-bricks-3bd3c749cb91.jpg
+- id: prod-train
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.restored
+  assoc: "product TY-B-2022"
+  look: catalog
+  size: 1024x1024
+  prompt: A wooden toy train set, a short figure-eight of wooden track with a small painted engine and two wagons.
+  alt: Wooden train set
+  file: prod-train-64dc99f3f7d6.jpg
+- id: prod-rover
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.restored
+  assoc: "product TY-C-3005"
+  look: catalog
+  size: 1024x1024
+  prompt: A radio-controlled toy snow rover with chunky rubber tracks, orange body, and its two-stick handset beside it.
+  alt: RC snow rover
+  file: prod-rover-af671374df35.jpg
+- id: prod-robotdog
+  kind: image
+  status: approved
+  episode: ep1
+  when: ep1.restored
+  assoc: "product TY-F-6007"
+  look: catalog
+  size: 1024x1024
+  prompt: A small white and blue plastic toy robot dog with round LED eyes, sitting.
+  alt: Toy robot dog
+  file: prod-robotdog-971b7db2bd16.jpg

@@ -1,0 +1,125 @@
+# Receiving records. Snapshot day (03 DEC) carries the RP-7 dock tally:
+#   Dock 1 = 2+3 = 5, Dock 2 = 1+2+1 = 4, Dock 3 = 0 (door fault), Dock 4 = 4+2 = 6  -> 5406
+# The "via" names on PO-40112..40178 spell the RP-12 entity key (see puzzles/ep2.yaml).
+- id: RCV-1203-01
+  carrier: Tundra Haul
+  mode: TRUCK
+  po: PO-40112
+  via: Sable Harbor Imports LLC
+  pallets: 2
+  lines: [{ sku: TY-A-1050, qty: 360 }]
+  stages: [{ status: RECEIVED, dock: 1, ts: "2026-12-03T06:48" }]
+- id: RCV-1203-02
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40127
+  via: Larchfield Trading Co.
+  pallets: 1
+  lines: [{ sku: TY-D-4015, qty: 900 }]
+  stages: [{ status: RECEIVED, dock: 2, ts: "2026-12-03T07:31" }]
+- id: RCV-1203-03
+  carrier: Tundra Haul
+  mode: TRUCK
+  po: PO-40139
+  via: Evenfall Wholesale Ltd.
+  pallets: 4
+  lines: [{ sku: TY-B-2010, qty: 384 }]
+  stages: [{ status: RECEIVED, dock: 4, ts: "2026-12-03T08:15" }]
+- id: RCV-1203-04
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40151
+  via: Ironwood Gift & Novelty
+  pallets: 3
+  lines: [{ sku: TY-C-3018, qty: 180 }]
+  stages: [{ status: RECEIVED, dock: 1, ts: "2026-12-03T10:02" }]
+- id: RCV-1203-05
+  carrier: Polar Freight Lines
+  mode: TRUCK
+  po: PO-40164
+  via: Greenmantle Supply Group
+  pallets: 2
+  lines: [{ sku: TY-E-5003, qty: 360 }]
+  stages: [{ status: RECEIVED, dock: 2, ts: "2026-12-03T11:40" }]
+- id: RCV-1203-06
+  carrier: Tundra Haul
+  mode: TRUCK
+  po: PO-40178
+  via: Halcyon Retail Partners
+  pallets: 2
+  lines: [{ sku: TY-F-6007, qty: 120 }]
+  stages: [{ status: RECEIVED, dock: 4, ts: "2026-12-03T13:27" }]
+- id: RCV-1203-07
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40183
+  via: Sable Harbor Imports LLC
+  pallets: 1
+  lines: [{ sku: TY-G-7015, qty: 200 }]
+  stages: [{ status: RECEIVED, dock: 2, ts: "2026-12-03T15:05" }]
+- id: RCV-1203-08
+  carrier: Polar Freight Lines
+  mode: TRUCK
+  po: PO-40190
+  via: Evenfall Wholesale Ltd.
+  pallets: 5
+  lines: [{ sku: TY-A-1041, qty: 600 }]
+  stages:
+    - { status: IN TRANSIT, dock: 3, ts: "2026-12-03T16:20", note: "Scheduled Dock 3. Dock 3 door fault (MT-2291). Driver reports road closed at km 212." }
+    - { when: ep1.d1, status: RECEIVED, dock: 1, rel: "-3h", note: "Arrived overnight. Unloaded at Dock 1; Dock 3 still closed." }
+
+# Live records, visible once the operator profile is restored.
+- id: RCV-1204-01
+  when: ep1.restored
+  carrier: Tundra Haul
+  mode: TRUCK
+  po: PO-40201
+  via: Ironwood Gift & Novelty
+  pallets: 3
+  lines: [{ sku: TY-B-2022, qty: 270 }]
+  stages: [{ status: RECEIVED, dock: 2, ts: "2026-12-04T06:55" }]
+- id: RCV-1204-02
+  when: ep1.restored
+  carrier: Borealis Air Cargo
+  mode: AIR
+  po: PO-40207
+  via: Halcyon Retail Partners
+  pallets: 2
+  lines: [{ sku: TY-E-5026, qty: 80 }]
+  stages: [{ status: RECEIVED, dock: null, ts: "2026-12-04T09:10", note: "Air freight. Unloaded at the apron and brought in by tug." }]
+- id: RCV-1204-03
+  when: ep1.restored
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40212
+  via: Larchfield Trading Co.
+  pallets: 4
+  lines: [{ sku: TY-G-7006, qty: 120 }]
+  stages: [{ status: RECEIVED, dock: 4, ts: "2026-12-04T11:18" }]
+- id: RCV-1205-01
+  when: ep1.d1
+  carrier: Tundra Haul
+  mode: TRUCK
+  po: PO-40219
+  via: Greenmantle Supply Group
+  pallets: 6
+  lines: [{ sku: TY-G-7011, qty: 72 }]
+  stages: [{ status: RECEIVED, dock: 4, rel: "-1h" }]
+- id: RCV-1206-01
+  when: ep1.d2
+  carrier: Borealis Air Cargo
+  mode: AIR
+  po: PO-40226
+  via: Sable Harbor Imports LLC
+  pallets: 3
+  lines: [{ sku: TY-F-6001, qty: 72 }]
+  stages: [{ status: RECEIVED, dock: null, rel: "-2h", note: "Air freight. Second flight this week." }]
+- id: RCV-1207-01
+  when: ep1.d3
+  carrier: North Road Transport
+  mode: TRUCK
+  po: PO-40233
+  via: Evenfall Wholesale Ltd.
+  pallets: 2
+  lines: [{ sku: TY-B-2014, qty: 144 }]
+  stages: [{ status: RECEIVED, dock: 1, rel: "-2h" }]

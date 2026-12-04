@@ -1,0 +1,17 @@
+company: Northern Distribution Services
+short: NDS
+facility:
+  id: FAC-14
+  name: Tarn Ridge Transfer Station
+  region: Northern Region 3
+system:
+  name: FACOPS
+  long: Facility Operations Console
+  version: 4.2.7
+  build: "1183"
+  vendor: Halvard Systems
+# Facility local time. Two hours behind the family (America/New_York).
+timezone: America/Edmonton
+tzLabel: FLT
+terminal: RT-07
+snapshot: "2026-12-03T23:58"

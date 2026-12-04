@@ -1,0 +1,33 @@
+- id: rp-7
+  code: RP-7
+  title: Workstation Profile Restore
+  rev: "Rev C, 11 MAR 2021"
+  puzzle: ep1.restore
+  body:
+    - "Applies to remote terminals (RT series) that have started from a backup snapshot."
+- id: rp-12
+  when: ep2.open
+  code: RP-12
+  title: Procurement Link Recovery
+  rev: "Rev A, 02 NOV 2023"
+  puzzle: ep2.relink
+  body:
+    - "Applies when PROC-SYNC restores purchase orders without a buyer entity."
+- id: rp-3
+  code: RP-3
+  title: Label Printer Reset
+  rev: "Rev F, 19 AUG 2019"
+  body:
+    - "1. Switch the printer off at the wall. Wait until the green light is fully out."
+    - "2. Hold FEED and switch on. Release FEED when the printer prints its test strip."
+    - "3. If the test strip is blank, the ribbon is in backwards. It is always the ribbon."
+    - "Note added by D. Purdy: Step 3 is correct."
+- id: sop-21
+  code: SOP-21
+  title: Cold Weather Dock Operation
+  rev: "Rev D, 30 SEP 2024"
+  body:
+    - "Dock doors stay closed unless a trailer is on the door. Outside temperature at this site is below -20 C for most of the receiving season."
+    - "Do not prop doors with pallets. Do not prop doors with anything."
+    - "Clear snow from the dock plate before lowering it. Report ice on the plate to Maintenance."
+    - "Animals on the yard are to be left alone and reported to the Site Director. Do not feed them. This includes the large ones."

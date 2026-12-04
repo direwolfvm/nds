@@ -1,0 +1,84 @@
+# Puzzles
+
+**Spoilers: this file contains every answer.** Definitions live in `content/puzzles/*.yaml`, which the server reads and the browser never receives.
+
+In the fiction a puzzle is a **procedure** (RP-n) under System Status > Procedures.
+
+## Design rules
+
+- Solvable by a seven-year-old with an adult: counting, small sums, first letters, matching, ordering.
+- The children should have to *notice* something. The adult should not have to explain a concept.
+- Every procedure has an operational reason, a triggering event, clues in records the family can already open, one deterministic answer, forgiving input, specific feedback for likely mistakes, three hints and a visible consequence.
+- Nobody is ever locked out. Wrong answers cost nothing. (Fifteen tries a minute trips a "service busy" message; that is all.)
+- All "hacking" is pretend and happens inside this app.
+
+## Hints
+
+Each puzzle has an ordered list of hints. They appear on the procedure page as notes left by staff.
+
+- A hint with `auto: N` appears by itself after N wrong attempts.
+- The parent can release the next one at any time: `npm run nds -- hint ep1.restore`.
+- The last hint of each puzzle has no `auto`, so the near-answer only appears if you release it.
+
+## ep1.restore — RP-7 Workstation Profile Restore
+
+| | |
+|---|---|
+| Kind | `code`, four single-digit boxes (Dock 1 to Dock 4) |
+| Available | `ep1.open` |
+| Releases | `ep1.restored` and the chain after it |
+| **Answer** | **5 4 0 6** |
+
+**Reasoning.** On the snapshot date (3 Dec), add the pallets of RECEIVED shipments at each dock.
+
+| Dock | Shipments | Pallets |
+|---|---|---|
+| 1 | RCV-1203-01 (2), RCV-1203-04 (3) | **5** |
+| 2 | RCV-1203-02 (1), RCV-1203-05 (2), RCV-1203-07 (1) | **4** |
+| 3 | none; door frozen shut (ticket MT-2291) | **0** |
+| 4 | RCV-1203-03 (4), RCV-1203-06 (2) | **6** |
+
+**The trap.** RCV-1203-08 (5 pallets of walrus) is scheduled for Dock 3 but is IN TRANSIT. Counting it gives 5456, which gets "Dock 3 reports a door fault; nothing can have been received there". The receiving sheet's total row (15) lets them check their sum.
+
+**Hints.** After 3 tries: look at Dock 3, the door is stuck. After 6: only RECEIVED rows count, and docks 1, 2 and 4 took more than one truck. Parent only: Dock 1 is 2 + 3.
+
+A test recomputes 5406 from the shipment records, so the puzzle cannot drift from its clues.
+
+## ep2.relink — RP-12 Procurement Link Recovery
+
+| | |
+|---|---|
+| Kind | `code`, one six-letter box |
+| Available | `ep2.open` |
+| Releases | `ep2.relinked` |
+| **Answer** | **SLEIGH** (case, spaces and dashes ignored) |
+
+**Reasoning.** RP-12 lists six purchase orders. Find each in Receiving, read the "Billed via" company, sort by PO number, take first letters.
+
+| PO | Billed via | |
+|---|---|---|
+| PO-40112 | Sable Harbor Imports LLC | S |
+| PO-40127 | Larchfield Trading Co. | L |
+| PO-40139 | Evenfall Wholesale Ltd. | E |
+| PO-40151 | Ironwood Gift & Novelty | I |
+| PO-40164 | Greenmantle Supply Group | G |
+| PO-40178 | Halcyon Retail Partners | H |
+
+Two other 3 Dec shipments (PO-40183, PO-40190) are not on the list; they are there so the family has to pick the right six. The right letters in the wrong order get "use purchase order number order, lowest first".
+
+**Hints.** After 3 tries: they all came in on 3 Dec. After 6: it starts with S, then L. Parent only: all six names ("I did not choose the word").
+
+## Planned (not yet written)
+
+See `docs/EPISODE_PLAN.md`. `ep3.map` (match cameras to locations), `ep4.cal` (sequence of five symbols), `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
+
+## Puzzle kinds the engine supports
+
+| Kind | Fields in YAML | Player enters |
+|---|---|---|
+| `code` | `fields`, `answers` (list of accepted values) | digits or letters; compared after stripping everything but A-Z 0-9 |
+| `select` | `options`, `answer` | one record from a list |
+| `sequence` | `symbols`, `answer` (ordered list) | one symbol per step |
+| `match` | `items`, `slots`, `answer` (map) | a slot for each item |
+
+All take `feedback` (regular expressions on the normalized entry, first match wins), `wrong` (rotating fallback text), `success`, and `hints`.

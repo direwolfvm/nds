@@ -1,0 +1,230 @@
+# Boards: General, Receiving, Maintenance, Systems, Handover.
+# ---- visible in recovery mode -------------------------------------------
+- id: n-dock3
+  kind: ticket
+  board: Maintenance
+  from: W. Brennagh
+  subject: "MT-2291 Dock 3 door will not open"
+  media: dock-03-fault
+  status: OPEN
+  ts: "2026-12-01T07:12"
+  level: warn
+  body: |
+    Dock 3 door is frozen to the sill and the drive chain has jumped. Door is CLOSED and tagged out. Nothing in or out through Dock 3 until the part comes.
+    Part is on a truck. The truck is on the other side of the same weather.
+- id: n-coffee1
+  kind: ticket
+  board: Maintenance
+  from: D. Purdy
+  subject: "MT-2288 Break room coffee machine resets itself"
+  status: OPEN
+  ts: "2026-11-30T05:58"
+  body: |
+    Machine switches itself off halfway through a pot and the clock goes back to 12:00. Third time this week. Always around the same time in the afternoon.
+- id: n-recovery
+  kind: alert
+  board: Systems
+  from: FACOPS
+  subject: Terminal RT-07 started from backup snapshot
+  ts: "2026-12-03T23:58"
+  until: ep1.restored
+  level: crit
+  body: |
+    Operator profile not loaded. Live records are unavailable. Complete procedure RP-7 (System Status > Procedures) to restore the profile.
+- id: n-labels
+  kind: notice
+  board: Receiving
+  from: P. Raman
+  subject: Missing barcode labels, Zone D
+  ts: "2026-12-02T13:40"
+  body: |
+    Eleven cartons of Snap Dragons came in with no barcode labels. They have been counted by hand, twice, by two people who got two answers. Please do not shelve unlabelled cartons. Bring them to me.
+
+# ---- after RP-7 ----------------------------------------------------------
+- id: m-restore-ack
+  kind: mail
+  board: Systems
+  when: ep1.restored
+  rel: "+1m"
+  from: FACOPS
+  to: Terminal RT-07
+  subject: Profile restored
+  body: |
+    Operator profile REMOTE OPERATOR (GUEST) loaded on terminal RT-07. Clearance C0.
+    Receiving post to ledger resumed. Inventory detail available. Notice boards available.
+- id: m-voss-season
+  kind: notice
+  board: General
+  when: ep1.restored
+  pin: true
+  from: H. Voss, Site Director
+  subject: Peak season reminders
+  ts: "2026-11-28T08:00"
+  body: |
+    1. All inbound freight is to be received, counted and shelved the day it arrives. There is no slack in this season's schedule.
+    2. Overtime is approved through 24 DEC. Nothing is approved for 25 DEC. The building will be empty.
+    3. Questions about the customer go to me. The answer will be the same as last year.
+- id: m-dale-temp
+  kind: notice
+  board: General
+  when: ep1.restored
+  from: D. Purdy, Receiving
+  subject: Break room thermostat
+  ts: "2026-12-02T06:10"
+  body: |
+    Whoever keeps turning the break room down to 9 degrees, stop. Some of us are not built for it.
+- id: m-priya-count
+  kind: notice
+  board: Receiving
+  when: ep1.restored
+  from: P. Raman, Inventory Control
+  subject: Count for week ending 29 NOV
+  ts: "2026-11-30T16:30"
+  body: |
+    Cycle count is complete. Ledger and shelves agree in every zone I am allowed into. I cannot count Zone R and have stopped asking.
+- id: m-walt-plate
+  kind: ticket
+  board: Maintenance
+  when: ep1.restored
+  from: W. Brennagh
+  subject: "MT-2285 Dock 4 plate, ice"
+  status: CLOSED
+  ts: "2026-11-27T14:05"
+  body: |
+    Chipped it off. It will come back. It always comes back.
+- id: m-handover-0312
+  kind: handover
+  board: Handover
+  when: ep1.restored
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover 03 DEC
+  ts: "2026-12-04T05:50"
+  body: |
+    Quiet night. Polar Freight did not show; driver called from km 212, road closed.
+    Yard light 6 is flickering again.
+    Somebody left the Dock 4 side door unlatched. Latched it at 02:15.
+
+# ---- same evening --------------------------------------------------------
+- id: m-tomas-rt07
+  kind: mail
+  board: Systems
+  when: ep1.evening
+  rel: "-20m"
+  from: T. Rivera, Systems (remote)
+  to: Terminal RT-07
+  subject: "Who is on RT-07?"
+  body: |
+    I got an alert that RT-07 restored a profile. RT-07 is supposed to be switched off. It has been on my list to switch off since 2022.
+    I am away until the 8th and cannot do anything about it from here. Whoever you are: you have guest access, so look all you like, but please leave the sync settings alone. They are bad enough already.
+- id: m-handover-0412
+  kind: handover
+  board: Handover
+  when: ep1.evening
+  from: D. Purdy, Receiving
+  to: Night shift
+  subject: Day handover
+  body: |
+    Three in today, all shelved. One came by air again, which nobody tells me about until the plane is on the ground.
+    Polar Freight still not here. When it shows, put it on Dock 1. Dock 3 is still stuck.
+    It is five pallets of walrus. You will know it when you see it.
+
+# ---- next morning --------------------------------------------------------
+- id: m-dale-walrus
+  kind: notice
+  board: Receiving
+  when: ep1.d1
+  rel: "-40m"
+  from: D. Purdy, Receiving
+  subject: Walrus
+  media: walrus-pallets
+  body: |
+    Polar Freight got in overnight. Another 600 Plush Walrus, Large, Grey. That makes 4,000.
+    I have worked in warehouses for nineteen years. Nobody sells 4,000 grey walrus. Who is buying these?
+- id: m-priya-walrus
+  kind: notice
+  board: Receiving
+  when: ep1.d1
+  rel: "-25m"
+  from: P. Raman, Inventory Control
+  subject: "Re: Walrus"
+  body: |
+    The forecast said 4,000 and now we have 4,000. It was the same with the bears last year, and the year before. The forecast has never once been wrong, down to the single unit. I do not know where it comes from. I have asked.
+- id: m-handover-0512
+  kind: handover
+  board: Handover
+  when: ep1.d1
+  rel: "-70m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    Polar Freight arrived 03:40. Unloaded at Dock 1 as instructed.
+    Dock 4 side door was unlatched again at 02:00. I latched it at midnight myself, so that is not a draught.
+
+# ---- day 2 ---------------------------------------------------------------
+- id: m-coffee2
+  kind: ticket
+  board: Maintenance
+  when: ep1.d2
+  rel: "-3h"
+  from: W. Brennagh
+  subject: "Re: MT-2288 Break room coffee machine resets itself"
+  status: OPEN
+  body: |
+    Nothing wrong with the machine. I swapped it for the one from the front office and that one does it too.
+    It happens when the big unit in Zone R starts up. The lights dip, the coffee machine loses its mind, and my radio plays static for about a minute.
+    That unit is not my equipment and Special Technical Services will not let me in to look at it. Leaving this ticket open out of spite.
+- id: m-foot
+  kind: handover
+  board: Handover
+  when: ep1.d2
+  rel: "-80m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    Fresh snow overnight. Small footprints by the Dock 4 side door at 02:30, going in. None coming out.
+    Small as in a child's boot. There are no children within four hundred kilometres of here.
+    Probably a fox. Logging it as a fox.
+- id: m-air
+  kind: notice
+  board: Receiving
+  when: ep1.d2
+  rel: "-30m"
+  from: D. Purdy, Receiving
+  subject: Air freight
+  body: |
+    Second plane this week. Dollhouses. If freight is coming by air I would like to know before I hear the engines.
+
+# ---- day 3 ---------------------------------------------------------------
+- id: a-procsync
+  kind: alert
+  board: Systems
+  when: ep1.d3
+  until: ep2.open
+  rel: "-4h"
+  from: FACOPS
+  subject: "PROC-SYNC failed (night 6)"
+  level: warn
+  body: |
+    Procurement sync with HQ has failed six nights running. Purchase orders at this terminal: 0 of 1,284. The job will retry with a reduced record set.
+- id: m-june-sync
+  kind: notice
+  board: Systems
+  when: ep1.d3
+  rel: "-1h"
+  from: J. Abernathy, Procurement
+  subject: Procurement screens
+  body: |
+    Procurement has been blank since the 2nd. I am placing orders from a paper list and a telephone, like an animal.
+    Tomas says he will fix the link when he is back on the 8th. If anybody sees it come back before then, tell me.
+- id: m-smallppe
+  kind: notice
+  board: General
+  when: ep1.d3
+  rel: "-2h"
+  from: H. Voss, Site Director
+  subject: Safety equipment order
+  body: |
+    The order for hard hats and safety boots in size XXS has been rejected by the supplier a second time. They believe it is an error. It is not an error. I will call them myself.

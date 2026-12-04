@@ -1,0 +1,21 @@
+# Episode 2 - Procurement and demand.
+- id: ep2.open
+  note: PROC-SYNC recovers six purchase orders with no buyer entity. RP-12 becomes available.
+  at: "2026-12-08T07:00"
+  after: [ep1.d1]
+- id: ep2.relinked
+  note: RP-12 solved (SLEIGH). Procurement and Demand Planning open.
+  puzzles: [ep2.relink]
+- id: ep2.d1
+  note: June asks why every order is split across six names. Demand source LTR-INTAKE explained, barely.
+  after: [ep2.relinked]
+  delay: next 07:00
+- id: ep2.d2
+  note: The forecast is never wrong. Verified-list column appears in Demand Planning.
+  after: [ep2.d1]
+  delay: next 07:00
+  set: { listStatus: true }
+- id: ep2.d3
+  note: Badge reader fault and night-shift oddities. Sets up episode 3.
+  after: [ep2.d2]
+  delay: next 07:00

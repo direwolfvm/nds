@@ -1,0 +1,37 @@
+# Inventory ledger. On-hand = base + received shipment lines (see shipments/).
+# `need` is the season's requirement used by Demand Planning.
+- { sku: TY-A-1041, name: "Plush Walrus, Large, Grey", cat: Plush, zone: A, base: 3400, perPallet: 120, need: 4000, media: prod-walrus }
+- { sku: TY-A-1042, name: "Plush Narwhal, Medium", cat: Plush, zone: A, base: 2160, perPallet: 180, need: 2600 }
+- { sku: TY-A-1050, name: "Plush Bear, Classic, Brown", cat: Plush, zone: A, base: 5220, perPallet: 180, need: 6100 }
+- { sku: TY-A-1063, name: "Plush Arctic Fox, Small", cat: Plush, zone: A, base: 1980, perPallet: 220, need: 2200 }
+- { sku: TY-B-2010, name: "Building Bricks Tub, 500 pc", cat: Building, zone: B, base: 4320, perPallet: 96, need: 5400, media: prod-bricks }
+- { sku: TY-B-2014, name: "Building Bricks, Space Station, 812 pc", cat: Building, zone: B, base: 1440, perPallet: 72, need: 2100 }
+- { sku: TY-B-2022, name: "Wooden Train Set, 42 pc", cat: Building, zone: B, base: 1890, perPallet: 90, need: 2300, media: prod-train }
+- { sku: TY-B-2031, name: "Marble Run Tower", cat: Building, zone: B, base: 1200, perPallet: 80, need: 1500 }
+- { sku: TY-B-2040, name: "Magnetic Tiles, 100 pc", cat: Building, zone: B, base: 2640, perPallet: 120, need: 3300 }
+- { sku: TY-C-3005, name: "RC Snow Rover, 1:16", cat: Vehicles, zone: C, base: 1344, perPallet: 48, need: 1900, media: prod-rover }
+- { sku: TY-C-3011, name: "Die-cast Cars, 10 pack", cat: Vehicles, zone: C, base: 6000, perPallet: 300, need: 7200 }
+- { sku: TY-C-3018, name: "Fire Engine with Ladder", cat: Vehicles, zone: C, base: 1620, perPallet: 60, need: 1800 }
+- { sku: TY-C-3027, name: "Race Track, Figure Eight", cat: Vehicles, zone: C, base: 960, perPallet: 40, need: 1250 }
+- { sku: TY-D-4002, name: "Board Game, Moose Crossing", cat: Games, zone: D, base: 2880, perPallet: 240, need: 3100 }
+- { sku: TY-D-4009, name: "Jigsaw Puzzle, 300 pc, Lighthouse", cat: Games, zone: D, base: 3600, perPallet: 300, need: 3900 }
+- { sku: TY-D-4015, name: "Card Game, Snap Dragons", cat: Games, zone: D, base: 7200, perPallet: 900, need: 8000 }
+- { sku: TY-D-4021, name: "Chess and Checkers Set, Wooden", cat: Games, zone: D, base: 1500, perPallet: 150, need: 1650 }
+- { sku: TY-E-5003, name: "Glitter Art Kit", cat: "Arts & Science", zone: E, base: 2700, perPallet: 180, need: 3500 }
+- { sku: TY-E-5008, name: "Junior Microscope", cat: "Arts & Science", zone: E, base: 840, perPallet: 60, need: 1300 }
+- { sku: TY-E-5012, name: "Colouring Pencils, 48", cat: "Arts & Science", zone: E, base: 9600, perPallet: 800, need: 10400 }
+- { sku: TY-E-5020, name: "Volcano Science Kit", cat: "Arts & Science", zone: E, base: 1080, perPallet: 90, need: 1400 }
+- { sku: TY-E-5026, name: "Telescope, Tabletop", cat: "Arts & Science", zone: E, base: 600, perPallet: 40, need: 900 }
+- { sku: TY-F-6001, name: "Dollhouse, Three Storey", cat: "Dolls & Figures", zone: F, base: 720, perPallet: 24, need: 1000 }
+- { sku: TY-F-6007, name: "Robot Dog, 'Bolt'", cat: "Dolls & Figures", zone: F, base: 1560, perPallet: 60, need: 2400, media: prod-robotdog }
+- { sku: TY-F-6013, name: "Action Figure, Mountain Rescue", cat: "Dolls & Figures", zone: F, base: 4200, perPallet: 300, need: 4600 }
+- { sku: TY-F-6019, name: "Doll, Rag, Assorted", cat: "Dolls & Figures", zone: F, base: 3300, perPallet: 220, need: 3700 }
+- { sku: TY-F-6024, name: "Dinosaur Figures, Set of 12", cat: "Dolls & Figures", zone: F, base: 2880, perPallet: 240, need: 3400 }
+- { sku: TY-G-7002, name: "Scooter, Two Wheel, Teal", cat: Outdoor, zone: G, base: 1152, perPallet: 36, need: 1500 }
+- { sku: TY-G-7006, name: "Sled, Wooden, Child", cat: Outdoor, zone: G, base: 900, perPallet: 30, need: 1100 }
+- { sku: TY-G-7011, name: "Bicycle, 16 inch, Red", cat: Outdoor, zone: G, base: 480, perPallet: 12, need: 800 }
+- { sku: TY-G-7015, name: "Football, Size 4", cat: Outdoor, zone: G, base: 2400, perPallet: 200, need: 2700 }
+- { sku: TY-G-7020, name: "Kite, Diamond, Assorted", cat: Outdoor, zone: G, base: 1800, perPallet: 600, need: 1900 }
+- { sku: FS-H-9001, name: "Pallet Wrap, 500 m Roll", cat: "Facility Supplies", zone: H, base: 64, perPallet: 32, need: 0 }
+- { sku: FS-H-9004, name: "Coffee Filters, Box of 200", cat: "Facility Supplies", zone: H, base: 18, perPallet: 400, need: 0 }
+- { sku: FS-H-9010, name: "Barcode Labels, Roll of 2000", cat: "Facility Supplies", zone: H, base: 41, perPallet: 200, need: 0 }

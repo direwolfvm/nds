@@ -1,0 +1,38 @@
+# Visual reference library. Every prompt is assembled from these blocks so the
+# facility stays the same physical place. See docs/MEDIA_GUIDE.md.
+base: >-
+  Photorealistic, unposed documentary photograph. Natural imperfect lighting, slight sensor noise,
+  no text overlays, no captions, no watermarks, no timestamps, no borders. Nothing festive: no Christmas
+  decorations, no fairy lights, no red-and-green colour scheme.
+looks:
+  cctv: >-
+    Frame from a fixed ceiling-mounted wide-angle security camera, high angle looking down, mild barrel
+    distortion, flat dull colour, soft focus, compression artefacts, harsh sodium or fluorescent light.
+  phone: >-
+    Casual smartphone photo taken by a warehouse worker, slightly off-level, mixed fluorescent lighting.
+  catalog: >-
+    Plain inventory record photo: the item sits on a scuffed grey steel inspection table under flat
+    fluorescent light in a warehouse, a blurred pallet rack behind it, shot straight on. Generic unbranded
+    product, no logos, no packaging text.
+places:
+  exterior: >-
+    NDS Facility 14: one long, low, windowless warehouse clad in pale grey-blue corrugated steel with a
+    dark navy stripe along the roofline, flat roof with large square vents, exactly four truck dock doors and no more, evenly spaced, numbered 1 2 3 4 from left to right,
+    on the right-hand side under a row of sodium lamps, a small glazed entrance porch on the left, a chain
+    link fence, a single plain navy sign near the entrance. Flat treeless snow-covered tundra to the
+    horizon, a gravel road leading away, deep cold, subarctic winter twilight.
+  docks: >-
+    Interior of the same warehouse's receiving area: four roll-up dock doors in a row along one wall,
+    each with a large stencilled number 1 to 4 above it and yellow-black hazard striping on the floor,
+    dock door 3 closed with a red lockout tag, concrete floor, frost around the door seals, pallet jacks.
+  aisle: >-
+    Interior of the same warehouse: very long aisles of tall blue-and-orange steel pallet racking under
+    strip lights, polished concrete floor with yellow lane lines, shrink-wrapped pallets of plain brown
+    cartons, a letter sign hanging at the end of each aisle.
+  breakroom: >-
+    The warehouse break room: beige walls, a laminate table with mismatched chairs, a drip coffee
+    machine on a counter, a vending machine, a cork notice board, a wall thermostat.
+people:
+  uniform: >-
+    Staff wear navy insulated work jackets with a hi-vis yellow band, grey work trousers, safety boots
+    and a white badge on a lanyard.

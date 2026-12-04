@@ -1,0 +1,48 @@
+# SERVER ONLY. Solutions live here and never reach the browser.
+- id: ep1.restore
+  code: RP-7
+  title: Workstation Profile Restore
+  module: system
+  available: ep1.open
+  kind: code
+  intro:
+    - This terminal started from a backup snapshot. The operator profile is withheld until the terminal shows that it can read facility data correctly.
+    - Enter the dock verification code for the snapshot date.
+  steps:
+    - Open Receiving and find the shipments for the snapshot date.
+    - "For each truck dock, add up the pallets from shipments with status RECEIVED."
+    - "Enter one digit for each dock. A dock that received nothing is 0."
+    - Shipments that have not arrived are not counted.
+  fields:
+    - { id: d1, label: Dock 1 }
+    - { id: d2, label: Dock 2 }
+    - { id: d3, label: Dock 3 }
+    - { id: d4, label: Dock 4 }
+  answers: ["5406"]
+  submit: Verify
+  feedback:
+    - match: "5456|5906"
+      text: "Verification failed at Dock 3. Dock 3 reports a door fault; nothing can have been received there."
+    - match: "54[1-9]6"
+      text: "Verification failed at Dock 3. Check the dock status."
+    - match: "[0-46-9]..."
+      text: "Verification failed at Dock 1. Count only shipments with status RECEIVED."
+    - match: "5[0-35-9].."
+      text: "Verification failed at Dock 2. There is more than one shipment at this dock."
+    - match: "540[0-57-9]"
+      text: "Verification failed at Dock 4. There is more than one shipment at this dock."
+    - match: ".{1,3}"
+      text: "Four digits are required, one for each dock."
+  wrong:
+    - "Verification failed. The code does not match the receiving records."
+    - "Verification failed. Check each dock in turn."
+  success: "Dock verification accepted. Operator profile restored to terminal RT-07."
+  hints:
+    - auto: 3
+      from: "T. Rivera, Systems (note left on RP-7)"
+      text: "If the code will not take, look at Dock 3. Walt's ticket says that door has been stuck shut since Tuesday. Nothing came in through it."
+    - auto: 6
+      from: "T. Rivera, Systems (note left on RP-7)"
+      text: "Only rows that say RECEIVED count. The Polar Freight truck is still out on the road. Docks 1, 2 and 4 each took more than one truck, so add them."
+    - from: "P. Raman, Inventory Control"
+      text: "Dock 1 took two trucks: 2 pallets and 3 pallets. That is the first digit. Do the same for Dock 2 and Dock 4. Dock 3 is zero."
