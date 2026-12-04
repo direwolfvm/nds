@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getWorld } from "@/lib/world";
-import { byCategory, isToy, num, shipments, stock } from "@/lib/ledger";
+import { byCategory, isToy, num, shipments, stock, pct } from "@/lib/ledger";
 import { Panel, Photo } from "@/components/ui";
 
 export const metadata = { title: "Inventory" };
@@ -26,7 +26,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
             </tbody>
           </table>
         </Panel>
-        <p>Toys and games: {num(toys)} of {num(units)} units ({(100 * toys / units).toFixed(1)}%).</p>
+        <p>Toys and games: {num(toys)} of {num(units)} units ({pct(toys, units)}%).</p>
       </>
     );
   }
@@ -100,7 +100,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
           </table></div>
         </Panel>
       )}
-      <p className="dim">Toys and games: {num(toys)} of {num(units)} units ({(100 * toys / units).toFixed(1)}%). All stock is reserved for consignee account 001.</p>
+      <p className="dim">Toys and games: {num(toys)} of {num(units)} units ({pct(toys, units)}%). All stock is reserved for consignee account 001.</p>
     </>
   );
 }

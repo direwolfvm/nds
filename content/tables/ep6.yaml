@@ -1,0 +1,44 @@
+# Seasonal Operations (opens at ep6.dispatched).
+- id: sop-final
+  module: seasonal
+  title: Final dispatch record
+  columns:
+    - { key: k, label: Item }
+    - { key: v, label: Value }
+  rows:
+    - { k: Lift, v: LIFT-FINAL }
+    - { k: Date, v: 24 DEC 2026 }
+    - { k: Load, v: "Every hold case on site. Plush at the back." }
+    - { k: Lift team, v: "9 of 9 in harness. Beacon lit." }
+    - { k: Weather, v: "Ice fog. Departure on beacon." }
+    - { k: Authorised by, v: "Terminal RT-07, REMOTE OPERATOR (GUEST)" }
+    - { k: Destination, v: 90N }
+    - { k: Carrier driven by, v: "The consignee, in person" }
+    - { k: Status, v: DEPARTED }
+- id: sop-season
+  module: seasonal
+  title: Season summary
+  columns:
+    - { key: k, label: Item }
+    - { key: v, label: Value }
+  rows:
+    - { k: Forecast lines met, v: "All of them" }
+    - { k: Difference between forecast and stock sent, v: "0 units" }
+    - { k: Lines reviewed twice, v: "Complete" }
+    - { k: Units sold, v: "0" }
+    - { k: Units left in the building, v: "0", when: ep6.empty }
+    - { k: Procedures completed from terminal RT-07, v: "6 of 6" }
+    - { k: Next season opens, v: "AUG 2027" }
+- id: sop-account
+  module: seasonal
+  when: ep6.thanks
+  title: Consignee account
+  columns:
+    - { key: k, label: Item }
+    - { key: v, label: Value }
+  rows:
+    - { k: Account, v: "001" }
+    - { k: Name on account, v: "S. Claus" }
+    - { k: Delivery address, v: 90N }
+    - { k: Payment terms, v: "Not applicable. Nothing is sold." }
+    - { k: Account opened, v: "Before records began" }

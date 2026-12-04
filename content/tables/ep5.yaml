@@ -1,0 +1,100 @@
+# ---- clue records for RP-30 (open at ep5.open in modules the family already has) ----
+- id: rpz-trial
+  module: zoner
+  when: ep5.open
+  title: "Trial lift LIFT-01: hold cases"
+  note: "Weighed by P. Raman. Shaken by P. Larkspur."
+  columns:
+    - { key: caseid, label: Hold case }
+    - { key: band, label: Band }
+    - { key: load, label: Contents }
+    - { key: weight, label: "Weight (g)", align: r }
+    - { key: shake, label: Shake test }
+  rows:
+    - { caseid: HC-0478, band: Yellow, load: "Board Game, Moose Crossing", weight: 150, shake: "Rattles. It is the dice." }
+    - { caseid: HC-0481, band: Blue, load: "Building Bricks Tub, 500 pc", weight: 300, shake: "Rattles. A great deal." }
+    - { caseid: HC-0496, band: Green, load: "Plush Walrus, Large, Grey", weight: 60, shake: "No sound. Soft." }
+    - { caseid: HC-0507, band: Orange, load: "Football, Size 4", weight: 180, shake: "No sound." }
+- id: eng-carrier
+  module: engineering
+  when: ep5.open
+  title: "Carrier CR-1: load positions"
+  note: "Load test MT-2340, W. Brennagh. A hold case must not be heavier than the limit of its position."
+  columns:
+    - { key: pos, label: Position, align: r }
+    - { key: where, label: Where }
+    - { key: limit, label: "Limit (g)", align: r }
+    - { key: note, label: Note }
+  rows:
+    - { pos: 1, where: "Front, behind the team", limit: 200, note: "" }
+    - { pos: 2, where: "Middle, over the runners", limit: 400, note: "Strongest boards." }
+    - { pos: 3, where: Middle, limit: 200, note: "" }
+    - { pos: 4, where: Back, limit: 100, note: "Thin boards. Something has worn a dip in them." }
+
+# ---- Outbound Logistics (opens at ep5.cleared) ----
+- id: obl-manifest
+  module: outbound
+  title: "Manifest LIFT-01 (trial)"
+  note: "Corrected from terminal RT-07. Destination 90N."
+  columns:
+    - { key: pos, label: Position, align: r }
+    - { key: caseid, label: Hold case }
+    - { key: band, label: Band }
+    - { key: load, label: Contents }
+    - { key: weight, label: "Weight (g)", align: r }
+    - { key: status, label: Status }
+  rows:
+    - { pos: 1, caseid: HC-0507, band: Orange, load: "Football, Size 4", weight: 180, status: DEPARTED }
+    - { pos: 2, caseid: HC-0481, band: Blue, load: "Building Bricks Tub, 500 pc", weight: 300, status: DEPARTED }
+    - { pos: 3, caseid: HC-0478, band: Yellow, load: "Board Game, Moose Crossing", weight: 150, status: DEPARTED }
+    - { pos: 4, caseid: HC-0496, band: Green, load: "Plush Walrus, Large, Grey", weight: 60, status: DEPARTED }
+- id: obl-windows
+  module: outbound
+  title: Collection windows
+  note: "All collection is from Pad 9. Times are set by the consignee and are not held at this terminal."
+  columns:
+    - { key: lift, label: Lift }
+    - { key: date, label: Date }
+    - { key: load, label: Load }
+    - { key: dest, label: Destination }
+    - { key: status, label: Status }
+  rows:
+    - { lift: LIFT-01, date: 20 DEC, load: "Trial. 4 hold cases.", dest: 90N, status: DEPARTED }
+    - { lift: LIFT-02, date: 21 DEC, load: "Zones E and F", dest: 90N, status: SCHEDULED }
+    - { lift: LIFT-03, date: 22 DEC, load: "Zones C and D", dest: 90N, status: SCHEDULED }
+    - { lift: LIFT-04, date: 23 DEC, load: "Zones B and G", dest: 90N, status: SCHEDULED }
+    - { lift: LIFT-FINAL, date: 24 DEC, load: "Everything that is left. Plush at the back.", dest: 90N, status: WAITING }
+- id: obl-dest
+  module: outbound
+  title: Destination
+  columns:
+    - { key: k, label: Item }
+    - { key: v, label: Value }
+  rows:
+    - { k: Destination code, v: 90N }
+    - { k: Destination name, v: "Not held at this terminal" }
+    - { k: Route, v: "No road. No rail. Not an air freight route." }
+    - { k: Distance, v: "Not a road distance" }
+    - { k: Transit time, v: "One night" }
+    - { k: Temperature in transit, v: "Open air. Below -10 C the whole way." }
+    - { k: Received by, v: "The consignee" }
+- id: obl-team
+  module: outbound
+  when: ep5.d3
+  title: Lift team roster
+  note: "Kept by O. Bramblewick. Names are not held at this terminal."
+  columns:
+    - { key: pos, label: Position, align: r }
+    - { key: place, label: Place in harness }
+    - { key: state, label: State }
+    - { key: note, label: Note }
+  rows:
+    - { pos: 1, place: "Lead, alone at the front", state: FIT, note: "Beacon: serviceable." }
+    - { pos: 2, place: "First pair, left", state: FIT, note: "" }
+    - { pos: 3, place: "First pair, right", state: FIT, note: "Does not like a rattle behind her." }
+    - { pos: 4, place: "Second pair, left", state: FIT, note: "" }
+    - { pos: 5, place: "Second pair, right", state: FIT, note: "Ate the top off the salt pile. Watch this one." }
+    - { pos: 6, place: "Third pair, left", state: FIT, note: "" }
+    - { pos: 7, place: "Third pair, right", state: FIT, note: "Looked in Mr Purdy's truck. Has been spoken to." }
+    - { pos: 8, place: "Fourth pair, left", state: FIT, note: "" }
+    - { pos: 9, place: "Fourth pair, right", state: FIT, note: "Fastest. Knows it." }

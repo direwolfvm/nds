@@ -43,7 +43,33 @@
   label: Zone R
   location: Zone R, VCRS-2
   feeds:
-    - { label: "Cycle 0481, pallet in", rel: "+6m", media: cam07-cycle-in, note: "Cycle 0481. One pallet, Building Bricks Tub, enters the unit from the left." }
-    - { label: "Cycle 0481, hold case out", rel: "+7m", media: cam07-cycle-out, note: "Cycle 0481. One hold case leaves the unit on the right. Blue band." }
+    - { when: ep4.calibrated, label: "Cycle 0481, pallet in", rel: "+6m", media: cam07-cycle-in, note: "Cycle 0481. One pallet, Building Bricks Tub, enters the unit from the left." }
+    - { when: ep4.calibrated, label: "Cycle 0481, hold case out", rel: "+7m", media: cam07-cycle-out, note: "Cycle 0481. One hold case leaves the unit on the right. Blue band." }
     - { when: ep4.d3, label: "Night shift, shift change", rel: "-6h", media: cam07-crew, note: "Calibration crew at the unit. No fault." }
     - { label: Live, live: true, media: cam07-idle }
+- id: CAM-06
+  when: ep5.cleared
+  label: Apron
+  location: Apron, air freight
+  feeds:
+    - { label: Live, live: true, media: cam06-live }
+- id: CAM-08
+  when: ep5.cleared
+  label: Zone S
+  location: Zone S, outbound staging
+  feeds:
+    - { when: ep5.cleared, label: "Trial lift, loading", rel: "+2m", media: cam08-carry, note: "LIFT-01. Four hold cases carried to the north door." }
+    - { until: ep6.open, label: Live, live: true, media: cam08-live }
+    - { when: ep6.open, label: Live, live: true, media: cam08-empty }
+- id: CAM-09
+  when: ep5.cleared
+  label: Pad 9
+  location: Pad 9, collection zone
+  feeds:
+    - { when: ep5.cleared, label: "Trial lift, after departure", rel: "+12m", media: cam09-tracks, note: "LIFT-01 departed. Signal lost for 1 minute before this frame." }
+    - { when: ep5.d2, label: "Motion, dusk", rel: "-13h", media: cam09-team-dusk, note: "Motion event. Lift team on Pad 9. No fault." }
+    - { when: ep5.d3, label: "Beacon test", rel: "-4h", media: cam09-beacon, note: "Position 1 beacon test. Serviceable." }
+    - { when: ep6.dispatched, label: "Final lift, departure", rel: "+2m", media: cam09-final-departure, note: "LIFT-FINAL departed on beacon. Signal lost for 1 minute after this." }
+    - { until: ep6.open, label: Live, live: true, media: cam09-live }
+    - { when: ep6.open, until: ep6.dispatched, label: Live, live: true, media: cam09-hold }
+    - { when: ep6.dispatched, label: Live, live: true, media: cam09-after }

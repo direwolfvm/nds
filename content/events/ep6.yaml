@@ -1,0 +1,19 @@
+# Episode 6 - Final dispatch.
+# Opens after ep5.cleared (not ep5.d1) so a family that finished episode 5 late still gets the 24th.
+- id: ep6.open
+  note: 24 Dec. Ice fog. The final lift is loaded and held on Pad 9 - every terminal in the building has lost its link, and RT-07 is the only one left to authorise it. RP-1 asks five things the family already knows.
+  at: "2026-12-24T07:00"
+  after: [ep5.cleared]
+- id: ep6.dispatched
+  note: RP-1 solved. Seasonal Operations opens with the final dispatch record. CAM-09 - the loaded carrier and team leave into the fog, someone in red on the seat.
+  puzzles: [ep6.clear]
+  set: { dispatched: true }
+- id: ep6.empty
+  note: An hour later every number on the dashboard reads 0. Voss says well done. Staff go home.
+  after: [ep6.dispatched]
+  delay: 1h
+  set: { empty: true, siteImage: site-ext-03 }
+- id: ep6.thanks
+  note: 25 Dec. T. Quickthorn writes to RT-07 on behalf of the consignee, who is named for the first time. Add the family's names as a live notice (docs/OPERATIONS.md), never here.
+  at: "2026-12-25T07:00"
+  after: [ep6.dispatched]

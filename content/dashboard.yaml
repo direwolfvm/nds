@@ -19,3 +19,13 @@
   values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-31", wind: "10", sky: "Clear", link: "PARTIAL", dock3: "FAULT" }
 - when: ep4.d2
   values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-36", wind: "4", sky: "Clear, ice fog", link: "PARTIAL", dock3: "FAULT" }
+# 49 more STS staff arrive for collection: 44 + 60.
+- when: ep5.open
+  values: { staff: 104, shift: "Day (06:00-14:00)", temp: "-33", wind: "9", sky: "Clear", link: "PARTIAL", dock3: "FAULT" }
+- when: ep5.d2
+  values: { staff: 104, shift: "Day (06:00-14:00)", temp: "-35", wind: "5", sky: "Clear, ice fog at night", link: "PARTIAL", dock3: "FAULT" }
+# 24 Dec: the night shift and STS only. After the final lift, one person is left in the building.
+- when: ep6.open
+  values: { staff: 64, shift: "Night (22:00-06:00)", temp: "-38", wind: "0", sky: "Ice fog", link: "PARTIAL", dock3: "FAULT" }
+- when: ep6.empty
+  values: { staff: 1, shift: "None", temp: "-34", wind: "3", sky: "Clear", link: "PARTIAL", dock3: "FAULT" }

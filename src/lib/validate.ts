@@ -67,6 +67,10 @@ export function validate(c: Content): string[] {
     } else if (p.kind === "select") input.choice = String(p.answer);
     else if (p.kind === "sequence") (p.answer as string[]).forEach((v, i) => (input[`s${i}`] = v));
     else if (p.kind === "match") Object.assign(input, p.answer);
+    if (p.kind === "match") for (const it of p.items ?? []) {
+      const want = (p.answer as Record<string, string>)[it.id];
+      if (!(it.slots ?? p.slots ?? []).some((x) => x.id === want)) errs.push(`puzzle ${p.id}: answer for ${it.id} is not one of its choices`);
+    }
     if (!check(c, p.id, input, 1).ok) errs.push(`puzzle ${p.id}: authored answer does not pass`);
   }
   for (const s of c.shipments) {

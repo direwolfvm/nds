@@ -1,0 +1,21 @@
+# Episode 5 - Collection preparations.
+- id: ep5.open
+  note: Collection window confirmed. The trial lift is held - four hold cases are in the wrong load positions on the carrier. RP-30 becomes available; the three loading rules are in three different records.
+  at: "2026-12-20T07:00"
+  after: [ep4.d1]
+- id: ep5.cleared
+  note: RP-30 solved. Outbound Logistics opens (manifest, collection windows, destination 90N). Cameras CAM-06, CAM-08 and CAM-09 come online. The trial lift leaves; the tracks on Pad 9 stop in the middle.
+  puzzles: [ep5.manifest]
+  set: { collection: true }
+- id: ep5.d1
+  note: Dale's complaint about large animals on the yard and what they did to the fence.
+  after: [ep5.cleared]
+  delay: next 07:00
+- id: ep5.d2
+  note: CAM-09 at dusk - the lift team on Pad 9, breath steaming. Nobody will type the word.
+  after: [ep5.d1]
+  delay: next 07:00
+- id: ep5.d3
+  note: The lift team roster, nine positions, position 1 "beacon - serviceable". Priya does the sums on what is left. Sets up episode 6 (will it all be gone by the 24th?).
+  after: [ep5.d2]
+  delay: next 07:00

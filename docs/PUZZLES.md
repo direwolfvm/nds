@@ -122,9 +122,64 @@ Stage 2 is the one the children have to *look* at: the message does not say what
 
 A test reads the four written clues out of the records, checks the photograph's manifest entry asks for "2 = moon", and checks the result is the answer. Before approving a regenerated `cal-note`, look at it: the note must show a 2 and a crescent moon and nothing else.
 
-## Planned (not yet written)
+## ep5.manifest — RP-30 Dispatch Manifest Correction
 
-See `docs/EPISODE_PLAN.md`. `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
+| | |
+|---|---|
+| Kind | `match`, four hold cases to four load positions on the carrier |
+| Available | `ep5.open` |
+| Releases | `ep5.cleared` (Outbound Logistics, cameras CAM-06, CAM-08, CAM-09) and the chain after it |
+| **Answer** | **Position 1 Orange (footballs), 2 Blue (bricks), 3 Yellow (board game), 4 Green (plush walrus)** |
+
+**Reasoning.** The carrier has four load positions, 1 at the front and 4 at the back. Three rules, in three places:
+
+| Rule | Where |
+|---|---|
+| Plush rides at the back, position 4 | T. Quickthorn's notice, General board |
+| Nothing that rattles goes in position 1 (right behind the team) | O. Bramblewick's note, Handover board |
+| No case heavier than its position's limit | Weights: Restricted Processing > Trial lift. Limits: Engineering & Maintenance > Carrier CR-1 |
+
+| Case | Weight | Shake test | | Position | Limit |
+|---|---|---|---|---|---|
+| Green, plush walrus | 60 g | No sound | | 1 front | 200 g |
+| Orange, footballs | 180 g | No sound | | 2 | 400 g |
+| Yellow, board game | 150 g | Rattles | | 3 | 200 g |
+| Blue, bricks | 300 g | Rattles | | 4 back | 100 g |
+
+Green goes to 4. Blue is the heaviest and only position 2 can take it. Yellow and Orange are left for 1 and 3; both are light enough for either, and Yellow rattles, so Orange is 1 and Yellow is 3. The sums are comparisons of numbers under 500.
+
+**Feedback.** Names the rule that was broken and where to read it: the plush, a rattle in position 1, or the blue case being too heavy. A blank or a position used twice is called out as such. Every wrong manifest gets a specific reason.
+
+**Hints.** After 3 tries (Tova): start with the plush, then the heaviest case. After 6 (Bramblewick): two cases and positions 1 and 3 are left; look at the shake test. Parent only (Tomas): all four, front to back.
+
+A test reads the weights, limits, shake results and the two written rules out of the records, tries all 24 manifests and checks exactly one is allowed and that it is the answer.
+
+## ep6.clear — RP-1 Final Dispatch Authority
+
+| | |
+|---|---|
+| Kind | `match`, five checks, each with its own list of choices |
+| Available | `ep6.open` (24 Dec) |
+| Releases | `ep6.dispatched` (Seasonal Operations, the departure clip), then `ep6.empty` an hour later and `ep6.thanks` on the 25th |
+| **Answer** | **1 Dock 3 · 2 SLEIGH · 3 CAM-09 · 4 Snowflake · 5 Green band** |
+
+**Reasoning.** Nothing new to work out. The consignee's system will only release the final lift to a terminal that "knows this site", so it asks one thing from each earlier procedure. Every record the family used the first time is still open.
+
+| Check | Answer | From | Still visible in |
+|---|---|---|---|
+| 1. Which dock took in nothing on 3 Dec? | Dock 3 | RP-7 | Receiving, the 3 Dec sheet; ticket MT-2291 |
+| 2. The entity key | SLEIGH | RP-12 | The six "Billed via" names |
+| 3. Which camera shows Pad 9? | CAM-09 | RP-15 | Security & Surveillance |
+| 4. Calibration stage 1 | Snowflake | RP-21 | Nils's ticket MT-2319 |
+| 5. Which hold case rides at the back? | Green band (the plush) | RP-30 | Tova's loading notice; Restricted Processing > Trial lift |
+
+**Feedback.** Names the first check that is wrong and where it was found the first time.
+
+**Hints.** After 3 tries (Tova): the reply says which check stopped it; go back to that screen. After 6 (Tomas): a nudge for each of the five. Parent only (Voss): all five, numbered. "I am not supposed to know any of that. Send it."
+
+A test derives each of the five answers from the same records the earlier episodes' tests use.
+
+**On the night.** If the family is stuck and bedtime is close, `npm run nds -- hint ep6.clear` releases the next note, and `npm run nds -- solve ep6.clear` lets the lift go.
 
 ## Puzzle kinds the engine supports
 
@@ -133,6 +188,6 @@ See `docs/EPISODE_PLAN.md`. `ep5.manifest` (match hold cases to lift units), `ep
 | `code` | `fields`, `answers` (list of accepted values) | digits or letters; compared after stripping everything but A-Z 0-9 |
 | `select` | `options`, `answer` | one record from a list |
 | `sequence` | `symbols`, `answer` (ordered list) | one symbol per step |
-| `match` | `items`, `slots`, `answer` (map) | a slot for each item. An item may carry `media: <asset id>`; the procedure page then shows that still above the item's list (only once the asset is approved and released). Use asset ids that do not give the answer away. Feedback patterns see the entry as `item=slot,item=slot,...` in `answer` order. |
+| `match` | `items`, `slots`, `answer` (map) | a slot for each item. An item may carry its own `slots` instead of the shared list (RP-1 does). An item may carry `media: <asset id>`; the procedure page then shows that still above the item's list (only once the asset is approved and released). Use asset ids that do not give the answer away. Feedback patterns see the entry as `item=slot,item=slot,...` in `answer` order. |
 
 All take `feedback` (regular expressions on the normalized entry, first match wins), `wrong` (rotating fallback text), `success`, and `hints`.

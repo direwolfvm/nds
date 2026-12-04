@@ -50,3 +50,21 @@
   body:
     - "Applies when unit VCRS-2 reports CAL SEQ LOST. The unit accepts a calibration sequence from any logged-in terminal."
     - "Rule 7: no member of the calibration crew may tell another member the stage they hold. A stage may be written down."
+- id: rp-30
+  when: ep5.open
+  code: RP-30
+  title: Dispatch Manifest Correction
+  rev: "Rev 4, issued by Special Technical Services"
+  puzzle: ep5.manifest
+  body:
+    - "Applies when the dispatch job reports MANIFEST MISMATCH. A held lift does not leave Pad 9. The dispatch system accepts a corrected manifest from any logged-in terminal."
+    - "A manifest is correct when every hold case is in a load position that all three loading rules allow."
+- id: rp-1
+  when: ep6.open
+  code: RP-1
+  title: Final Dispatch Authority
+  rev: "Rev 1, issued by the consignee. Never revised."
+  puzzle: ep6.clear
+  body:
+    - "Applies once a season, to the final lift. The final lift leaves only on the authority of a logged-in terminal that knows this site."
+    - "The authorising terminal is usually the Site Director's. Any logged-in terminal may authorise if it passes the five checks."

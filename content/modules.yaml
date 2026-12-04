@@ -19,6 +19,10 @@
     - title: Restricted seasonal operations
       text: Outbound scheduling is closed outside the collection window. The window has not been confirmed for this season.
       ref: OBL-0420
+    - when: ep5.open
+      title: Recovery procedure required
+      text: "The collection window is confirmed, but lift LIFT-01 is held: MANIFEST MISMATCH. Outbound records stay closed while a lift is held. See System Status > Procedures > RP-30."
+      ref: OBL-0530
 - id: demand
   code: DMD
   label: Demand Planning
@@ -112,6 +116,10 @@
     - title: Restricted seasonal operations
       text: This function opens on the authority of the consignee. No authority has been received.
       ref: SOP-0900
+    - when: ep6.open
+      title: Authority required
+      text: "Lift LIFT-FINAL is held on Pad 9. Seasonal records open when the final dispatch is authorised. See System Status > Procedures > RP-1."
+      ref: SOP-0901
 - id: fleet
   code: FLS
   label: Fleet Scheduling

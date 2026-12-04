@@ -1,0 +1,58 @@
+# SERVER ONLY.
+# Four hold cases, four load positions on the carrier (1 front ... 4 back). Three rules, three records:
+#   Plush rides at the back (position 4)       T. Quickthorn's notice m-tova-loading (General board)
+#   Nothing that rattles in position 1         O. Bramblewick's handover m-bramble-rattle (Handover board)
+#   No case heavier than its position's limit  weights: table rpz-trial (Restricted Processing)
+#                                              limits:  table eng-carrier (Engineering & Maintenance)
+# Blue (300 g) only fits position 2 (400 g). Green goes to 4. Yellow and Orange both fit 1 and 3,
+# and Yellow rattles, so Orange is 1 and Yellow is 3. tests/ep5.test.ts solves it from the records.
+- id: ep5.manifest
+  code: RP-30
+  title: Dispatch Manifest Correction
+  module: system
+  available: ep5.open
+  kind: match
+  intro:
+    - "Trial lift LIFT-01 is held on Pad 9. Its manifest has four hold cases in the wrong load positions on the carrier. The lift cannot leave until every case is in a position that is allowed."
+    - "The carrier has four load positions. Position 1 is at the front. Position 4 is at the back. Each position takes one hold case."
+  steps:
+    - "There are three loading rules. One is on the General notice board. One is on the Handover board. One is about weight."
+    - "For the weight rule, find how heavy each hold case is (Restricted Processing) and how much each position can take (Engineering & Maintenance). A case must not be heavier than its position's limit."
+    - "Choose a load position for each hold case. Each position is used once."
+  items:
+    - { id: green, label: "Green band: Plush Walrus" }
+    - { id: blue, label: "Blue band: Building Bricks" }
+    - { id: yellow, label: "Yellow band: Board Game" }
+    - { id: orange, label: "Orange band: Footballs" }
+  slots:
+    - { id: p1, label: "Position 1 (front)" }
+    - { id: p2, label: "Position 2" }
+    - { id: p3, label: "Position 3" }
+    - { id: p4, label: "Position 4 (back)" }
+  answer: { green: p4, blue: p2, yellow: p3, orange: p1 }
+  submit: Correct manifest
+  # The entry is checked as "green=p4,blue=p2,yellow=p3,orange=p1". First match wins.
+  feedback:
+    - match: "(.*,)?[a-z]+=(,.*)?"
+      text: "Manifest incomplete. Every hold case needs a load position."
+    - match: ".*=(p\\d).*=\\1.*"
+      text: "Manifest rejected. One load position has been entered twice. Each position takes one hold case."
+    - match: "green=(?!p4).*"
+      text: "Manifest rejected. The plush case is in the wrong place. T. Quickthorn's notice on the General board says where plush rides."
+    - match: ".*(blue|yellow)=p1.*"
+      text: "Manifest rejected at position 1. That case rattles. Read O. Bramblewick's note on the Handover board, then look at the shake test in Restricted Processing."
+    - match: ".*blue=(?!p2).*"
+      text: "Manifest rejected. The blue case is heavier than that position can take. Compare its weight in Restricted Processing with the limits in Engineering & Maintenance."
+  wrong:
+    - "Manifest rejected. A loading rule has been broken."
+    - "Manifest rejected. Check each rule in turn."
+  success: "Manifest accepted. LIFT-01 is released from Pad 9. Destination 90N."
+  hints:
+    - auto: 3
+      from: "T. Quickthorn, Special Technical Services (note left on RP-30)"
+      text: "Begin with the plush. My notice on the General board says where it rides. Then find the heaviest hold case. Only one position is strong enough for it."
+    - auto: 6
+      from: "O. Bramblewick, Special Technical Services (note left on RP-30)"
+      text: "Two cases are left and two positions are left, 1 and 3. Position 1 is right behind the team. Look at the shake test in Restricted Processing. One of the two rattles. That one cannot go in position 1."
+    - from: "T. Rivera, Systems"
+      text: "Front to back: Orange, Blue, Yellow, Green. Footballs, bricks, board game, walrus. Tova told me. She said the walrus goes at the back because somebody leans on it, and then she would not say who."
