@@ -76,6 +76,10 @@
     - title: Access denied
       text: Equipment records are held by Engineering. Open maintenance tickets are posted to the Maintenance board under Notices & Messages.
       ref: ENG-0401
+    - when: ep4.open
+      title: Recovery procedure required
+      text: "Equipment fault: unit VCRS-2 reports CAL SEQ LOST. Equipment records stay closed while a unit is in fault. See System Status > Procedures > RP-21."
+      ref: ENG-0521
 - id: zoner
   code: RPZ
   label: Restricted Processing
@@ -85,6 +89,10 @@
     - title: Access denied
       text: "Zone R is operated by Special Technical Services. Site staff: do not request access. Requests are logged and I read the log. - H. Voss, Site Director"
       ref: RPZ-0001
+    - when: ep4.open
+      title: Recovery procedure required
+      text: "Zone R is stopped. Unit VCRS-2 will not cycle without its calibration sequence. Special Technical Services have asked for help from any logged-in terminal. See System Status > Procedures > RP-21."
+      ref: RPZ-0021
 - id: comms
   code: COM
   label: Notices & Messages

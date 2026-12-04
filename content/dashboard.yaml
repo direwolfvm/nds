@@ -15,3 +15,7 @@
 # The eleven STS staff are counted from the day Personnel lists them.
 - when: ep3.d2
   values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-28", wind: "24", sky: "Snow", link: "PARTIAL", dock3: "FAULT" }
+- when: ep4.open
+  values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-31", wind: "10", sky: "Clear", link: "PARTIAL", dock3: "FAULT" }
+- when: ep4.d2
+  values: { staff: 55, shift: "Day (06:00-14:00)", temp: "-36", wind: "4", sky: "Clear, ice fog", link: "PARTIAL", dock3: "FAULT" }

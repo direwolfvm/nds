@@ -95,9 +95,36 @@ RP-15 lists what each camera position looks at, so nobody needs to have seen the
 
 **Keeping the answer on the server.** The browser receives each still as `/media/nvr-chN`, the channel label and the list of positions. The still ids say nothing about the camera, and no channel number equals its camera number. `content/cameras.yaml` is what ties a still to a camera (it is that camera's live view), and a test derives the answer from it and checks the Security screen's channel table agrees.
 
+## ep4.cal — RP-21 VCRS Calibration Sequence
+
+| | |
+|---|---|
+| Kind | `sequence`, five stages, seven symbols to choose from |
+| Available | `ep4.open` |
+| Releases | `ep4.calibrated` (Engineering & Maintenance, Restricted Processing, camera CAM-07) and the chain after it |
+| **Answer** | **Snowflake, Moon, Star, Tree, Diamond** |
+
+**Reasoning.** The calibration card is missing. Each of the crew wrote down the one stage they hold, each in a different place. Every clue says its own stage number, so the work is finding them, not ordering them.
+
+| Stage | Symbol | Where | Who |
+|---|---|---|---|
+| 1 | Snowflake | Notice boards > Maintenance, ticket MT-2319 | Nils Underhill, who thinks that is where broken things are written down |
+| 2 | Moon | Notice boards > General, Pip's photograph (`cal-note`): a yellow note on the vending machine reading "2 = ☾" | Pip Larkspur |
+| 3 | Star | Personnel > Shifts, the STS line | Tova Quickthorn |
+| 4 | Tree | Receiving, RCV-1215-01 (barcode labels, 15 Dec), delivery note | O. Bramblewick, who drew it in the signature box |
+| 5 | Diamond | System Status > Scheduled jobs, VCRS-TLM | Nobody: the unit recorded it |
+
+Stage 2 is the one the children have to *look* at: the message does not say what is on the note. Ring and Wave are spare symbols and appear nowhere.
+
+**Feedback.** The right five in the wrong order is called out as such. Otherwise the reply names the first stage that is wrong and where that stage was written down. A blank stage gets "every stage needs a symbol".
+
+**Hints.** After 3 tries (Nils): stage 1 is on the Maintenance board, stage 2 is in Pip's photograph. After 6 (Nils): where stages 3, 4 and 5 are. Parent only (Tomas): all five in order.
+
+A test reads the four written clues out of the records, checks the photograph's manifest entry asks for "2 = moon", and checks the result is the answer. Before approving a regenerated `cal-note`, look at it: the note must show a 2 and a crescent moon and nothing else.
+
 ## Planned (not yet written)
 
-See `docs/EPISODE_PLAN.md`. `ep4.cal` (sequence of five symbols), `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
+See `docs/EPISODE_PLAN.md`. `ep5.manifest` (match hold cases to lift units), `ep6.clear` (recap of all five).
 
 ## Puzzle kinds the engine supports
 

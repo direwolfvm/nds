@@ -41,3 +41,12 @@
     - "Do not prop doors with pallets. Do not prop doors with anything."
     - "Clear snow from the dock plate before lowering it. Report ice on the plate to Maintenance."
     - "Animals on the yard are to be left alone and reported to the Site Director. Do not feed them. This includes the large ones."
+- id: rp-21
+  when: ep4.open
+  code: RP-21
+  title: VCRS Calibration Sequence
+  rev: "Rev 9, issued by Special Technical Services"
+  puzzle: ep4.cal
+  body:
+    - "Applies when unit VCRS-2 reports CAL SEQ LOST. The unit accepts a calibration sequence from any logged-in terminal."
+    - "Rule 7: no member of the calibration crew may tell another member the stage they hold. A stage may be written down."

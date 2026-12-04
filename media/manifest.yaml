@@ -329,3 +329,95 @@
   from: cam05-sts-table
   motion: The door opens and one tall adult worker in a navy jacket takes a step into the room, stops, looks at the three small workers at the table for a moment, then turns round and walks back out, closing the door. The three small workers turn their heads to watch and one gives a small polite wave.
   file: cam05-breakroom-visit-a0863b52e0e4.mp4
+- id: cal-note
+  kind: image
+  status: approved
+  episode: ep4
+  when: ep4.open
+  assoc: "message m-pip-stage2 (calibration stage 2 clue: must read 2 = and a crescent moon)"
+  look: phone
+  place: breakroom
+  size: 1536x1024
+  prompt: Close on the front of the vending machine, its glass showing rows of snacks in plain single-colour wrappers with no logos, no brand names and no words on any packet, and one completely empty row. No real products. Stuck on the glass at a small adult's eye level is one square yellow sticky note. On the note, in neat thick black marker, is written the digit 2, then an equals sign, then a simple hand-drawn crescent moon shape. Nothing else is written on the note. The note is large, sharp and easy to read in the middle of the frame.
+  alt: A yellow note stuck on the break room vending machine
+  file: cal-note-1346f74ac34d.jpg
+- id: cam07-idle
+  kind: image
+  status: approved
+  episode: ep4
+  when: ep4.calibrated
+  assoc: "camera CAM-07 live view; anchor for the other CAM-07 pictures"
+  look: cctv
+  place: zoner
+  size: 1536x1024
+  prompt: The whole machine seen from a high corner of the hall, entry end on the left, exit end on the right. The roller conveyor is empty. Nobody in the hall. The five lamps on the pedestal glow steady green. A few empty wooden pallets are stacked against the far wall.
+  alt: Zone R, unit VCRS-2
+  file: cam07-idle-4fcc310f278f.jpg
+- id: cam07-in
+  kind: image
+  status: approved
+  episode: ep4
+  when: ep4.calibrated
+  assoc: "start frame for clip cam07-cycle-in (not shown by itself)"
+  look: cctv
+  place: zoner
+  refs: [cam07-idle]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same machine. Now one full shrink-wrapped pallet of brown cartons, standing inside an open steel frame crate with a blue band, sits on the roller conveyor on the left, just outside the entry of the tunnel. One very small adult worker, about one metre tall, in a navy insulated work jacket with a hi-vis yellow band and a yellow hard hat, stands at the control pedestal on the right with a hand on it. The worker is strikingly short, the top of the hard hat is only a little higher than the top of the pedestal, about one third of the height of the machine, and the pallet is taller than the worker. An ordinary person in proportion, only small, not a child, not cartoonish. Face not clear.
+  alt: Zone R, a pallet at the unit
+  file: cam07-in-ab3015cd0daf.jpg
+- id: cam07-cycle-in
+  kind: video
+  status: approved
+  episode: ep4
+  when: ep4.calibrated
+  assoc: "camera CAM-07, cycle 0481, pallet in"
+  from: cam07-in
+  motion: The pallet rolls slowly and steadily along the conveyor from left to right and disappears completely inside the steel tunnel. The strip lights dim for a moment and come back. The small worker at the pedestal watches the lamps. The camera does not move.
+  file: cam07-cycle-in-956d41d43aa1.mp4
+- id: cam07-out
+  kind: image
+  status: approved
+  episode: ep4
+  when: ep4.calibrated
+  assoc: "start frame for clip cam07-cycle-out (not shown by itself)"
+  look: cctv
+  place: zoner
+  refs: [cam07-idle]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same machine. The conveyor on the left is empty. On the conveyor on the right, just outside the exit of the tunnel, sits one single tiny ribbed aluminium case with a blue band, no bigger than a lunchbox, looking very small against the huge machine. A thin wisp of cold mist hangs at the tunnel exit. One very small adult worker, about one metre tall, in a navy insulated work jacket with a hi-vis yellow band and a yellow hard hat, stands beside the exit rollers reaching towards the case. An ordinary person in proportion, only small, not a child, not cartoonish. Face not clear.
+  alt: Zone R, a hold case at the unit
+  file: cam07-out-833a3d2103fe.jpg
+- id: cam07-cycle-out
+  kind: video
+  status: approved
+  episode: ep4
+  when: ep4.calibrated
+  assoc: "camera CAM-07, cycle 0481, hold case out"
+  from: cam07-out
+  motion: The small worker picks the tiny aluminium case up off the rollers with one hand, tucks it under one arm, turns and walks calmly away from the camera towards the stacked pallets at the far wall, getting smaller. The worker never comes near the camera. The mist at the tunnel exit thins out. The conveyor and the machine do not change. The camera does not move.
+  file: cam07-cycle-out-518be071ee78.mp4
+- id: holdcase-01
+  kind: image
+  status: approved
+  episode: ep4
+  when: ep4.calibrated
+  assoc: "table rpz-store: hold case"
+  look: catalog
+  size: 1024x1024
+  prompt: One small ribbed aluminium case the size of a child's lunchbox, with two latches, a carrying handle and a single blue band round its middle. Light frost on the metal. Next to it for scale, an ordinary work glove and a steel tape measure. No lettering.
+  alt: A hold case
+  file: holdcase-01-8ed763a2bac9.jpg
+- id: cam07-crew
+  kind: image
+  status: approved
+  episode: ep4
+  when: ep4.d3
+  assoc: "camera CAM-07, night shift change"
+  look: cctv
+  place: zoner
+  refs: [cam07-idle]
+  size: 1536x1024
+  prompt: Exactly the same camera position and framing as the reference image, same machine. Five very small adult workers, each about one metre tall, in navy insulated work jackets with a hi-vis yellow band and yellow hard hats, stand in a tidy line beside the control pedestal while a sixth holds a clipboard and faces them. All six are strikingly short, the tops of their hard hats are only a little higher than the top of the pedestal, about one third of the height of the machine. Ordinary people in proportion, only small, not children, not cartoonish. Along the far wall are steel shelves holding neat rows of many tiny aluminium cases with coloured bands. Faces not clear.
+  alt: Zone R at shift change
+  file: cam07-crew-ea086fcb6706.jpg

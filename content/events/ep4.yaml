@@ -1,0 +1,21 @@
+# Episode 4 - Restricted processing.
+- id: ep4.open
+  note: Priya's count does not fit in Zone R. VCRS-2 has lost its calibration sequence and will not cycle. RP-21 becomes available; the five stages are scattered across records the family can already open.
+  at: "2026-12-16T07:00"
+  after: [ep3.d1]
+- id: ep4.calibrated
+  note: RP-21 solved. Engineering and Restricted Processing open, CAM-07 comes online, and the first cycle after calibration is on camera - a pallet goes in, a lunchbox comes out.
+  puzzles: [ep4.cal]
+  set: { zoneR: true }
+- id: ep4.d1
+  note: The operating rules posted on the unit (cold, 72 hours, no food). Priya gets her count. Dale has watched the camera.
+  after: [ep4.calibrated]
+  delay: next 07:00
+- id: ep4.d2
+  note: Walt is finally let into Zone R, to fix the coffee machine circuit. Voss declines questions. The sandwich incident.
+  after: [ep4.d1]
+  delay: next 07:00
+- id: ep4.d3
+  note: STS asks to grow from 11 to 60 "for collection". Tova's first message. Sets up episode 5 (where does it go, and how?).
+  after: [ep4.d2]
+  delay: next 07:00

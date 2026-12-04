@@ -1,0 +1,242 @@
+# ---- 16 DEC: the count that does not fit, and the lost sequence ---------------
+- id: a-vcrs-cal
+  kind: alert
+  board: Systems
+  when: ep4.open
+  until: ep4.calibrated
+  rel: "-7h"
+  from: FACOPS
+  subject: "VCRS-2 CAL SEQ LOST"
+  level: crit
+  body: |
+    Unit VCRS-2 has lost its calibration sequence and will not cycle. 14 pallets are waiting at the Zone R door. Enter the sequence to restart the unit. See System Status > Procedures > RP-21.
+- id: m-priya-zoner
+  kind: notice
+  board: Receiving
+  when: ep4.open
+  rel: "-3h"
+  from: P. Raman, Inventory Control
+  subject: Zone R does not add up
+  body: |
+    I am not allowed to count Zone R. I am allowed to count what goes in through its door.
+    Since 1 DEC, 480 pallets have gone into Zone R. Nothing has come out. Not one pallet.
+    I asked Special Technical Services how much room their stock is taking up. They wrote back straight away, very politely. The answer was 0.4 cubic metres.
+    That is about the size of a washing machine. One pallet is bigger than that. They have 480.
+- id: m-dale-queue
+  kind: notice
+  board: Receiving
+  when: ep4.open
+  rel: "-150m"
+  from: D. Purdy, Receiving
+  subject: Pallets at the Zone R door
+  body: |
+    There are 14 pallets queued outside Zone R and nobody is taking them in. I knocked. A very small person opened the door a crack and told me the unit is "not itself today" and they are "so sorry for the wait".
+    I need that floor space by Friday.
+- id: m-nils-card
+  kind: notice
+  board: General
+  when: ep4.open
+  rel: "-2h"
+  from: N. Underhill, Special Technical Services
+  subject: The calibration card
+  body: |
+    To all colleagues, with apologies for the interruption.
+    Unit VCRS-2 stopped at 21:40 last night and has asked for its calibration sequence. The sequence is five symbols and is printed on a card. The card is not presently where it is kept (1).
+    Each of the calibration crew holds one stage by heart. Under rule 7 we may not tell our stage to one another. We may write it down. I have asked each of them to write theirs somewhere sensible (2).
+    The unit will take the sequence from any terminal that is logged in. Ours are not; they are in Zone R with the unit. I understand there is one logged-in terminal on this site, number 7, and that whoever uses it is good at this sort of thing. Procedure RP-21 has been opened for you. We would be most grateful.
+    N. Underhill
+
+    (1) It is kept in the drawer. It is not in the drawer.
+    (2) I did not say they should all choose the same place. I see now that I should have.
+- id: m-nils-stage1
+  kind: ticket
+  board: Maintenance
+  when: ep4.open
+  rel: "-110m"
+  from: N. Underhill, Special Technical Services
+  subject: "MT-2319 VCRS-2 calibration, stage 1"
+  status: OPEN
+  body: |
+    I am told this board is where one writes down things that are broken.
+    Calibration stage 1 is the Snowflake.
+    That is the only stage I hold. I hope this is the correct form.
+- id: m-pip-stage2
+  kind: notice
+  board: General
+  when: ep4.open
+  rel: "-95m"
+  from: P. Larkspur, Special Technical Services
+  subject: Mine is in the break room
+  media: cal-note
+  body: |
+    Good morning! Nils said to write our stage down somewhere sensible. I have put mine on the machine in the break room that used to have the candy canes in it, because everybody looks at that machine.
+    It is the yellow note. Here is a picture in case it falls off.
+    (The other note, the one that says sorry, is on the thermostat. That one is not a stage.)
+    Pip
+- id: m-walt-nocoffee
+  kind: ticket
+  board: Maintenance
+  when: ep4.open
+  rel: "-70m"
+  from: W. Brennagh
+  subject: "Re: MT-2288 Break room coffee machine resets itself"
+  status: OPEN
+  body: |
+    Coffee machine has not reset itself once since last night. Clock is right. Coffee is hot. Lights have not dipped. My radio works.
+    So the big unit in Zone R is off. First time in three weeks.
+    I do not like it. Leaving this open.
+
+# ---- calibrated -------------------------------------------------------------
+- id: m-cal-ack
+  kind: mail
+  board: Systems
+  when: ep4.calibrated
+  rel: "+1m"
+  from: FACOPS
+  to: Terminal RT-07
+  subject: VCRS-2 calibrated
+  body: |
+    Calibration sequence accepted from terminal RT-07. VCRS-2 is cycling.
+    At the request of N. Underhill, Engineering & Maintenance and Restricted Processing are available at this terminal. Camera channel 7 (CAM-07, Zone R) has been released to recorder NVR-2.
+- id: m-nils-thanks
+  kind: mail
+  board: Systems
+  when: ep4.calibrated
+  rel: "+12m"
+  from: N. Underhill, Special Technical Services
+  to: Terminal RT-07
+  subject: With our thanks
+  body: |
+    To the operators of terminal 7.
+    The unit took your sequence at the first cycle and is running as it should. The 14 pallets at the door have been processed (1).
+    I have asked for the Zone R camera to be switched on for you. You have earned a look. Cycle 0481 is in the archive. Please watch the pallet on the left, and then watch what comes out on the right.
+    The card has been found. It was in the drawer (2).
+    N. Underhill
+
+    (1) One of them twice. That has been put right.
+    (2) A different drawer.
+- id: m-walt-coffee-back
+  kind: ticket
+  board: Maintenance
+  when: ep4.calibrated
+  rel: "+25m"
+  from: W. Brennagh
+  subject: "Re: MT-2288 Break room coffee machine resets itself"
+  status: OPEN
+  body: |
+    Lights dipped. Radio went to static. Coffee machine clock says 12:00.
+    Never been so glad to see it broken.
+
+# ---- day 1 ------------------------------------------------------------------
+- id: m-dale-watched
+  kind: notice
+  board: Receiving
+  when: ep4.d1
+  rel: "-2h"
+  from: D. Purdy, Receiving
+  subject: Zone R camera
+  body: |
+    I watched cycle 0481 on the Zone R camera. Then I watched it again.
+    A full pallet went in one end. A thing the size of my lunchbox came out the other end. A very small person picked it up with one hand and walked off with it.
+    Nineteen years. I am going to go and sit in my truck for a bit.
+- id: m-priya-holdcases
+  kind: notice
+  board: Receiving
+  when: ep4.d1
+  rel: "-80m"
+  from: P. Raman, Inventory Control
+  subject: "Re: Zone R does not add up"
+  body: |
+    It adds up now. I have been given a count for Zone R: 494 hold cases. One hold case is one pallet, made twelve times smaller in every direction. 494 of them fit on four shelves.
+    I asked if I could weigh one. They said no, very nicely, and gave me a biscuit.
+    I have added a line to the ledger called "hold cases". I do not know what else to call them.
+- id: m-pip-rules
+  kind: notice
+  board: General
+  when: ep4.d1
+  rel: "-40m"
+  from: P. Larkspur, Special Technical Services
+  subject: Since you can all see us now
+  body: |
+    Good morning! Now that the Zone R camera is on, Nils says it is only fair to put up the rules that are posted on the unit, so nobody worries. They are under Restricted Processing.
+    The important one is the cold one. A hold case has to stay colder than minus 10. If it warms up it starts to grow back, and you do not want to be standing next to a pallet of bicycles when it does.
+    That is why we like it here. It is lovely and cold.
+    Pip
+
+# ---- day 2 ------------------------------------------------------------------
+- id: m-voss-questions
+  kind: notice
+  board: General
+  when: ep4.d2
+  rel: "-3h"
+  from: H. Voss, Site Director
+  subject: Zone R
+  pin: true
+  body: |
+    1. You have all now seen the Zone R camera.
+    2. Yes.
+    3. I will not be taking questions. The answers would be the same as last year, and last year I did not give any.
+    4. The unit is running and we are two days behind. Back to work.
+- id: m-walt-inside
+  kind: ticket
+  board: Maintenance
+  when: ep4.d2
+  rel: "-100m"
+  from: W. Brennagh
+  subject: "MT-2288 Break room coffee machine resets itself"
+  status: CLOSED
+  body: |
+    They let me in. Moved the coffee machine to its own circuit. Fixed.
+    Do not ask me what I saw in there. It was very tidy.
+- id: m-nils-sandwich
+  kind: notice
+  board: General
+  when: ep4.d2
+  rel: "-45m"
+  from: N. Underhill, Special Technical Services
+  subject: "Rule 4 (no food)"
+  body: |
+    Several colleagues have asked why rule 4 is underlined three times and has a frame around it.
+    In 2019 a sandwich was left on a pallet. The pallet was processed. The sandwich was processed with it. It was later found in a hold case, twelve times smaller, and somebody ate it before anyone could stop them (1).
+    Nothing bad happened. But nobody could say afterwards whether they had eaten a whole sandwich or not, and the argument went on until March.
+    Please keep food off the pallets.
+    N. Underhill
+
+    (1) It was Pip.
+
+# ---- day 3 ------------------------------------------------------------------
+- id: m-tova-headcount
+  kind: notice
+  board: General
+  when: ep4.d3
+  rel: "-3h"
+  from: T. Quickthorn, Special Technical Services
+  subject: Extra staff for collection
+  body: |
+    Good morning. I am the lead for Special Technical Services. We have not met because I work nights and so do you not.
+    From 20 DEC our team will grow from 11 to 60, for collection. They will arrive together, late, by the Dock 4 side door. They will need boots, hard hats and somewhere cold to sit.
+    The consignee has asked me to say that this site is on time, and to thank whoever restarted the unit.
+    T. Quickthorn
+- id: m-june-fortynine
+  kind: notice
+  board: General
+  when: ep4.d3
+  rel: "-100m"
+  from: J. Abernathy, Procurement
+  subject: "Re: Extra staff for collection"
+  body: |
+    Forty-nine more pairs of XXS boots. By the 20th.
+    The supplier already thinks I am joking. I am going to have to tell them it is for a school.
+- id: m-sam-where
+  kind: handover
+  board: Handover
+  when: ep4.d3
+  rel: "-65m"
+  from: S. Okoro, Night Security
+  to: Day shift
+  subject: Night handover
+  body: |
+    Zone R ran all night. 31 cycles. Zone S is filling up with hold cases. I counted the shelves through the door: more than five hundred.
+    Collection of what? By whom? There is no outbound truck on the schedule. There has not been an outbound truck all season.
+    The only way out of Zone S that is not the warehouse is the north door, and the north door opens onto Pad 9. Pad 9 is a square of snow. There is no road to it.
+    So how does it leave?
