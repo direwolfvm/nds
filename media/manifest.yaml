@@ -470,12 +470,13 @@
   file: cam08-load-26dcc5750f8b.jpg
 - id: cam08-carry
   kind: video
-  status: pending
+  status: approved
   episode: ep5
   when: ep5.cleared
   assoc: "camera CAM-08, trial lift loading"
   from: cam08-load
   motion: The four small workers walk steadily in single file away from the camera and out through the open door into the snow, one after another, each carrying a case. Cold mist drifts in at the door. The shelves and the hall do not change. The camera does not move.
+  file: cam08-carry-00339b4192da.mp4
 - id: cam09-live
   kind: image
   status: approved
@@ -516,12 +517,13 @@
   file: cam09-team-599bb00740ed.jpg
 - id: cam09-team-dusk
   kind: video
-  status: pending
+  status: approved
   episode: ep5
   when: ep5.d2
   assoc: "camera CAM-09, dusk motion event"
   from: cam09-team
   motion: The reindeer stand in harness and breathe out clouds of steam. One shakes its head and antlers, another stamps a hoof in the snow. One small worker walks slowly along the line checking the straps. Everything stays in place. The camera does not move.
+  file: cam09-team-dusk-e963a96566ec.mp4
 - id: cam09-beacon
   kind: image
   status: approved
