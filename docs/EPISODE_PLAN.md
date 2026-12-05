@@ -8,7 +8,7 @@ Each episode follows the same cycle: something changes, it creates a problem, th
 
 ## How follow-ups are timed
 
-Follow-up events chain from the puzzle solve with `delay: next 07:00`. Solve on the 4th and they land on the 5th, 6th and 7th. Solve late and the whole chain moves with it, in order. An episode opens on its calendar date **and** only after the previous episode's first follow-up, so nothing is skipped.
+Follow-up events chain from the puzzle solve with `delay: next 07:00`. Solve on the 4th and they land on the 5th, 6th and 7th. Episode 1 is the exception: its third follow-up lands ten hours after the second, on the same day, so a family that starts on the 5th has finished episode 1 before episode 2 opens on the 8th. Solve late and the whole chain moves with it, in order. An episode opens on its calendar date **and** only after the previous episode's first follow-up, so nothing is skipped.
 
 ## Episode 1: Initial discovery (4 Dec) — built
 
@@ -19,7 +19,7 @@ Follow-up events chain from the puzzle solve with `delay: next 07:00`. Solve on 
 | `ep1.evening` | +4 h | Tomas: "Who is on RT-07?" Dale's handover: five pallets of walrus are coming. |
 | `ep1.d1` | next 07:00 | The walrus truck lands (ledger goes to exactly 4,000). Dale: "Who is buying these?" Priya: the forecast is never wrong. Dock 4 side door found unlatched. New exterior photo. |
 | `ep1.d2` | next 07:00 | Coffee machine resets when "the big unit in Zone R" starts. Small footprints at Dock 4, going in, none coming out. Second plane this week. |
-| `ep1.d3` | next 07:00 | PROC-SYNC fails night 6. June orders by telephone. Voss: the XXS safety boots order is not an error. |
+| `ep1.d3` | +10 h, same day as `ep1.d2` | PROC-SYNC fails night 6. June orders by telephone. Voss: the XXS safety boots order is not an error. |
 
 Hanging question: who is the customer, and what is in Zone R?
 

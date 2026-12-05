@@ -7,7 +7,7 @@
   location: Yard mast
   feeds:
     - { label: "Truck on Dock 1", ts: "2026-12-03T15:42", media: site-ext-01 }
-    - { when: ep1.d1, label: "Morning, yard clear", ts: "2026-12-05T06:48", media: site-ext-02 }
+    - { when: ep1.d1, label: "Morning, yard clear", rel: "-12m", media: site-ext-02 }
     - { label: "Night, no events", rel: "-9h", media: cam01-night-quiet, note: "No motion events. Snow." }
     - { label: Live, live: true, media: nvr-ch2 }
 - id: CAM-02
