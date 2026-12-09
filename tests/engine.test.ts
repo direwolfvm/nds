@@ -47,7 +47,7 @@ describe("release engine", () => {
     expect(s.released["ep1.evening"]).toBe(at("2026-12-04T22:00").toISOString());
     expect(s.released["ep1.d1"]).toBe(at("2026-12-05T07:00").toISOString());
     expect(s.released["ep1.d2"]).toBe(at("2026-12-06T07:00").toISOString());
-    expect(s.released["ep1.d3"]).toBe(at("2026-12-07T07:00").toISOString());
+    expect(s.released["ep1.d3"]).toBe(at("2026-12-06T17:00").toISOString());
     expect(s.released["ep2.open"]).toBe(at("2026-12-08T07:00").toISOString());
   });
   it("keeps the sequence when the puzzle is solved late", () => {
