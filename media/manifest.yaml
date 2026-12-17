@@ -363,9 +363,9 @@
   place: zoner
   refs: [cam07-idle]
   size: 1536x1024
-  prompt: Exactly the same camera position and framing as the reference image, same machine. Now one full shrink-wrapped pallet of brown cartons, standing inside an open steel frame crate with a blue band, sits on the roller conveyor on the left, just outside the entry of the tunnel. One very small adult worker, about one metre tall, in a navy insulated work jacket with a hi-vis yellow band and a yellow hard hat, stands at the control pedestal on the right with a hand on it. The worker is strikingly short, the top of the hard hat is only a little higher than the top of the pedestal, about one third of the height of the machine, and the pallet is taller than the worker. An ordinary person in proportion, only small, not a child, not cartoonish. Face not clear.
+  prompt: Exactly the same camera position and framing as the reference image, same machine, same size of tunnel opening. Now one low pallet of brown cartons sits on the roller conveyor on the left, well back from the tunnel entry. The load is short, only two layers of cartons, shrink-wrapped, inside a low open steel frame crate with a blue band. The top of the load is clearly far below the top of the tunnel opening, it reaches only half the height of the opening, so it will obviously pass through with a wide clear gap above it. The load is also narrower than the opening. One very small adult worker, about one metre tall, in a navy insulated work jacket with a hi-vis yellow band and a yellow hard hat, stands at the control pedestal on the right with a hand on it. The worker is strikingly short, the top of the hard hat is only a little higher than the top of the pedestal, about one third of the height of the machine, and the pallet load is about as tall as the worker. An ordinary person in proportion, only small, not a child, not cartoonish. Face not clear. The conveyor on the right is empty.
   alt: Zone R, a pallet at the unit
-  file: cam07-in-ab3015cd0daf.jpg
+  file: cam07-in-4be591367ebb.jpg
 - id: cam07-cycle-in
   kind: video
   status: approved
@@ -373,8 +373,8 @@
   when: ep4.calibrated
   assoc: "camera CAM-07, cycle 0481, pallet in"
   from: cam07-in
-  motion: The pallet rolls slowly and steadily along the conveyor from left to right and disappears completely inside the steel tunnel. The strip lights dim for a moment and come back. The small worker at the pedestal watches the lamps. The camera does not move.
-  file: cam07-cycle-in-956d41d43aa1.mp4
+  motion: The low pallet of cartons rolls slowly and steadily along the conveyor from left to right. It passes cleanly through the tunnel opening with clear space above it, never touching the machine, and disappears completely inside the steel tunnel. The machine is solid steel and does not change shape. Nothing comes out of the machine. The right-hand conveyor stays empty. The strip lights dim for a moment and come back. The small worker stays at the pedestal and watches the lamps. The camera does not move.
+  file: cam07-cycle-in-e24419be3906.mp4
 - id: cam07-out
   kind: image
   status: approved
@@ -385,9 +385,9 @@
   place: zoner
   refs: [cam07-idle]
   size: 1536x1024
-  prompt: Exactly the same camera position and framing as the reference image, same machine. The conveyor on the left is empty. On the conveyor on the right, just outside the exit of the tunnel, sits one single tiny ribbed aluminium case with a blue band, no bigger than a lunchbox, looking very small against the huge machine. A thin wisp of cold mist hangs at the tunnel exit. One very small adult worker, about one metre tall, in a navy insulated work jacket with a hi-vis yellow band and a yellow hard hat, stands beside the exit rollers reaching towards the case. An ordinary person in proportion, only small, not a child, not cartoonish. Face not clear.
+  prompt: Exactly the same camera position and framing as the reference image, same machine. The conveyor on the left is completely empty and the tunnel entry on the left is empty, nothing on it at all. On the right-hand roller conveyor, close against the machine where the rollers come out of it, sits one single tiny ribbed aluminium case with a blue band, no bigger than a lunchbox, bright enough to see clearly, looking very small against the huge machine. A thin wisp of cold mist hangs over that end of the right-hand rollers. One very small adult worker, about one metre tall, in a navy insulated work jacket with a hi-vis yellow band and a yellow hard hat, stands waiting at the far end of the right-hand rollers, away from the machine, facing the case, arms by their sides. An ordinary person in proportion, only small, not a child, not cartoonish. Face not clear. No other boxes or cases anywhere.
   alt: Zone R, a hold case at the unit
-  file: cam07-out-833a3d2103fe.jpg
+  file: cam07-out-a1430942e323.jpg
 - id: cam07-cycle-out
   kind: video
   status: approved
@@ -395,8 +395,8 @@
   when: ep4.calibrated
   assoc: "camera CAM-07, cycle 0481, hold case out"
   from: cam07-out
-  motion: The small worker picks the tiny aluminium case up off the rollers with one hand, tucks it under one arm, turns and walks calmly away from the camera towards the stacked pallets at the far wall, getting smaller. The worker never comes near the camera. The mist at the tunnel exit thins out. The conveyor and the machine do not change. The camera does not move.
-  file: cam07-cycle-out-518be071ee78.mp4
+  motion: The tiny aluminium case rolls slowly along the right-hand rollers, moving away from the machine, towards the small worker waiting at the far end. The worker bends, picks the case up with both hands and holds it. The left-hand conveyor stays completely empty the whole time. Nothing goes into the machine and nothing else comes out. No other boxes appear anywhere. The mist thins out. The machine does not change. The camera does not move.
+  file: cam07-cycle-out-226c27de68a0.mp4
 - id: holdcase-01
   kind: image
   status: approved
